@@ -1,0 +1,251 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.ruleset_manager.ruleset_manager import (
+    RulesetError,
+    backup_and_apply,
+    build_changes,
+    classify_line,
+    edit_profile_text,
+    generated_rules,
+    main,
+    restore_backup,
+    validate_precedence,
+    verify,
+)
+
+
+class RulesetManagerTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def config(self):
+        return {
+            "schema_version": 1,
+            "dry_run": True,
+            "scope": {
+                "whitelist_dirs": ["AI", "Apple", "review"],
+                "exclusive_categories": ["AI", "Apple"],
+                "data_files": ["direct", "reject", "gfw"],
+            },
+            "cleanup": {
+                "empty_file_cleanup": {"enabled": True, "directories": ["AI", "Apple", "review"], "preserve_paths": []},
+                "whitelist_cleanup": {"enabled": True, "whitelist_dirs": ["AI", "Apple", "review"], "protected_top_level": ["README.md", "build", "reports", "analysis", "tools", "profiles", "docs", "direct", "reject", "gfw", ".gitignore"]},
+            },
+            "domain_ownership": [],
+            "review": {"directory": "review"},
+            "review_merge_map": [],
+            "integrations": [],
+            "keyword_rules": [], "suffix_rules": [], "cidr_rules": [],
+            "generated_rules": {"path": None},
+            "rule_precedence": {"profile": "profiles/ProRules.yaml", "expanded_profile": "profiles/ProRules-rules.yaml", "ai_provider_names": ["ai_openai"], "ordinary_provider_names": ["apple_apple"], "ai_targets": ["OpenAI"], "ordered_blocks": []},
+            "parent_child_conflicts": [],
+            "unresolved_items": [],
+            "file_ownership": {},
+            "verification": {"required_files": []},
+        }
+
+    def test_cidr_is_never_classified_as_domain(self):
+        self.assertEqual(classify_line("IP-CIDR,192.0.2.0/24,no-resolve"), ("IP-CIDR", "192.0.2.0/24"))
+        self.assertEqual(classify_line("2001:db8::/32"), ("IP-CIDR6", "2001:db8::/32"))
+        self.assertEqual(classify_line("DOMAIN-SUFFIX,example.com"), ("DOMAIN-SUFFIX", "example.com"))
+
+    def test_keywords_and_suffixes_sort_by_configured_priority(self):
+        cfg = self.config()
+        cfg["keyword_rules"] = [{"type": "DOMAIN-KEYWORD", "value": "example", "target": "AI", "priority": 10, "order": 0}]
+        cfg["suffix_rules"] = [{"type": "DOMAIN-SUFFIX", "value": "example.com", "target": "AI", "priority": 20, "order": 0}]
+        cfg["cidr_rules"] = [{"type": "IP-CIDR", "value": "192.0.2.0/24", "target": "DIRECT", "priority": 30, "order": 0, "no_resolve": True}]
+        self.assertEqual(generated_rules(cfg), ["DOMAIN-KEYWORD,example,AI", "DOMAIN-SUFFIX,example.com,AI", "IP-CIDR,192.0.2.0/24,DIRECT,no-resolve"])
+
+    def test_cidr_family_mismatch_is_rejected(self):
+        cfg = self.config()
+        cfg["cidr_rules"] = [{"type": "IP-CIDR", "value": "2001:db8::/32", "target": "DIRECT", "priority": 1}]
+        with self.assertRaises(RulesetError):
+            generated_rules(cfg)
+
+    def test_explicit_domain_ownership_removes_duplicate_only_from_configured_source(self):
+        (self.root / "AI").mkdir()
+        (self.root / "Apple").mkdir()
+        (self.root / "AI" / "openai").write_text("example.ai\n", encoding="utf-8")
+        (self.root / "Apple" / "apple").write_text("example.ai\nkeep.apple\n", encoding="utf-8")
+        cfg = self.config()
+        cfg["domain_ownership"] = [{"domain": "example.ai", "remove_from": ["Apple/apple"], "decision": "retain", "reason": "explicit fixture decision"}]
+        changes, ops = build_changes(self.root, cfg)
+        self.assertEqual(changes["Apple/apple"], b"keep.apple\n")
+        self.assertEqual(ops[0]["action"], "remove-duplicate")
+
+    def test_review_merges_only_explicit_lines_and_keeps_unmapped(self):
+        (self.root / "review").mkdir()
+        (self.root / "review" / "inbox").write_text("example.com\nunknown.test\n", encoding="utf-8")
+        cfg = self.config()
+        cfg["review_merge_map"] = [{"source": "review/inbox", "line": 1, "target": "Apple/apple", "decision": "merge", "reason": "fixture", "consume_source": True}]
+        changes, ops = build_changes(self.root, cfg)
+        self.assertEqual(changes["Apple/apple"], b"example.com\n")
+        self.assertEqual(changes["review/inbox"], b"unknown.test\n")
+        self.assertEqual([x["action"] for x in ops if x["action"].startswith("review-")], ["review-merge"])
+
+    def test_direct_and_telegram_integrations_preserve_network_types(self):
+        (self.root / "direct").write_text("DOMAIN-SUFFIX,old.example\n", encoding="utf-8")
+        (self.root / "applications").write_text("Example.exe\n", encoding="utf-8")
+        (self.root / "cncidr").write_text("192.0.2.0/24\n", encoding="utf-8")
+        (self.root / "telegramcidr").write_text("2001:db8::/32\n", encoding="utf-8")
+        (self.root / "Media").mkdir()
+        cfg = self.config()
+        cfg["integrations"] = [
+            {"name": "direct", "sources": ["applications", "cncidr"], "target": "direct", "required_type": ["PROCESS-NAME", "IP-CIDR", "IP-CIDR6"], "converters_by_source": {"applications": {"plain": "PROCESS-NAME,{value}"}, "cncidr": {"IP-CIDR": "IP-CIDR,{value}", "IP-CIDR6": "IP-CIDR6,{value}"}}},
+            {"name": "telegram", "sources": ["telegramcidr"], "target": "Media/telegram", "required_type": ["IP-CIDR", "IP-CIDR6"]},
+        ]
+        changes, _ = build_changes(self.root, cfg)
+        self.assertIn(b"PROCESS-NAME,Example.exe", changes["direct"])
+        self.assertIn(b"IP-CIDR,192.0.2.0/24", changes["direct"])
+        self.assertEqual(changes["Media/telegram"], b"2001:db8::/32\n")
+
+    def test_unexpected_domain_in_cidr_source_fails_closed(self):
+        (self.root / "source").write_text("not-a-cidr.example\n", encoding="utf-8")
+        cfg = self.config()
+        cfg["integrations"] = [{"name": "telegram", "sources": ["source"], "target": "Media/telegram", "required_type": ["IP-CIDR", "IP-CIDR6"]}]
+        with self.assertRaises(RulesetError):
+            build_changes(self.root, cfg)
+
+    def test_empty_cleanup_and_whitelist_cleanup_are_planned(self):
+        (self.root / "AI").mkdir()
+        (self.root / "Apple").mkdir()
+        (self.root / "AI" / "empty").write_bytes(b"")
+        (self.root / "Apple" / "rule").write_text("example.com\n", encoding="utf-8")
+        (self.root / "stray").mkdir()
+        (self.root / "stray" / "rule").write_text("x.example\n", encoding="utf-8")
+        cfg = self.config()
+        changes, ops = build_changes(self.root, cfg)
+        self.assertIsNone(changes["AI/empty"])
+        self.assertIsNone(changes["stray"])
+        self.assertEqual({x["action"] for x in ops}, {"delete-empty", "delete-outside-whitelist"})
+
+    def test_apply_backup_and_rollback_restore_files_and_remove_created_files(self):
+        (self.root / "old").write_text("before\n", encoding="utf-8")
+        changes = {"old": b"after\n", "new": b"created\n"}
+        backup = backup_and_apply(self.root, self.root / ".ruleset-backup", changes)
+        self.assertEqual((self.root / "old").read_text(), "after\n")
+        self.assertTrue((self.root / "new").exists())
+        restore_backup(self.root, backup)
+        self.assertEqual((self.root / "old").read_text(), "before\n")
+        self.assertFalse((self.root / "new").exists())
+
+    def test_symlink_target_is_refused(self):
+        (self.root / "outside").write_text("safe\n", encoding="utf-8")
+        try:
+            (self.root / "alias").symlink_to(self.root / "outside")
+        except OSError:
+            self.skipTest("symlinks unavailable")
+        with self.assertRaises(RulesetError):
+            backup_and_apply(self.root, self.root / ".ruleset-backup", {"alias": b"unsafe\n"})
+
+    def test_profile_edit_preserves_top_level_rule_list_and_replaces_keywords(self):
+        (self.root / "profiles").mkdir()
+        (self.root / "profiles" / "ProRules.yaml").write_text(
+            "rule-providers:\n  ai_demo:\n    type: http\nproxy-groups:\n  - name: Test\n    type: select\n"
+            "prepend-rules:\n- RULE-SET,reject,REJECT\n- DOMAIN-KEYWORD,old,AI\n"
+            "- RULE-SET,ai_demo,AI\n- RULE-SET,apple_demo,Apple\n",
+            encoding="utf-8",
+        )
+        (self.root / "profiles" / "ProRules-rules.yaml").write_text(
+            "proxy-groups: []\nrules:\n- DOMAIN-KEYWORD,old,AI\n"
+            "- DOMAIN-SUFFIX,ai.example,AI\n- DOMAIN-SUFFIX,anchor.example,DIRECT\n",
+            encoding="utf-8",
+        )
+        cfg = self.config()
+        cfg["keyword_rules"] = [{"type": "DOMAIN-KEYWORD", "value": "new", "target": "AI", "priority": 10, "order": 0}]
+        cfg["profile_updates"] = {
+            "enabled": True,
+            "provider_profile": "profiles/ProRules.yaml",
+            "expanded_profile": "profiles/ProRules-rules.yaml",
+            "remove_provider_keys": [],
+            "file_targets": {},
+            "add_providers": [],
+            "add_prepend_rules": [],
+            "expanded_ai_insert_before": "- DOMAIN-SUFFIX,anchor.example,DIRECT",
+        }
+        cfg["rule_precedence"]["ai_targets"] = ["AI"]
+        result = edit_profile_text(self.root, cfg)
+        main = result["profiles/ProRules.yaml"].decode("utf-8")
+        expanded = result["profiles/ProRules-rules.yaml"].decode("utf-8")
+        self.assertIn("- DOMAIN-KEYWORD,new,AI", main)
+        self.assertNotIn("DOMAIN-KEYWORD,old,AI", main)
+        self.assertIn("- RULE-SET,ai_demo,AI", main)
+        self.assertNotIn("- DOMAIN-KEYWORD,old,AI", expanded)
+        self.assertIn("- DOMAIN-KEYWORD,new,AI", expanded)
+        cfg["rule_precedence"]["ai_provider_names"] = ["ai_demo"]
+        cfg["rule_precedence"]["ordinary_provider_names"] = ["apple_demo"]
+        cfg["rule_precedence"]["ai_targets"] = ["AI"]
+        precedence = validate_precedence(self.root, cfg)
+        self.assertEqual(precedence["status"], "pass")
+
+    def test_profile_update_is_idempotent_after_configured_source_rows_are_removed(self):
+        (self.root / "profiles").mkdir()
+        (self.root / "Apple").mkdir()
+        (self.root / "Apple" / "apple").write_text("keep.apple\n", encoding="utf-8")
+        (self.root / "profiles" / "ProRules.yaml").write_text(
+            "rule-providers:\n  ai_demo:\n    type: http\n  apple_demo:\n    type: http\n"
+            "proxy-groups:\n  - name: Test\nprepend-rules:\n- RULE-SET,reject,REJECT\n"
+            "- DOMAIN-KEYWORD,old,AI\n- RULE-SET,ai_demo,AI\n- RULE-SET,apple_demo,Apple\n",
+            encoding="utf-8",
+        )
+        (self.root / "profiles" / "ProRules-rules.yaml").write_text(
+            "rules:\n- DOMAIN-KEYWORD,old,AI\n- DOMAIN-SUFFIX,anchor.example,DIRECT\n",
+            encoding="utf-8",
+        )
+        cfg = self.config()
+        cfg["domain_ownership"] = [{"domain": "example.com", "remove_from": ["Apple/apple"], "decision": "retain"}]
+        cfg["keyword_rules"] = [{"type": "DOMAIN-KEYWORD", "value": "new", "target": "AI", "priority": 10, "order": 0}]
+        cfg["rule_precedence"]["ai_targets"] = ["AI"]
+        cfg["profile_updates"] = {
+            "enabled": True,
+            "provider_profile": "profiles/ProRules.yaml",
+            "expanded_profile": "profiles/ProRules-rules.yaml",
+            "remove_provider_keys": [],
+            "file_targets": {"Apple/apple": "Apple"},
+            "add_providers": [{"key": "ai_extra", "source": "AI/extra", "url_template": "https://example.test/{source}", "local_path_template": "./providers/{key}.txt", "behavior": "classical", "insert_after": "ai_demo"}],
+            "add_prepend_rules": [{"insert_after": "RULE-SET,ai_demo,AI", "rule": "RULE-SET,ai_extra,AI"}],
+            "expanded_ai_insert_before": "- DOMAIN-SUFFIX,anchor.example,DIRECT",
+        }
+        first = edit_profile_text(self.root, cfg)
+        (self.root / "profiles" / "ProRules.yaml").write_bytes(first["profiles/ProRules.yaml"])
+        (self.root / "profiles" / "ProRules-rules.yaml").write_bytes(first["profiles/ProRules-rules.yaml"])
+        second = edit_profile_text(self.root, cfg)
+        self.assertEqual(first, second)
+        self.assertEqual(first["profiles/ProRules.yaml"].decode().count("  ai_extra:"), 1)
+        self.assertEqual(first["profiles/ProRules.yaml"].decode().count("RULE-SET,ai_extra,AI"), 1)
+
+    def test_apply_requires_flag_before_building_plan(self):
+        config_path = self.root / "config.json"
+        config_path.write_text(json.dumps(self.config()), encoding="utf-8")
+        with self.assertRaisesRegex(RulesetError, "explicit --apply"):
+            main(["apply", "--root", str(self.root), "--config", str(config_path)])
+        self.assertFalse((self.root / "reports").exists())
+
+    def test_existing_domain_rule_duplicates_are_reported_as_verification_failure(self):
+        (self.root / "AI").mkdir()
+        (self.root / "Apple").mkdir()
+        (self.root / "AI" / "openai").write_text("example.com\n", encoding="utf-8")
+        (self.root / "Apple" / "apple").write_text("example.com\n", encoding="utf-8")
+        cfg = self.config()
+        ok, issues = verify(self.root, cfg)
+        self.assertFalse(ok)
+        self.assertTrue(any("exclusive-category duplicate" in issue for issue in issues))
+
+    def test_missing_review_target_inside_review_is_rejected(self):
+        (self.root / "review").mkdir()
+        (self.root / "review" / "inbox").write_text("example.com\n", encoding="utf-8")
+        cfg = self.config()
+        cfg["review_merge_map"] = [{"source": "review/inbox", "line": 1, "target": "review/out", "decision": "merge"}]
+        with self.assertRaises(RulesetError):
+            build_changes(self.root, cfg)
+
+
+if __name__ == "__main__":
+    unittest.main()

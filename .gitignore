@@ -1,0 +1,8 @@
+# Generated / recovery artefacts
+build/
+.ruleset-backup/
+.profile-backup/
+__pycache__/
+*.pyc
+.agents/
+.venv/ 

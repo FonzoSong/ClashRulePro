@@ -1,0 +1,1677 @@
+{
+  "generated_utc": "2026-12-07T11:26:55.208485+00:00",
+  "tool_version": "1.0.0",
+  "root": "/home/fonzo/Projects/ClashRulePro",
+  "summary": {
+    "files": 91,
+    "records": 352432,
+    "types": {
+      "DOMAIN-SUFFIX": 346892,
+      "IP-CIDR": 4157,
+      "IP-CIDR6": 1285,
+      "PROCESS-NAME": 98
+    },
+    "per_file": {
+      "AI/ai": {
+        "bytes": 328,
+        "lines": 29,
+        "records": 29,
+        "types": {
+          "DOMAIN-SUFFIX": 29
+        },
+        "sha256": "4308ca69b0921f81fb06edc145120ee07c187e3120860315cae2abc41d3c3375"
+      },
+      "AI/anthropic": {
+        "bytes": 170,
+        "lines": 11,
+        "records": 11,
+        "types": {
+          "DOMAIN-SUFFIX": 11
+        },
+        "sha256": "dc74707bcaf41e4ff86d969491bbe7de2b1770cb97b21715e81140267b308a50"
+      },
+      "AI/character": {
+        "bytes": 13,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "66719b95b97c88b624ffd22db0255c4d2fd0afa8c98cf39d29b885a80499d8fd"
+      },
+      "AI/cohere": {
+        "bytes": 21,
+        "lines": 2,
+        "records": 2,
+        "types": {
+          "DOMAIN-SUFFIX": 2
+        },
+        "sha256": "2d8e632c973ba467df4b30782f333187641af8aa47e20ce09c82a92056a6c792"
+      },
+      "AI/copilot": {
+        "bytes": 211,
+        "lines": 7,
+        "records": 7,
+        "types": {
+          "DOMAIN-SUFFIX": 7
+        },
+        "sha256": "ed74d5b5f385f46573f58c653c82d40213efd40070b5944f0f8d1474843ce066"
+      },
+      "AI/cursor": {
+        "bytes": 63,
+        "lines": 5,
+        "records": 5,
+        "types": {
+          "DOMAIN-SUFFIX": 5
+        },
+        "sha256": "eb7315056ebfb599a7dccedddcb5aa7f7723665aa800e2783fff798c1fa3724e"
+      },
+      "AI/elevenlabs": {
+        "bytes": 55,
+        "lines": 3,
+        "records": 3,
+        "types": {
+          "DOMAIN-SUFFIX": 3
+        },
+        "sha256": "88f3412837a17af32533013ab039b988a6c26a519d73846f728b84a19e26487f"
+      },
+      "AI/gemini": {
+        "bytes": 563,
+        "lines": 20,
+        "records": 20,
+        "types": {
+          "DOMAIN-SUFFIX": 20
+        },
+        "sha256": "7cf4cc5a07f41eb190e205bedcc00fb6909df0213b686f11592f36856194ccd8"
+      },
+      "AI/groq": {
+        "bytes": 9,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "d779541783d4c835ad341a13ae3c3a008bfa3e535b46f79518b92bdef17588bb"
+      },
+      "AI/huggingface": {
+        "bytes": 30,
+        "lines": 3,
+        "records": 3,
+        "types": {
+          "DOMAIN-SUFFIX": 3
+        },
+        "sha256": "67f5861b31232701f884efd38d9436dd89183fccbd01d6f10d791b9ef6fbf4b8"
+      },
+      "AI/midjourney": {
+        "bytes": 15,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "a7e2b66e8f1d94810b22e5ad0ed272f884ba0ea6d49e9cd0a05ee99eeda923ad"
+      },
+      "AI/mistral": {
+        "bytes": 11,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "6237e898cbc40d1a64ab9b9d75e539add258af18870fb30fa098ce83f29eb215"
+      },
+      "AI/openai": {
+        "bytes": 396,
+        "lines": 19,
+        "records": 19,
+        "types": {
+          "DOMAIN-SUFFIX": 19
+        },
+        "sha256": "443906d819e29c7cec226841d3a4e2608643c82a4f6365679cd91093daf913b9"
+      },
+      "AI/perplexity": {
+        "bytes": 97,
+        "lines": 5,
+        "records": 5,
+        "types": {
+          "DOMAIN-SUFFIX": 5
+        },
+        "sha256": "9b0138682b39852816b727be2b8d5da558a1f1142336e1a03dbd025ed0addf62"
+      },
+      "AI/poe": {
+        "bytes": 19,
+        "lines": 2,
+        "records": 2,
+        "types": {
+          "DOMAIN-SUFFIX": 2
+        },
+        "sha256": "e689a8d337b64bcf760e5d8dfe03e3d29d8558063db93acba2d1d6eb9c11003a"
+      },
+      "AI/replit": {
+        "bytes": 11,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "82219acdad628cff9282df3d7520ab533f11ede09ebd651a2dd7f97ee89382e1"
+      },
+      "AI/windsurf": {
+        "bytes": 56,
+        "lines": 4,
+        "records": 4,
+        "types": {
+          "DOMAIN-SUFFIX": 4
+        },
+        "sha256": "d6d082e40d180efbabde3b1a5bd8fe1bdc804f1a11b79d2128fe41e0b4dc4e16"
+      },
+      "Apple/apple": {
+        "bytes": 5017,
+        "lines": 329,
+        "records": 329,
+        "types": {
+          "DOMAIN-SUFFIX": 329
+        },
+        "sha256": "726be88df9ffc28055f22f40f1c0ee5e9903c902b307efb9ddb6d6f7de62de0f"
+      },
+      "Apple/developer": {
+        "bytes": 425,
+        "lines": 23,
+        "records": 23,
+        "types": {
+          "DOMAIN-SUFFIX": 23
+        },
+        "sha256": "52f0bfeb633214035f5f6c21a340e2bbe5c085cb7be9d6de67d230cce3dbb32e"
+      },
+      "Apple/icloud": {
+        "bytes": 226,
+        "lines": 22,
+        "records": 22,
+        "types": {
+          "DOMAIN-SUFFIX": 22
+        },
+        "sha256": "a8a55d13115ee7b03f52b475b44ad7395f115202feb888c17ed004a959d331f6"
+      },
+      "Apple/tv": {
+        "bytes": 171,
+        "lines": 7,
+        "records": 7,
+        "types": {
+          "DOMAIN-SUFFIX": 7
+        },
+        "sha256": "6d1e847b77704018ea32e43c1cc50a9782c6dd6d3588a4b612dec3f41a8d5079"
+      },
+      "Cloud/akamai": {
+        "bytes": 2564,
+        "lines": 96,
+        "records": 96,
+        "types": {
+          "DOMAIN-SUFFIX": 96
+        },
+        "sha256": "d3591c153b8a5165971ac386b2cd2da459666389c391010905b2bd9baac84652"
+      },
+      "Cloud/alibaba": {
+        "bytes": 136,
+        "lines": 7,
+        "records": 7,
+        "types": {
+          "DOMAIN-SUFFIX": 7
+        },
+        "sha256": "d088fcf93d2c9f5e2a9ca28fee7922288111ccbc86f06640908d8421077756c7"
+      },
+      "Cloud/aws": {
+        "bytes": 2396,
+        "lines": 96,
+        "records": 96,
+        "types": {
+          "DOMAIN-SUFFIX": 96
+        },
+        "sha256": "2a02fab59ed3eb3a62c8e384750c0bee079a7159508b1fe31061bd810c0b5e29"
+      },
+      "Cloud/bunny": {
+        "bytes": 23,
+        "lines": 2,
+        "records": 2,
+        "types": {
+          "DOMAIN-SUFFIX": 2
+        },
+        "sha256": "7c05b7e308f48bfed9bed4483b85db80a2b3939dec111f943bf13e7625f372c8"
+      },
+      "Cloud/cloudflare": {
+        "bytes": 1115,
+        "lines": 60,
+        "records": 60,
+        "types": {
+          "DOMAIN-SUFFIX": 60
+        },
+        "sha256": "a655bf5dccd6b183c222c40d890645343ac5123bc874eb4927c2f94a86aca8bb"
+      },
+      "Cloud/digitalocean": {
+        "bytes": 100,
+        "lines": 6,
+        "records": 6,
+        "types": {
+          "DOMAIN-SUFFIX": 6
+        },
+        "sha256": "ba84d381750626831de8ec8f94ce9cce8883a58355659c740552596a53314347"
+      },
+      "Cloud/fastly": {
+        "bytes": 273,
+        "lines": 14,
+        "records": 14,
+        "types": {
+          "DOMAIN-SUFFIX": 14
+        },
+        "sha256": "29762a81422228d7dfdcf5817fc1e5a2d356a8d17f55201f1bbe145c4172dc40"
+      },
+      "Cloud/hetzner": {
+        "bytes": 211,
+        "lines": 14,
+        "records": 14,
+        "types": {
+          "DOMAIN-SUFFIX": 14
+        },
+        "sha256": "1b4ef0d4118e5a2f395f7b5c657db39e6be34fd5ff6eb3589d2cdd1e479e49c1"
+      },
+      "Cloud/ibm": {
+        "bytes": 61,
+        "lines": 6,
+        "records": 6,
+        "types": {
+          "DOMAIN-SUFFIX": 6
+        },
+        "sha256": "f33a44cd12cf0589546b82860e20d61899f947d800d82a4d90e17ed2429356cf"
+      },
+      "Cloud/oracle": {
+        "bytes": 66,
+        "lines": 5,
+        "records": 5,
+        "types": {
+          "DOMAIN-SUFFIX": 5
+        },
+        "sha256": "d67958abddcd8f203e1f48641acfc8ac0220ced5c293292f3b5b8a35fe9065ed"
+      },
+      "Cloud/tencent": {
+        "bytes": 24,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "c134da81fb240ee428185db34c9357bd12164234946dc00a59223dcd63f508a9"
+      },
+      "Cloud/vultr": {
+        "bytes": 10,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "64bc64ebe16987a5d78b57ae84116bb6e1dbb58a54eb15915e7d8238e0ee1038"
+      },
+      "Developer/codespaces": {
+        "bytes": 29,
+        "lines": 2,
+        "records": 2,
+        "types": {
+          "DOMAIN-SUFFIX": 2
+        },
+        "sha256": "c50783b64a696d30717f3f86f431e956fbd5761f11413492577ddb7360edfc93"
+      },
+      "Developer/datadog": {
+        "bytes": 35,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "d61d687fa36534e0c1bd723448a47ab1549692878c9ef6d9948e00c933e9bfae"
+      },
+      "Developer/fly": {
+        "bytes": 25,
+        "lines": 3,
+        "records": 3,
+        "types": {
+          "DOMAIN-SUFFIX": 3
+        },
+        "sha256": "78facb4122e8067db5fd65c6a86f1a331b0c3c8dc9bafe2f7f1af63d8f7d5a5d"
+      },
+      "Developer/grafana": {
+        "bytes": 24,
+        "lines": 2,
+        "records": 2,
+        "types": {
+          "DOMAIN-SUFFIX": 2
+        },
+        "sha256": "329b0c5d14ef819343f9f40792da3774c9b1465e3989d0987fec56ebf1de09f3"
+      },
+      "Developer/heroku": {
+        "bytes": 154,
+        "lines": 12,
+        "records": 12,
+        "types": {
+          "DOMAIN-SUFFIX": 12
+        },
+        "sha256": "27510911fd0668b777ef42570af4a534776051c092d400c0e295161258b9f017"
+      },
+      "Developer/netlify": {
+        "bytes": 219,
+        "lines": 10,
+        "records": 10,
+        "types": {
+          "DOMAIN-SUFFIX": 10
+        },
+        "sha256": "d82075e0875d818e501a05b61a553c427b9dd0419b8c2ca6d15eff9084488502"
+      },
+      "Developer/postman": {
+        "bytes": 12,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "f04b2b43e17f4dcaa78fbc9836acbd3ce34617d8b93a75443e778ec34e5adab0"
+      },
+      "Developer/sentry": {
+        "bytes": 79,
+        "lines": 5,
+        "records": 5,
+        "types": {
+          "DOMAIN-SUFFIX": 5
+        },
+        "sha256": "de48d43e61ff7c7d4ba6f0d5981d3563e30366d9a4a132c4f12f8ecd2327cdf9"
+      },
+      "Developer/vercel": {
+        "bytes": 319,
+        "lines": 27,
+        "records": 27,
+        "types": {
+          "DOMAIN-SUFFIX": 27
+        },
+        "sha256": "5a8d3e7e95f50ca224e1821aa31ac2f43748a64825b8424d9d21c70a1a8e70a8"
+      },
+      "Google/android": {
+        "bytes": 60,
+        "lines": 4,
+        "records": 4,
+        "types": {
+          "DOMAIN-SUFFIX": 4
+        },
+        "sha256": "cfab4f60015611b4241974b7c7be61ac3b591f128dd104900812bac349a1f8d4"
+      },
+      "Google/blogger": {
+        "bytes": 988,
+        "lines": 76,
+        "records": 76,
+        "types": {
+          "DOMAIN-SUFFIX": 76
+        },
+        "sha256": "502a2a45a875deb1e30c4d8fb326cbc25e45bbdca83101a2d29982efdfa8aa3e"
+      },
+      "Google/cloud": {
+        "bytes": 46,
+        "lines": 4,
+        "records": 4,
+        "types": {
+          "DOMAIN-SUFFIX": 4
+        },
+        "sha256": "418b6c9b9f9a0bedfd5667fd8d300111e2b215dc161953d72009aab1c7b8b624"
+      },
+      "Google/developers": {
+        "bytes": 11,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "a4495e4ae53fa5007953a7b330928bd82b43f9c137660b98167d676d0205f1d8"
+      },
+      "Google/drive": {
+        "bytes": 16,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "26ab71f3c0fdbd2308c32a2672336c6bcb66c76d4f847e0ea45c7cc83cb9b1b9"
+      },
+      "Google/firebase": {
+        "bytes": 483,
+        "lines": 17,
+        "records": 17,
+        "types": {
+          "DOMAIN-SUFFIX": 17
+        },
+        "sha256": "8ce02c8d2449bd576365a4abcef23007f3325323d8da49a51342c7e6a4e80245"
+      },
+      "Google/gmail": {
+        "bytes": 31,
+        "lines": 3,
+        "records": 3,
+        "types": {
+          "DOMAIN-SUFFIX": 3
+        },
+        "sha256": "315cff1cb570899f0a25aa43d7ae28c79f9cd34325017aa2b11bb03b061f4153"
+      },
+      "Google/google": {
+        "bytes": 5706,
+        "lines": 370,
+        "records": 370,
+        "types": {
+          "DOMAIN-SUFFIX": 370
+        },
+        "sha256": "31a87a74ec5673782a46ff95a894d5e0a394cf9e9a992489b3c0b3b7087de74d"
+      },
+      "Google/maps": {
+        "bytes": 15,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "e14ef6ae9356a1666734a498aca2d2940712194a73692a55dfa4000f3e694805"
+      },
+      "Google/play": {
+        "bytes": 35,
+        "lines": 2,
+        "records": 2,
+        "types": {
+          "DOMAIN-SUFFIX": 2
+        },
+        "sha256": "9001283fa25e1330cb025849359938dac773de1bfde9a6e4bc19e008c518cab7"
+      },
+      "Google/search": {
+        "bytes": 4002,
+        "lines": 288,
+        "records": 288,
+        "types": {
+          "DOMAIN-SUFFIX": 288
+        },
+        "sha256": "ddbb3364e3fcfb0f5191c555b25fb1160e8cda1ece8cd7b1c2c7bf191929da6d"
+      },
+      "Google/workspace": {
+        "bytes": 17,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "29ea8e9ce0deb5e4a7fb8ebe78da1be8ec16aeb7739fae82135d837bcb767a84"
+      },
+      "Media/applemusic": {
+        "bytes": 176,
+        "lines": 10,
+        "records": 10,
+        "types": {
+          "DOMAIN-SUFFIX": 10
+        },
+        "sha256": "b6b2bcdc08498e934f7b96a0fbfe30f65d8125df64454c8d53bc84887a54d76a"
+      },
+      "Media/crunchyroll": {
+        "bytes": 23,
+        "lines": 2,
+        "records": 2,
+        "types": {
+          "DOMAIN-SUFFIX": 2
+        },
+        "sha256": "efbf3c4669ae9d228c010f45c4d1a4a75653f03f4ba134ef8c493c8ac04b9f04"
+      },
+      "Media/deezer": {
+        "bytes": 21,
+        "lines": 2,
+        "records": 2,
+        "types": {
+          "DOMAIN-SUFFIX": 2
+        },
+        "sha256": "23c2e7f1e74383766c0865c23df6f60a22fec4d497859a8f3e8c4477dfa827d4"
+      },
+      "Media/disney": {
+        "bytes": 187,
+        "lines": 12,
+        "records": 12,
+        "types": {
+          "DOMAIN-SUFFIX": 12
+        },
+        "sha256": "6dd551f99fe5ad20b95e94f347d5f8495586e457fb9429eb74fb406fc9b9c16f"
+      },
+      "Media/hbo": {
+        "bytes": 764,
+        "lines": 62,
+        "records": 62,
+        "types": {
+          "DOMAIN-SUFFIX": 62
+        },
+        "sha256": "9ce93a0b257c53df341b2276e76f852eb49bb7087e211566bb002282211014c8"
+      },
+      "Media/hulu": {
+        "bytes": 142,
+        "lines": 11,
+        "records": 11,
+        "types": {
+          "DOMAIN-SUFFIX": 11
+        },
+        "sha256": "427b6be72f4aae3845053543aa0c66054d55fe02f8da9845e7c1980efc48051c"
+      },
+      "Media/kick": {
+        "bytes": 9,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "dd9c86966af6536f8f3a9f7838320aa5a35a8abbf7d6ec4b1300e1377b825819"
+      },
+      "Media/netflix": {
+        "bytes": 381,
+        "lines": 23,
+        "records": 23,
+        "types": {
+          "DOMAIN-SUFFIX": 23
+        },
+        "sha256": "5cb49ff9e782db85d6c16fb61025c394cfb4001cfac39c1f92ecfb76df613912"
+      },
+      "Media/paramount": {
+        "bytes": 179,
+        "lines": 9,
+        "records": 9,
+        "types": {
+          "DOMAIN-SUFFIX": 9
+        },
+        "sha256": "3f60fee9b3cdf8acd31362aec1ab3e2e8b431c628739a86e0fe2a014b690d4db"
+      },
+      "Media/peacock": {
+        "bytes": 14,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "15a583555f713b3f52765f8390163d25172c495d8bd6ff30e019eabebba5d269"
+      },
+      "Media/plex": {
+        "bytes": 43,
+        "lines": 4,
+        "records": 4,
+        "types": {
+          "DOMAIN-SUFFIX": 4
+        },
+        "sha256": "0595b89994e571109fc2e6fe604ee442efdccdf1027ef15fc85fa2ec17859e1f"
+      },
+      "Media/primevideo": {
+        "bytes": 452,
+        "lines": 21,
+        "records": 21,
+        "types": {
+          "DOMAIN-SUFFIX": 21
+        },
+        "sha256": "c9f7d6fd77546c80637edbe6077ea30df304fc138b2fe1eb1f751a93b2d5f48b"
+      },
+      "Media/soundcloud": {
+        "bytes": 43,
+        "lines": 3,
+        "records": 3,
+        "types": {
+          "DOMAIN-SUFFIX": 3
+        },
+        "sha256": "8e29724c49eff8337fd7a7b8bc916d7f9417540f7c2e59fe911e05ba57b74a23"
+      },
+      "Media/spotify": {
+        "bytes": 489,
+        "lines": 24,
+        "records": 24,
+        "types": {
+          "DOMAIN-SUFFIX": 24
+        },
+        "sha256": "a4a7bc9a193a904301e5d89deb5345fc1544418f78cedfb3676eda6d13d2da15"
+      },
+      "Media/telegram": {
+        "bytes": 193,
+        "lines": 12,
+        "records": 12,
+        "types": {
+          "IP-CIDR": 8,
+          "IP-CIDR6": 4
+        },
+        "sha256": "53437464eec1ac4396b00e8b6ad427ed0cf54bfac6339575a2cef48d8753e961"
+      },
+      "Media/tidal": {
+        "bytes": 38,
+        "lines": 3,
+        "records": 3,
+        "types": {
+          "DOMAIN-SUFFIX": 3
+        },
+        "sha256": "dcac9bbd5ea8ad02f7c3dc4417f1db335c016f2d8912c585e51f0d73e56ae6aa"
+      },
+      "Media/tiktok": {
+        "bytes": 460,
+        "lines": 29,
+        "records": 29,
+        "types": {
+          "DOMAIN-SUFFIX": 29
+        },
+        "sha256": "bad0334dd292a744a7214e606489abdcf3fc3f6dbc1e839f2afdbb7b2c5b4055"
+      },
+      "Media/twitch": {
+        "bytes": 903,
+        "lines": 35,
+        "records": 35,
+        "types": {
+          "DOMAIN-SUFFIX": 35
+        },
+        "sha256": "6446d04ca5a7091319391d77985d819624fe4d683f1be23b534accda6c2b34fc"
+      },
+      "Media/vimeo": {
+        "bytes": 213,
+        "lines": 16,
+        "records": 16,
+        "types": {
+          "DOMAIN-SUFFIX": 16
+        },
+        "sha256": "be4c902fe31fd91cbb8e210adf3883e5ed6ba82c4719ea768e1b396600b79a28"
+      },
+      "Media/youtube": {
+        "bytes": 2221,
+        "lines": 170,
+        "records": 170,
+        "types": {
+          "DOMAIN-SUFFIX": 170
+        },
+        "sha256": "c389aba4247cabc9b089d30da36d54d50f7472ca62f887d9fa3d71217674a293"
+      },
+      "Microsoft/azure": {
+        "bytes": 1501,
+        "lines": 73,
+        "records": 73,
+        "types": {
+          "DOMAIN-SUFFIX": 73
+        },
+        "sha256": "8ddab011276581139cb6be56dfdedb6050ccf9af354d02bd576fc2c3ce4109a3"
+      },
+      "Microsoft/microsoft": {
+        "bytes": 5865,
+        "lines": 339,
+        "records": 339,
+        "types": {
+          "DOMAIN-SUFFIX": 339
+        },
+        "sha256": "31f4b96807a4d5bb1834628426a841c92526c61dfb7c088aaef55aa39a0c3361"
+      },
+      "Microsoft/nuget": {
+        "bytes": 24,
+        "lines": 2,
+        "records": 2,
+        "types": {
+          "DOMAIN-SUFFIX": 2
+        },
+        "sha256": "96876e99abdd0d22b4100580b29bc368c14199f2499a9a876d9aff85fe1800e5"
+      },
+      "Microsoft/office": {
+        "bytes": 115,
+        "lines": 8,
+        "records": 8,
+        "types": {
+          "DOMAIN-SUFFIX": 8
+        },
+        "sha256": "c244f08460487e692982bd562a76f0ba5412d35b47abf99d4d711508f4fa075a"
+      },
+      "Microsoft/onedrive": {
+        "bytes": 113,
+        "lines": 9,
+        "records": 9,
+        "types": {
+          "DOMAIN-SUFFIX": 9
+        },
+        "sha256": "c11f911d21ebedba7586e1d7e363002f6975b929b66bd92bcd0cc6becb1c9192"
+      },
+      "Microsoft/outlook": {
+        "bytes": 99,
+        "lines": 9,
+        "records": 9,
+        "types": {
+          "DOMAIN-SUFFIX": 9
+        },
+        "sha256": "0bfcf7562b0f489fc7f4b522bf015213d6829672ba507864fa542785f744be8e"
+      },
+      "Microsoft/update": {
+        "bytes": 18,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "42699240490427bd486df2d663817793b384dd7199bd7f4f69c0f3d31b155909"
+      },
+      "Microsoft/visualstudio": {
+        "bytes": 133,
+        "lines": 8,
+        "records": 8,
+        "types": {
+          "DOMAIN-SUFFIX": 8
+        },
+        "sha256": "baddbd9eef227497d9739105709bf6842e124ea8b9f5902bdb500ce61ce88730"
+      },
+      "Microsoft/xbox": {
+        "bytes": 603,
+        "lines": 41,
+        "records": 41,
+        "types": {
+          "DOMAIN-SUFFIX": 41
+        },
+        "sha256": "81786228b0a802ffe24e2a4d5c5e9dfa58481280801873181d35f8555442d468"
+      },
+      "Payment/paypal": {
+        "bytes": 2745,
+        "lines": 152,
+        "records": 152,
+        "types": {
+          "DOMAIN-SUFFIX": 152
+        },
+        "sha256": "f59ab2e920941404ebd644ca25fe25bd66a65767684b98e28f60c59127c58c49"
+      },
+      "Payment/square": {
+        "bytes": 173,
+        "lines": 12,
+        "records": 12,
+        "types": {
+          "DOMAIN-SUFFIX": 12
+        },
+        "sha256": "a07a869496b499879e82d31b274533b3da7d31e944d9e9439f53af04a4b11e9f"
+      },
+      "Payment/stripe": {
+        "bytes": 121,
+        "lines": 8,
+        "records": 8,
+        "types": {
+          "DOMAIN-SUFFIX": 8
+        },
+        "sha256": "5f386189413cf1e414d7f4a01e75e4753d39f24e1aa22f8e16cd1af2d5102755"
+      },
+      "Payment/wise": {
+        "bytes": 26,
+        "lines": 2,
+        "records": 2,
+        "types": {
+          "DOMAIN-SUFFIX": 2
+        },
+        "sha256": "54282167db7a892eac8447d905a62d7c3ba557e2bcbc5fc6823c7242f85e78f0"
+      },
+      "direct": {
+        "bytes": 3136184,
+        "lines": 115818,
+        "records": 115818,
+        "types": {
+          "DOMAIN-SUFFIX": 110290,
+          "IP-CIDR": 4149,
+          "IP-CIDR6": 1281,
+          "PROCESS-NAME": 98
+        },
+        "sha256": "001d0e9b8393a6680f186a45ab34ea2847d68a02d3e5dd08ce5ebf568e32c643"
+      },
+      "gfw": {
+        "bytes": 348309,
+        "lines": 23906,
+        "records": 23906,
+        "types": {
+          "DOMAIN-SUFFIX": 23906
+        },
+        "sha256": "c4110850c246fe02eec1ab8dcdbbfdda657b435517c88f97e00b1a08cd77772f"
+      },
+      "reject": {
+        "bytes": 4402453,
+        "lines": 209958,
+        "records": 209958,
+        "types": {
+          "DOMAIN-SUFFIX": 209958
+        },
+        "sha256": "9fe9215d5844ba6acbdd37fabfcecb3d86b3d0c9f6b5906e0fb8abdd7b533ef1"
+      },
+      "review/unresolved": {
+        "bytes": 55,
+        "lines": 1,
+        "records": 1,
+        "types": {
+          "DOMAIN-SUFFIX": 1
+        },
+        "sha256": "59d241803507e9750b28fac6792a1d846ed73d9f7b535fa836c6387054624d87"
+      }
+    }
+  },
+  "exact_duplicate_domain_count": 1049,
+  "business_duplicate_count": 0,
+  "review_rows_current": 1,
+  "historical_review": {
+    "previously_reported_lines": 24958,
+    "previously_reported_default_target_lines": 19419,
+    "previously_reported_default_target": "gfw",
+    "source_files_available": false,
+    "backup_available_in_current_workspace": false,
+    "note": "Historical source review files and referenced worktree backup are absent from the current workspace; the old line-by-line decisions cannot be rechecked."
+  },
+  "unresolved_items": 6,
+  "files": {
+    "AI/ai": {
+      "bytes": 328,
+      "lines": 29,
+      "records": 29,
+      "types": {
+        "DOMAIN-SUFFIX": 29
+      },
+      "sha256": "4308ca69b0921f81fb06edc145120ee07c187e3120860315cae2abc41d3c3375"
+    },
+    "AI/anthropic": {
+      "bytes": 170,
+      "lines": 11,
+      "records": 11,
+      "types": {
+        "DOMAIN-SUFFIX": 11
+      },
+      "sha256": "dc74707bcaf41e4ff86d969491bbe7de2b1770cb97b21715e81140267b308a50"
+    },
+    "AI/character": {
+      "bytes": 13,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "66719b95b97c88b624ffd22db0255c4d2fd0afa8c98cf39d29b885a80499d8fd"
+    },
+    "AI/cohere": {
+      "bytes": 21,
+      "lines": 2,
+      "records": 2,
+      "types": {
+        "DOMAIN-SUFFIX": 2
+      },
+      "sha256": "2d8e632c973ba467df4b30782f333187641af8aa47e20ce09c82a92056a6c792"
+    },
+    "AI/copilot": {
+      "bytes": 211,
+      "lines": 7,
+      "records": 7,
+      "types": {
+        "DOMAIN-SUFFIX": 7
+      },
+      "sha256": "ed74d5b5f385f46573f58c653c82d40213efd40070b5944f0f8d1474843ce066"
+    },
+    "AI/cursor": {
+      "bytes": 63,
+      "lines": 5,
+      "records": 5,
+      "types": {
+        "DOMAIN-SUFFIX": 5
+      },
+      "sha256": "eb7315056ebfb599a7dccedddcb5aa7f7723665aa800e2783fff798c1fa3724e"
+    },
+    "AI/elevenlabs": {
+      "bytes": 55,
+      "lines": 3,
+      "records": 3,
+      "types": {
+        "DOMAIN-SUFFIX": 3
+      },
+      "sha256": "88f3412837a17af32533013ab039b988a6c26a519d73846f728b84a19e26487f"
+    },
+    "AI/gemini": {
+      "bytes": 563,
+      "lines": 20,
+      "records": 20,
+      "types": {
+        "DOMAIN-SUFFIX": 20
+      },
+      "sha256": "7cf4cc5a07f41eb190e205bedcc00fb6909df0213b686f11592f36856194ccd8"
+    },
+    "AI/groq": {
+      "bytes": 9,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "d779541783d4c835ad341a13ae3c3a008bfa3e535b46f79518b92bdef17588bb"
+    },
+    "AI/huggingface": {
+      "bytes": 30,
+      "lines": 3,
+      "records": 3,
+      "types": {
+        "DOMAIN-SUFFIX": 3
+      },
+      "sha256": "67f5861b31232701f884efd38d9436dd89183fccbd01d6f10d791b9ef6fbf4b8"
+    },
+    "AI/midjourney": {
+      "bytes": 15,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "a7e2b66e8f1d94810b22e5ad0ed272f884ba0ea6d49e9cd0a05ee99eeda923ad"
+    },
+    "AI/mistral": {
+      "bytes": 11,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "6237e898cbc40d1a64ab9b9d75e539add258af18870fb30fa098ce83f29eb215"
+    },
+    "AI/openai": {
+      "bytes": 396,
+      "lines": 19,
+      "records": 19,
+      "types": {
+        "DOMAIN-SUFFIX": 19
+      },
+      "sha256": "443906d819e29c7cec226841d3a4e2608643c82a4f6365679cd91093daf913b9"
+    },
+    "AI/perplexity": {
+      "bytes": 97,
+      "lines": 5,
+      "records": 5,
+      "types": {
+        "DOMAIN-SUFFIX": 5
+      },
+      "sha256": "9b0138682b39852816b727be2b8d5da558a1f1142336e1a03dbd025ed0addf62"
+    },
+    "AI/poe": {
+      "bytes": 19,
+      "lines": 2,
+      "records": 2,
+      "types": {
+        "DOMAIN-SUFFIX": 2
+      },
+      "sha256": "e689a8d337b64bcf760e5d8dfe03e3d29d8558063db93acba2d1d6eb9c11003a"
+    },
+    "AI/replit": {
+      "bytes": 11,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "82219acdad628cff9282df3d7520ab533f11ede09ebd651a2dd7f97ee89382e1"
+    },
+    "AI/windsurf": {
+      "bytes": 56,
+      "lines": 4,
+      "records": 4,
+      "types": {
+        "DOMAIN-SUFFIX": 4
+      },
+      "sha256": "d6d082e40d180efbabde3b1a5bd8fe1bdc804f1a11b79d2128fe41e0b4dc4e16"
+    },
+    "Apple/apple": {
+      "bytes": 5017,
+      "lines": 329,
+      "records": 329,
+      "types": {
+        "DOMAIN-SUFFIX": 329
+      },
+      "sha256": "726be88df9ffc28055f22f40f1c0ee5e9903c902b307efb9ddb6d6f7de62de0f"
+    },
+    "Apple/developer": {
+      "bytes": 425,
+      "lines": 23,
+      "records": 23,
+      "types": {
+        "DOMAIN-SUFFIX": 23
+      },
+      "sha256": "52f0bfeb633214035f5f6c21a340e2bbe5c085cb7be9d6de67d230cce3dbb32e"
+    },
+    "Apple/icloud": {
+      "bytes": 226,
+      "lines": 22,
+      "records": 22,
+      "types": {
+        "DOMAIN-SUFFIX": 22
+      },
+      "sha256": "a8a55d13115ee7b03f52b475b44ad7395f115202feb888c17ed004a959d331f6"
+    },
+    "Apple/tv": {
+      "bytes": 171,
+      "lines": 7,
+      "records": 7,
+      "types": {
+        "DOMAIN-SUFFIX": 7
+      },
+      "sha256": "6d1e847b77704018ea32e43c1cc50a9782c6dd6d3588a4b612dec3f41a8d5079"
+    },
+    "Cloud/akamai": {
+      "bytes": 2564,
+      "lines": 96,
+      "records": 96,
+      "types": {
+        "DOMAIN-SUFFIX": 96
+      },
+      "sha256": "d3591c153b8a5165971ac386b2cd2da459666389c391010905b2bd9baac84652"
+    },
+    "Cloud/alibaba": {
+      "bytes": 136,
+      "lines": 7,
+      "records": 7,
+      "types": {
+        "DOMAIN-SUFFIX": 7
+      },
+      "sha256": "d088fcf93d2c9f5e2a9ca28fee7922288111ccbc86f06640908d8421077756c7"
+    },
+    "Cloud/aws": {
+      "bytes": 2396,
+      "lines": 96,
+      "records": 96,
+      "types": {
+        "DOMAIN-SUFFIX": 96
+      },
+      "sha256": "2a02fab59ed3eb3a62c8e384750c0bee079a7159508b1fe31061bd810c0b5e29"
+    },
+    "Cloud/bunny": {
+      "bytes": 23,
+      "lines": 2,
+      "records": 2,
+      "types": {
+        "DOMAIN-SUFFIX": 2
+      },
+      "sha256": "7c05b7e308f48bfed9bed4483b85db80a2b3939dec111f943bf13e7625f372c8"
+    },
+    "Cloud/cloudflare": {
+      "bytes": 1115,
+      "lines": 60,
+      "records": 60,
+      "types": {
+        "DOMAIN-SUFFIX": 60
+      },
+      "sha256": "a655bf5dccd6b183c222c40d890645343ac5123bc874eb4927c2f94a86aca8bb"
+    },
+    "Cloud/digitalocean": {
+      "bytes": 100,
+      "lines": 6,
+      "records": 6,
+      "types": {
+        "DOMAIN-SUFFIX": 6
+      },
+      "sha256": "ba84d381750626831de8ec8f94ce9cce8883a58355659c740552596a53314347"
+    },
+    "Cloud/fastly": {
+      "bytes": 273,
+      "lines": 14,
+      "records": 14,
+      "types": {
+        "DOMAIN-SUFFIX": 14
+      },
+      "sha256": "29762a81422228d7dfdcf5817fc1e5a2d356a8d17f55201f1bbe145c4172dc40"
+    },
+    "Cloud/hetzner": {
+      "bytes": 211,
+      "lines": 14,
+      "records": 14,
+      "types": {
+        "DOMAIN-SUFFIX": 14
+      },
+      "sha256": "1b4ef0d4118e5a2f395f7b5c657db39e6be34fd5ff6eb3589d2cdd1e479e49c1"
+    },
+    "Cloud/ibm": {
+      "bytes": 61,
+      "lines": 6,
+      "records": 6,
+      "types": {
+        "DOMAIN-SUFFIX": 6
+      },
+      "sha256": "f33a44cd12cf0589546b82860e20d61899f947d800d82a4d90e17ed2429356cf"
+    },
+    "Cloud/oracle": {
+      "bytes": 66,
+      "lines": 5,
+      "records": 5,
+      "types": {
+        "DOMAIN-SUFFIX": 5
+      },
+      "sha256": "d67958abddcd8f203e1f48641acfc8ac0220ced5c293292f3b5b8a35fe9065ed"
+    },
+    "Cloud/tencent": {
+      "bytes": 24,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "c134da81fb240ee428185db34c9357bd12164234946dc00a59223dcd63f508a9"
+    },
+    "Cloud/vultr": {
+      "bytes": 10,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "64bc64ebe16987a5d78b57ae84116bb6e1dbb58a54eb15915e7d8238e0ee1038"
+    },
+    "Developer/codespaces": {
+      "bytes": 29,
+      "lines": 2,
+      "records": 2,
+      "types": {
+        "DOMAIN-SUFFIX": 2
+      },
+      "sha256": "c50783b64a696d30717f3f86f431e956fbd5761f11413492577ddb7360edfc93"
+    },
+    "Developer/datadog": {
+      "bytes": 35,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "d61d687fa36534e0c1bd723448a47ab1549692878c9ef6d9948e00c933e9bfae"
+    },
+    "Developer/fly": {
+      "bytes": 25,
+      "lines": 3,
+      "records": 3,
+      "types": {
+        "DOMAIN-SUFFIX": 3
+      },
+      "sha256": "78facb4122e8067db5fd65c6a86f1a331b0c3c8dc9bafe2f7f1af63d8f7d5a5d"
+    },
+    "Developer/grafana": {
+      "bytes": 24,
+      "lines": 2,
+      "records": 2,
+      "types": {
+        "DOMAIN-SUFFIX": 2
+      },
+      "sha256": "329b0c5d14ef819343f9f40792da3774c9b1465e3989d0987fec56ebf1de09f3"
+    },
+    "Developer/heroku": {
+      "bytes": 154,
+      "lines": 12,
+      "records": 12,
+      "types": {
+        "DOMAIN-SUFFIX": 12
+      },
+      "sha256": "27510911fd0668b777ef42570af4a534776051c092d400c0e295161258b9f017"
+    },
+    "Developer/netlify": {
+      "bytes": 219,
+      "lines": 10,
+      "records": 10,
+      "types": {
+        "DOMAIN-SUFFIX": 10
+      },
+      "sha256": "d82075e0875d818e501a05b61a553c427b9dd0419b8c2ca6d15eff9084488502"
+    },
+    "Developer/postman": {
+      "bytes": 12,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "f04b2b43e17f4dcaa78fbc9836acbd3ce34617d8b93a75443e778ec34e5adab0"
+    },
+    "Developer/sentry": {
+      "bytes": 79,
+      "lines": 5,
+      "records": 5,
+      "types": {
+        "DOMAIN-SUFFIX": 5
+      },
+      "sha256": "de48d43e61ff7c7d4ba6f0d5981d3563e30366d9a4a132c4f12f8ecd2327cdf9"
+    },
+    "Developer/vercel": {
+      "bytes": 319,
+      "lines": 27,
+      "records": 27,
+      "types": {
+        "DOMAIN-SUFFIX": 27
+      },
+      "sha256": "5a8d3e7e95f50ca224e1821aa31ac2f43748a64825b8424d9d21c70a1a8e70a8"
+    },
+    "Google/android": {
+      "bytes": 60,
+      "lines": 4,
+      "records": 4,
+      "types": {
+        "DOMAIN-SUFFIX": 4
+      },
+      "sha256": "cfab4f60015611b4241974b7c7be61ac3b591f128dd104900812bac349a1f8d4"
+    },
+    "Google/blogger": {
+      "bytes": 988,
+      "lines": 76,
+      "records": 76,
+      "types": {
+        "DOMAIN-SUFFIX": 76
+      },
+      "sha256": "502a2a45a875deb1e30c4d8fb326cbc25e45bbdca83101a2d29982efdfa8aa3e"
+    },
+    "Google/cloud": {
+      "bytes": 46,
+      "lines": 4,
+      "records": 4,
+      "types": {
+        "DOMAIN-SUFFIX": 4
+      },
+      "sha256": "418b6c9b9f9a0bedfd5667fd8d300111e2b215dc161953d72009aab1c7b8b624"
+    },
+    "Google/developers": {
+      "bytes": 11,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "a4495e4ae53fa5007953a7b330928bd82b43f9c137660b98167d676d0205f1d8"
+    },
+    "Google/drive": {
+      "bytes": 16,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "26ab71f3c0fdbd2308c32a2672336c6bcb66c76d4f847e0ea45c7cc83cb9b1b9"
+    },
+    "Google/firebase": {
+      "bytes": 483,
+      "lines": 17,
+      "records": 17,
+      "types": {
+        "DOMAIN-SUFFIX": 17
+      },
+      "sha256": "8ce02c8d2449bd576365a4abcef23007f3325323d8da49a51342c7e6a4e80245"
+    },
+    "Google/gmail": {
+      "bytes": 31,
+      "lines": 3,
+      "records": 3,
+      "types": {
+        "DOMAIN-SUFFIX": 3
+      },
+      "sha256": "315cff1cb570899f0a25aa43d7ae28c79f9cd34325017aa2b11bb03b061f4153"
+    },
+    "Google/google": {
+      "bytes": 5706,
+      "lines": 370,
+      "records": 370,
+      "types": {
+        "DOMAIN-SUFFIX": 370
+      },
+      "sha256": "31a87a74ec5673782a46ff95a894d5e0a394cf9e9a992489b3c0b3b7087de74d"
+    },
+    "Google/maps": {
+      "bytes": 15,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "e14ef6ae9356a1666734a498aca2d2940712194a73692a55dfa4000f3e694805"
+    },
+    "Google/play": {
+      "bytes": 35,
+      "lines": 2,
+      "records": 2,
+      "types": {
+        "DOMAIN-SUFFIX": 2
+      },
+      "sha256": "9001283fa25e1330cb025849359938dac773de1bfde9a6e4bc19e008c518cab7"
+    },
+    "Google/search": {
+      "bytes": 4002,
+      "lines": 288,
+      "records": 288,
+      "types": {
+        "DOMAIN-SUFFIX": 288
+      },
+      "sha256": "ddbb3364e3fcfb0f5191c555b25fb1160e8cda1ece8cd7b1c2c7bf191929da6d"
+    },
+    "Google/workspace": {
+      "bytes": 17,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "29ea8e9ce0deb5e4a7fb8ebe78da1be8ec16aeb7739fae82135d837bcb767a84"
+    },
+    "Media/applemusic": {
+      "bytes": 176,
+      "lines": 10,
+      "records": 10,
+      "types": {
+        "DOMAIN-SUFFIX": 10
+      },
+      "sha256": "b6b2bcdc08498e934f7b96a0fbfe30f65d8125df64454c8d53bc84887a54d76a"
+    },
+    "Media/crunchyroll": {
+      "bytes": 23,
+      "lines": 2,
+      "records": 2,
+      "types": {
+        "DOMAIN-SUFFIX": 2
+      },
+      "sha256": "efbf3c4669ae9d228c010f45c4d1a4a75653f03f4ba134ef8c493c8ac04b9f04"
+    },
+    "Media/deezer": {
+      "bytes": 21,
+      "lines": 2,
+      "records": 2,
+      "types": {
+        "DOMAIN-SUFFIX": 2
+      },
+      "sha256": "23c2e7f1e74383766c0865c23df6f60a22fec4d497859a8f3e8c4477dfa827d4"
+    },
+    "Media/disney": {
+      "bytes": 187,
+      "lines": 12,
+      "records": 12,
+      "types": {
+        "DOMAIN-SUFFIX": 12
+      },
+      "sha256": "6dd551f99fe5ad20b95e94f347d5f8495586e457fb9429eb74fb406fc9b9c16f"
+    },
+    "Media/hbo": {
+      "bytes": 764,
+      "lines": 62,
+      "records": 62,
+      "types": {
+        "DOMAIN-SUFFIX": 62
+      },
+      "sha256": "9ce93a0b257c53df341b2276e76f852eb49bb7087e211566bb002282211014c8"
+    },
+    "Media/hulu": {
+      "bytes": 142,
+      "lines": 11,
+      "records": 11,
+      "types": {
+        "DOMAIN-SUFFIX": 11
+      },
+      "sha256": "427b6be72f4aae3845053543aa0c66054d55fe02f8da9845e7c1980efc48051c"
+    },
+    "Media/kick": {
+      "bytes": 9,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "dd9c86966af6536f8f3a9f7838320aa5a35a8abbf7d6ec4b1300e1377b825819"
+    },
+    "Media/netflix": {
+      "bytes": 381,
+      "lines": 23,
+      "records": 23,
+      "types": {
+        "DOMAIN-SUFFIX": 23
+      },
+      "sha256": "5cb49ff9e782db85d6c16fb61025c394cfb4001cfac39c1f92ecfb76df613912"
+    },
+    "Media/paramount": {
+      "bytes": 179,
+      "lines": 9,
+      "records": 9,
+      "types": {
+        "DOMAIN-SUFFIX": 9
+      },
+      "sha256": "3f60fee9b3cdf8acd31362aec1ab3e2e8b431c628739a86e0fe2a014b690d4db"
+    },
+    "Media/peacock": {
+      "bytes": 14,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "15a583555f713b3f52765f8390163d25172c495d8bd6ff30e019eabebba5d269"
+    },
+    "Media/plex": {
+      "bytes": 43,
+      "lines": 4,
+      "records": 4,
+      "types": {
+        "DOMAIN-SUFFIX": 4
+      },
+      "sha256": "0595b89994e571109fc2e6fe604ee442efdccdf1027ef15fc85fa2ec17859e1f"
+    },
+    "Media/primevideo": {
+      "bytes": 452,
+      "lines": 21,
+      "records": 21,
+      "types": {
+        "DOMAIN-SUFFIX": 21
+      },
+      "sha256": "c9f7d6fd77546c80637edbe6077ea30df304fc138b2fe1eb1f751a93b2d5f48b"
+    },
+    "Media/soundcloud": {
+      "bytes": 43,
+      "lines": 3,
+      "records": 3,
+      "types": {
+        "DOMAIN-SUFFIX": 3
+      },
+      "sha256": "8e29724c49eff8337fd7a7b8bc916d7f9417540f7c2e59fe911e05ba57b74a23"
+    },
+    "Media/spotify": {
+      "bytes": 489,
+      "lines": 24,
+      "records": 24,
+      "types": {
+        "DOMAIN-SUFFIX": 24
+      },
+      "sha256": "a4a7bc9a193a904301e5d89deb5345fc1544418f78cedfb3676eda6d13d2da15"
+    },
+    "Media/telegram": {
+      "bytes": 193,
+      "lines": 12,
+      "records": 12,
+      "types": {
+        "IP-CIDR": 8,
+        "IP-CIDR6": 4
+      },
+      "sha256": "53437464eec1ac4396b00e8b6ad427ed0cf54bfac6339575a2cef48d8753e961"
+    },
+    "Media/tidal": {
+      "bytes": 38,
+      "lines": 3,
+      "records": 3,
+      "types": {
+        "DOMAIN-SUFFIX": 3
+      },
+      "sha256": "dcac9bbd5ea8ad02f7c3dc4417f1db335c016f2d8912c585e51f0d73e56ae6aa"
+    },
+    "Media/tiktok": {
+      "bytes": 460,
+      "lines": 29,
+      "records": 29,
+      "types": {
+        "DOMAIN-SUFFIX": 29
+      },
+      "sha256": "bad0334dd292a744a7214e606489abdcf3fc3f6dbc1e839f2afdbb7b2c5b4055"
+    },
+    "Media/twitch": {
+      "bytes": 903,
+      "lines": 35,
+      "records": 35,
+      "types": {
+        "DOMAIN-SUFFIX": 35
+      },
+      "sha256": "6446d04ca5a7091319391d77985d819624fe4d683f1be23b534accda6c2b34fc"
+    },
+    "Media/vimeo": {
+      "bytes": 213,
+      "lines": 16,
+      "records": 16,
+      "types": {
+        "DOMAIN-SUFFIX": 16
+      },
+      "sha256": "be4c902fe31fd91cbb8e210adf3883e5ed6ba82c4719ea768e1b396600b79a28"
+    },
+    "Media/youtube": {
+      "bytes": 2221,
+      "lines": 170,
+      "records": 170,
+      "types": {
+        "DOMAIN-SUFFIX": 170
+      },
+      "sha256": "c389aba4247cabc9b089d30da36d54d50f7472ca62f887d9fa3d71217674a293"
+    },
+    "Microsoft/azure": {
+      "bytes": 1501,
+      "lines": 73,
+      "records": 73,
+      "types": {
+        "DOMAIN-SUFFIX": 73
+      },
+      "sha256": "8ddab011276581139cb6be56dfdedb6050ccf9af354d02bd576fc2c3ce4109a3"
+    },
+    "Microsoft/microsoft": {
+      "bytes": 5865,
+      "lines": 339,
+      "records": 339,
+      "types": {
+        "DOMAIN-SUFFIX": 339
+      },
+      "sha256": "31f4b96807a4d5bb1834628426a841c92526c61dfb7c088aaef55aa39a0c3361"
+    },
+    "Microsoft/nuget": {
+      "bytes": 24,
+      "lines": 2,
+      "records": 2,
+      "types": {
+        "DOMAIN-SUFFIX": 2
+      },
+      "sha256": "96876e99abdd0d22b4100580b29bc368c14199f2499a9a876d9aff85fe1800e5"
+    },
+    "Microsoft/office": {
+      "bytes": 115,
+      "lines": 8,
+      "records": 8,
+      "types": {
+        "DOMAIN-SUFFIX": 8
+      },
+      "sha256": "c244f08460487e692982bd562a76f0ba5412d35b47abf99d4d711508f4fa075a"
+    },
+    "Microsoft/onedrive": {
+      "bytes": 113,
+      "lines": 9,
+      "records": 9,
+      "types": {
+        "DOMAIN-SUFFIX": 9
+      },
+      "sha256": "c11f911d21ebedba7586e1d7e363002f6975b929b66bd92bcd0cc6becb1c9192"
+    },
+    "Microsoft/outlook": {
+      "bytes": 99,
+      "lines": 9,
+      "records": 9,
+      "types": {
+        "DOMAIN-SUFFIX": 9
+      },
+      "sha256": "0bfcf7562b0f489fc7f4b522bf015213d6829672ba507864fa542785f744be8e"
+    },
+    "Microsoft/update": {
+      "bytes": 18,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "42699240490427bd486df2d663817793b384dd7199bd7f4f69c0f3d31b155909"
+    },
+    "Microsoft/visualstudio": {
+      "bytes": 133,
+      "lines": 8,
+      "records": 8,
+      "types": {
+        "DOMAIN-SUFFIX": 8
+      },
+      "sha256": "baddbd9eef227497d9739105709bf6842e124ea8b9f5902bdb500ce61ce88730"
+    },
+    "Microsoft/xbox": {
+      "bytes": 603,
+      "lines": 41,
+      "records": 41,
+      "types": {
+        "DOMAIN-SUFFIX": 41
+      },
+      "sha256": "81786228b0a802ffe24e2a4d5c5e9dfa58481280801873181d35f8555442d468"
+    },
+    "Payment/paypal": {
+      "bytes": 2745,
+      "lines": 152,
+      "records": 152,
+      "types": {
+        "DOMAIN-SUFFIX": 152
+      },
+      "sha256": "f59ab2e920941404ebd644ca25fe25bd66a65767684b98e28f60c59127c58c49"
+    },
+    "Payment/square": {
+      "bytes": 173,
+      "lines": 12,
+      "records": 12,
+      "types": {
+        "DOMAIN-SUFFIX": 12
+      },
+      "sha256": "a07a869496b499879e82d31b274533b3da7d31e944d9e9439f53af04a4b11e9f"
+    },
+    "Payment/stripe": {
+      "bytes": 121,
+      "lines": 8,
+      "records": 8,
+      "types": {
+        "DOMAIN-SUFFIX": 8
+      },
+      "sha256": "5f386189413cf1e414d7f4a01e75e4753d39f24e1aa22f8e16cd1af2d5102755"
+    },
+    "Payment/wise": {
+      "bytes": 26,
+      "lines": 2,
+      "records": 2,
+      "types": {
+        "DOMAIN-SUFFIX": 2
+      },
+      "sha256": "54282167db7a892eac8447d905a62d7c3ba557e2bcbc5fc6823c7242f85e78f0"
+    },
+    "direct": {
+      "bytes": 3136184,
+      "lines": 115818,
+      "records": 115818,
+      "types": {
+        "DOMAIN-SUFFIX": 110290,
+        "IP-CIDR": 4149,
+        "IP-CIDR6": 1281,
+        "PROCESS-NAME": 98
+      },
+      "sha256": "001d0e9b8393a6680f186a45ab34ea2847d68a02d3e5dd08ce5ebf568e32c643"
+    },
+    "gfw": {
+      "bytes": 348309,
+      "lines": 23906,
+      "records": 23906,
+      "types": {
+        "DOMAIN-SUFFIX": 23906
+      },
+      "sha256": "c4110850c246fe02eec1ab8dcdbbfdda657b435517c88f97e00b1a08cd77772f"
+    },
+    "reject": {
+      "bytes": 4402453,
+      "lines": 209958,
+      "records": 209958,
+      "types": {
+        "DOMAIN-SUFFIX": 209958
+      },
+      "sha256": "9fe9215d5844ba6acbdd37fabfcecb3d86b3d0c9f6b5906e0fb8abdd7b533ef1"
+    },
+    "review/unresolved": {
+      "bytes": 55,
+      "lines": 1,
+      "records": 1,
+      "types": {
+        "DOMAIN-SUFFIX": 1
+      },
+      "sha256": "59d241803507e9750b28fac6792a1d846ed73d9f7b535fa836c6387054624d87"
+    }
+  }
+}

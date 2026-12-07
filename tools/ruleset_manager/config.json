@@ -1,0 +1,5563 @@
+{
+  "schema_version": 1,
+  "project": "ClashRulePro",
+  "description": "AI-curated semantic decisions for the current ruleset snapshot. The Python utility only executes these records.",
+  "dry_run": true,
+  "scope": {
+    "whitelist_dirs": [
+      "Apple",
+      "Cloud",
+      "Developer",
+      "Google",
+      "Media",
+      "Microsoft",
+      "Payment",
+      "Repository",
+      "review",
+      "AI"
+    ],
+    "exclusive_categories": [
+      "AI",
+      "Apple",
+      "Cloud",
+      "Developer",
+      "Google",
+      "Media",
+      "Microsoft",
+      "Payment",
+      "Repository"
+    ],
+    "data_files": [
+      "direct",
+      "reject",
+      "gfw"
+    ]
+  },
+  "cleanup": {
+    "empty_file_cleanup": {
+      "enabled": true,
+      "directories": [
+        "AI",
+        "Apple",
+        "Cloud",
+        "Developer",
+        "Google",
+        "Media",
+        "Microsoft",
+        "Payment",
+        "Repository",
+        "review"
+      ],
+      "preserve_paths": []
+    },
+    "whitelist_cleanup": {
+      "enabled": true,
+      "whitelist_dirs": [
+        "Apple",
+        "Cloud",
+        "Developer",
+        "Google",
+        "Media",
+        "Microsoft",
+        "Payment",
+        "Repository",
+        "review",
+        "AI"
+      ],
+      "protected_top_level": [
+        "README.md",
+        ".gitignore",
+        "direct",
+        "reject",
+        "gfw",
+        "build",
+        "docs",
+        "profiles",
+        "reports",
+        "analysis",
+        "tools"
+      ]
+    }
+  },
+  "review": {
+    "directory": "review",
+    "default_decision": "pending",
+    "historical_audit": {
+      "previously_reported_lines": 24958,
+      "previously_reported_default_target_lines": 19419,
+      "previously_reported_default_target": "gfw",
+      "source_files_available": false,
+      "backup_available_in_current_workspace": false,
+      "note": "Historical source review files and referenced worktree backup are absent from the current workspace; the old line-by-line decisions cannot be rechecked."
+    },
+    "pending_records": [
+      "discord-attachments-uploads-prd.storage.googleapis.com"
+    ]
+  },
+  "review_merge_map": [],
+  "review_rules": {
+    "default_target": null,
+    "unmapped": "retain_in_review",
+    "target_must_be_outside_review": true
+  },
+  "reject_rules": {
+    "source": "reject",
+    "target": "REJECT",
+    "semantic_role": "global enforcement list",
+    "reason": "Configured advertising-domain denylist; this is a global control list, not a business category."
+  },
+  "direct_integrations": [
+    {
+      "sources": [
+        "applications"
+      ],
+      "target": "direct",
+      "format": "classical",
+      "preserve_type": true
+    },
+    {
+      "sources": [
+        "cncidr",
+        "lancidr",
+        "private"
+      ],
+      "target": "direct",
+      "format": "classical",
+      "preserve_type": true
+    }
+  ],
+  "media_telegram": {
+    "source": "telegramcidr",
+    "target": "Media/telegram",
+    "format": "ipcidr",
+    "preserve_type": true
+  },
+  "integrations": [
+    {
+      "name": "direct_integrations",
+      "sources": [
+        "applications",
+        "cncidr",
+        "lancidr",
+        "private"
+      ],
+      "target": "direct",
+      "required_type": [
+        "IP-CIDR",
+        "IP-CIDR6",
+        "DOMAIN",
+        "DOMAIN-SUFFIX",
+        "DOMAIN-KEYWORD",
+        "PROCESS-NAME"
+      ],
+      "converters_by_source": {
+        "applications": {
+          "plain": "PROCESS-NAME,{value}"
+        },
+        "cncidr": {
+          "IP-CIDR": "IP-CIDR,{value}",
+          "IP-CIDR6": "IP-CIDR6,{value}"
+        },
+        "lancidr": {
+          "IP-CIDR": "IP-CIDR,{value}",
+          "IP-CIDR6": "IP-CIDR6,{value}"
+        },
+        "private": {
+          "plain": "DOMAIN-SUFFIX,{value}"
+        }
+      }
+    },
+    {
+      "name": "telegram_cidr",
+      "sources": [
+        "telegramcidr"
+      ],
+      "target": "Media/telegram",
+      "required_type": [
+        "IP-CIDR",
+        "IP-CIDR6"
+      ]
+    }
+  ],
+  "file_ownership": {
+    "AI/ai": {
+      "service": "Other AI products",
+      "category": "AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    "AI/anthropic": {
+      "service": "Anthropic / Claude",
+      "category": "AI",
+      "target": "Anthropic",
+      "priority": 20,
+      "reason": "First-party Anthropic and Claude hostnames in the source list."
+    },
+    "AI/character": {
+      "service": "Character.AI",
+      "category": "AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Character.AI first-party domain."
+    },
+    "AI/cohere": {
+      "service": "Cohere",
+      "category": "AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Cohere first-party domains."
+    },
+    "AI/cursor": {
+      "service": "Cursor",
+      "category": "AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Cursor product and service hostnames."
+    },
+    "AI/deepseek": {
+      "service": "DeepSeek",
+      "category": "AI",
+      "target": "DeepSeek",
+      "priority": 20,
+      "reason": "Empty source at audit time; no host decision without source evidence."
+    },
+    "AI/elevenlabs": {
+      "service": "ElevenLabs",
+      "category": "AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "ElevenLabs product and content hostnames."
+    },
+    "AI/gemini": {
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "target": "Gemini",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    "AI/groq": {
+      "service": "Groq",
+      "category": "AI",
+      "target": "Groq",
+      "priority": 20,
+      "reason": "Groq first-party domain."
+    },
+    "AI/huggingface": {
+      "service": "Hugging Face",
+      "category": "AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Hugging Face model platform and file hostnames."
+    },
+    "AI/midjourney": {
+      "service": "Midjourney",
+      "category": "AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Midjourney first-party domain."
+    },
+    "AI/mistral": {
+      "service": "Mistral AI",
+      "category": "AI",
+      "target": "Mistral AI",
+      "priority": 20,
+      "reason": "Mistral AI first-party domain."
+    },
+    "AI/openai": {
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "target": "OpenAI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    "AI/perplexity": {
+      "service": "Perplexity",
+      "category": "AI",
+      "target": "Perplexity",
+      "priority": 20,
+      "reason": "Perplexity product and upload hostnames."
+    },
+    "AI/poe": {
+      "service": "Poe",
+      "category": "AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Poe product and content hostnames."
+    },
+    "AI/replit": {
+      "service": "Replit AI",
+      "category": "AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Task priority assigns the shared Replit product domain to AI; its general IDE/AI scope cannot be separated by this hostname."
+    },
+    "AI/runway": {
+      "service": "Runway",
+      "category": "AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Empty source at audit time; no host decision without source evidence."
+    },
+    "AI/stability": {
+      "service": "Stability AI",
+      "category": "AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Empty source at audit time; no host decision without source evidence."
+    },
+    "AI/windsurf": {
+      "service": "Windsurf / Codeium",
+      "category": "AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Windsurf and Codeium product hostnames."
+    },
+    "Apple/apple": {
+      "service": "Apple ecosystem",
+      "category": "Apple",
+      "target": "Apple",
+      "priority": 60,
+      "reason": "Apple first-party ecosystem hostnames from the inventory."
+    },
+    "Apple/developer": {
+      "service": "Apple developer platform",
+      "category": "Apple",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Apple developer and developer-framework hostnames, including CloudKit."
+    },
+    "Apple/icloud": {
+      "service": "iCloud",
+      "category": "Apple",
+      "target": "Apple",
+      "priority": 60,
+      "reason": "iCloud service hostnames; CloudKit is assigned to the developer service file."
+    },
+    "Apple/music": {
+      "service": "Apple Music",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Duplicate Apple Music service list; Media owns the single active copy."
+    },
+    "Apple/tv": {
+      "service": "Apple TV",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Apple TV and iTunes video delivery endpoints."
+    },
+    "Cloud/akamai": {
+      "service": "Akamai CDN and edge services",
+      "category": "Cloud",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Akamai network and edge hostnames."
+    },
+    "Cloud/alibaba": {
+      "service": "Alibaba Cloud",
+      "category": "Cloud",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Alibaba Cloud service hostnames."
+    },
+    "Cloud/aws": {
+      "service": "Amazon Web Services",
+      "category": "Cloud",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "AWS service and storage hostnames."
+    },
+    "Cloud/azure": {
+      "service": "Azure",
+      "category": "Microsoft",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner."
+    },
+    "Cloud/bunny": {
+      "service": "Bunny CDN",
+      "category": "Cloud",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Bunny CDN hostnames."
+    },
+    "Cloud/cloudflare": {
+      "service": "Cloudflare network and platform",
+      "category": "Cloud",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Cloudflare first-party domains; this is the sole copy of the shared Cloudflare list."
+    },
+    "Cloud/digitalocean": {
+      "service": "DigitalOcean",
+      "category": "Cloud",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "DigitalOcean hosting and control-plane hostnames."
+    },
+    "Cloud/fastly": {
+      "service": "Fastly",
+      "category": "Cloud",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Fastly CDN and edge hostnames."
+    },
+    "Cloud/google": {
+      "service": "Google Cloud",
+      "category": "Google",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Duplicate Google Cloud host list; Google/cloud is the sole owner."
+    },
+    "Cloud/hetzner": {
+      "service": "Hetzner",
+      "category": "Cloud",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Hetzner hosting and network hostnames."
+    },
+    "Cloud/ibm": {
+      "service": "IBM Cloud",
+      "category": "Cloud",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "IBM Cloud hostnames."
+    },
+    "Cloud/oracle": {
+      "service": "Oracle Cloud",
+      "category": "Cloud",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Oracle cloud hostnames."
+    },
+    "Cloud/tencent": {
+      "service": "Tencent Cloud",
+      "category": "Cloud",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Tencent Cloud hostnames."
+    },
+    "Cloud/vultr": {
+      "service": "Vultr",
+      "category": "Cloud",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Vultr hosting hostname."
+    },
+    "Developer/cloudflare": {
+      "service": "Cloudflare developer platform",
+      "category": "Developer",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "This file duplicates the Cloudflare service inventory; Cloud owns the single copy."
+    },
+    "Developer/codespaces": {
+      "service": "GitHub Codespaces",
+      "category": "Developer",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "GitHub Codespaces and preview hostnames."
+    },
+    "Developer/datadog": {
+      "service": "Datadog",
+      "category": "Developer",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Datadog telemetry intake hostname."
+    },
+    "Developer/fly": {
+      "service": "Fly.io",
+      "category": "Developer",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Fly.io application and developer platform hostnames."
+    },
+    "Developer/grafana": {
+      "service": "Grafana",
+      "category": "Developer",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Grafana service hostnames."
+    },
+    "Developer/heroku": {
+      "service": "Heroku",
+      "category": "Developer",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Heroku application and platform hostnames."
+    },
+    "Developer/netlify": {
+      "service": "Netlify",
+      "category": "Developer",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Netlify developer hosting and CDN hostnames."
+    },
+    "Developer/postman": {
+      "service": "Postman",
+      "category": "Developer",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Postman developer platform hostname."
+    },
+    "Developer/replit": {
+      "service": "Replit IDE",
+      "category": "Developer",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "The shared replit.com hostname is assigned to AI under the configured AI-first rule."
+    },
+    "Developer/sentry": {
+      "service": "Sentry",
+      "category": "Developer",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Sentry developer monitoring and ingest hostnames."
+    },
+    "Developer/vercel": {
+      "service": "Vercel",
+      "category": "Developer",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Vercel and its developer tooling hostnames."
+    },
+    "Google/android": {
+      "service": "Android",
+      "category": "Google",
+      "target": "Google",
+      "priority": 60,
+      "reason": "Android ecosystem hostnames."
+    },
+    "Google/blogger": {
+      "service": "Blogger",
+      "category": "Google",
+      "target": "Google",
+      "priority": 60,
+      "reason": "Blogger and Blogspot hostnames."
+    },
+    "Google/cloud": {
+      "service": "Google Cloud",
+      "category": "Google",
+      "target": "Google",
+      "priority": 60,
+      "reason": "Google Cloud service hostnames; sole owner of Cloud Run, App Engine, and related entries."
+    },
+    "Google/developers": {
+      "service": "Google developer platform",
+      "category": "Google",
+      "target": "Google",
+      "priority": 60,
+      "reason": "Google developer hostname."
+    },
+    "Google/drive": {
+      "service": "Google Drive",
+      "category": "Google",
+      "target": "办公生产力",
+      "priority": 60,
+      "reason": "Google Drive service hostname."
+    },
+    "Google/firebase": {
+      "service": "Firebase",
+      "category": "Google",
+      "target": "Google",
+      "priority": 60,
+      "reason": "Firebase and Crashlytics hostnames."
+    },
+    "Google/gmail": {
+      "service": "Gmail",
+      "category": "Google",
+      "target": "办公生产力",
+      "priority": 60,
+      "reason": "Gmail service hostnames."
+    },
+    "Google/google": {
+      "service": "Google general services",
+      "category": "Google",
+      "target": "Google",
+      "priority": 60,
+      "reason": "General Google services after specialized services are removed to avoid duplicate ownership."
+    },
+    "Google/maps": {
+      "service": "Google Maps",
+      "category": "Google",
+      "target": "Google",
+      "priority": 60,
+      "reason": "Google Maps hostname."
+    },
+    "Google/play": {
+      "service": "Google Play",
+      "category": "Google",
+      "target": "Google",
+      "priority": 60,
+      "reason": "Google Play store hostnames."
+    },
+    "Google/search": {
+      "service": "Google Search",
+      "category": "Google",
+      "target": "Google",
+      "priority": 60,
+      "reason": "Google Search country domains and service hostnames."
+    },
+    "Google/workspace": {
+      "service": "Google Workspace groups",
+      "category": "Google",
+      "target": "办公生产力",
+      "priority": 60,
+      "reason": "Google Groups / Workspace hostname."
+    },
+    "Media/applemusic": {
+      "service": "Apple Music",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Consumer streaming service; owns the shared Apple Music hostname list."
+    },
+    "Media/crunchyroll": {
+      "service": "Crunchyroll",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Crunchyroll and VRV hostnames."
+    },
+    "Media/deezer": {
+      "service": "Deezer",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Deezer and media CDN hostnames."
+    },
+    "Media/disney": {
+      "service": "Disney streaming",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Disney+ and associated streaming hostnames."
+    },
+    "Media/hbo": {
+      "service": "HBO / Max",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "HBO and Max streaming hostnames."
+    },
+    "Media/hulu": {
+      "service": "Hulu",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Hulu streaming hostnames."
+    },
+    "Media/kick": {
+      "service": "Kick",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Kick streaming hostname."
+    },
+    "Media/netflix": {
+      "service": "Netflix",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Netflix service and test hostnames."
+    },
+    "Media/paramount": {
+      "service": "Paramount+",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Paramount streaming hostnames."
+    },
+    "Media/peacock": {
+      "service": "Peacock",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Peacock streaming hostname."
+    },
+    "Media/plex": {
+      "service": "Plex",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Plex streaming and media-server hostnames."
+    },
+    "Media/primevideo": {
+      "service": "Prime Video",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Amazon Prime Video streaming hostnames."
+    },
+    "Media/soundcloud": {
+      "service": "SoundCloud",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "SoundCloud audio platform hostnames."
+    },
+    "Media/spotify": {
+      "service": "Spotify",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Spotify streaming and content delivery hostnames."
+    },
+    "Media/telegram": {
+      "service": "Telegram IP ranges",
+      "category": "Media",
+      "target": "社交通信",
+      "priority": 35,
+      "reason": "Dedicated Telegram IP range list; retain CIDR matching behavior."
+    },
+    "Media/tidal": {
+      "service": "Tidal",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Tidal audio streaming hostnames."
+    },
+    "Media/tiktok": {
+      "service": "TikTok",
+      "category": "Media",
+      "target": "社交通信",
+      "priority": 60,
+      "reason": "TikTok media and streaming hostnames."
+    },
+    "Media/twitch": {
+      "service": "Twitch",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Twitch streaming and CDN hostnames."
+    },
+    "Media/vimeo": {
+      "service": "Vimeo",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "Vimeo and livestreaming hostnames."
+    },
+    "Media/youtube": {
+      "service": "YouTube",
+      "category": "Media",
+      "target": "媒体娱乐",
+      "priority": 60,
+      "reason": "YouTube video and CDN hostnames."
+    },
+    "Microsoft/azure": {
+      "service": "Microsoft Azure",
+      "category": "Microsoft",
+      "target": "Microsoft",
+      "priority": 60,
+      "reason": "Azure cloud hostnames; sole owner after exact duplicates are removed."
+    },
+    "Microsoft/copilot": {
+      "service": "Microsoft Copilot",
+      "category": "AI",
+      "target": "开发与下载",
+      "priority": 20,
+      "reason": "AI assistant service; moved to AI/copilot so it receives the AI target and priority."
+    },
+    "Microsoft/microsoft": {
+      "service": "Microsoft services",
+      "category": "Microsoft",
+      "target": "Microsoft",
+      "priority": 60,
+      "reason": "Microsoft first-party services after Azure product duplicates are removed."
+    },
+    "Microsoft/nuget": {
+      "service": "NuGet",
+      "category": "Microsoft",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "NuGet package registry hostnames."
+    },
+    "Microsoft/office": {
+      "service": "Microsoft Office",
+      "category": "Microsoft",
+      "target": "办公生产力",
+      "priority": 60,
+      "reason": "Office and SharePoint productivity hostnames."
+    },
+    "Microsoft/onedrive": {
+      "service": "OneDrive",
+      "category": "Microsoft",
+      "target": "办公生产力",
+      "priority": 60,
+      "reason": "OneDrive service hostnames."
+    },
+    "Microsoft/outlook": {
+      "service": "Outlook and Hotmail",
+      "category": "Microsoft",
+      "target": "办公生产力",
+      "priority": 60,
+      "reason": "Outlook and Hotmail service hostnames."
+    },
+    "Microsoft/update": {
+      "service": "Windows Update",
+      "category": "Microsoft",
+      "target": "Microsoft",
+      "priority": 60,
+      "reason": "Windows Update hostname."
+    },
+    "Microsoft/visualstudio": {
+      "service": "Visual Studio",
+      "category": "Microsoft",
+      "target": "开发与下载",
+      "priority": 60,
+      "reason": "Visual Studio and VS Code hostnames."
+    },
+    "Microsoft/xbox": {
+      "service": "Xbox",
+      "category": "Microsoft",
+      "target": "游戏",
+      "priority": 60,
+      "reason": "Xbox and Bethesda game service hostnames."
+    },
+    "Payment/paypal": {
+      "service": "PayPal and Braintree",
+      "category": "Payment",
+      "target": "PayPal",
+      "priority": 60,
+      "reason": "PayPal and Braintree payment hostnames."
+    },
+    "Payment/square": {
+      "service": "Square / Cash App",
+      "category": "Payment",
+      "target": "其他支付服务",
+      "priority": 60,
+      "reason": "Square and Cash App payment hostnames."
+    },
+    "Payment/stripe": {
+      "service": "Stripe",
+      "category": "Payment",
+      "target": "Stripe",
+      "priority": 60,
+      "reason": "Stripe payment hostnames."
+    },
+    "Payment/wise": {
+      "service": "Wise",
+      "category": "Payment",
+      "target": "Wise",
+      "priority": 60,
+      "reason": "Wise transfer hostnames."
+    },
+    "AI/copilot": {
+      "service": "Microsoft Copilot",
+      "category": "AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Microsoft Copilot is an AI assistant service; its configured provider lives in the highest-priority AI directory."
+    },
+    "direct": {
+      "service": "Global direct-routing list",
+      "category": "GLOBAL",
+      "target": "DIRECT",
+      "priority": 35,
+      "reason": "Global direct control list; not a business category."
+    },
+    "reject": {
+      "service": "Advertising-domain rejection list",
+      "category": "GLOBAL",
+      "target": "REJECT",
+      "priority": 0,
+      "reason": "Global enforcement list configured to reject matching domains."
+    },
+    "gfw": {
+      "service": "Legacy global catch-all",
+      "category": "GLOBAL",
+      "target": "国际通用",
+      "priority": 90,
+      "reason": "Global fallback set retained as a control list after specific AI and business providers."
+    }
+  },
+  "domain_ownership": [
+    {
+      "domain": "aadrm.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure",
+        "Microsoft/microsoft"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azure",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azure-api.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azure-devices-int.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azure-devices.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azure-dns.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azure-dns.info",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azure-dns.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azure-dns.org",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azure-mobile.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azure-sphere.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azure-test.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azure.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azure.microsoft.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azure.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azurecomcdn.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azurecomm.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azurecontainer.io",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azurecosmos.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azurecosmosdb.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azurecosmosdb.info",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azurecosmosdb.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azurecr.io",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azuredatabricks.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azuredevopslaunch.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azuredigitaltwin.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azuredigitaltwins.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azuredigitaltwins.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azuredns-prd.info",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azuredns-prd.org",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azureedge-test.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azureedge.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azureedge.us",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azurefd.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azureiotcentral.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azureiotsolutions.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azureiotsuite.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azuremarketplace.microsoft.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azureplanetscale.info",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azureplanetscale.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azureserviceprofiler.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azuresmartspaces.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azurestackvalidation.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azurestaticapps.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "azurewebsites.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "bingsettingssearch.trafficmanager.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "botframework.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure",
+        "Microsoft/microsoft"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "client-teamviewer-com.trafficmanager.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudapp.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cosmosdb.info",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cosmosdb.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "dc.applicationinsights.azure.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "devopsms.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "dotnetcli.trafficmanager.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "epc-de-agent-proxy.germanywestcentral.cloudapp.azure.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "gigabyte2.azureedge.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "gotcosmos.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "live.applicationinsights.azure.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "management-azure-devices-int.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "management-azure-devices.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "microsoftazuread-sso.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "microsoftazuresponsorships.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "microsofteca.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure",
+        "Microsoft/microsoft"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "microsoftiotcentral.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure",
+        "Microsoft/microsoft"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "playfab.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure",
+        "Microsoft/microsoft"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "playfabapi.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure",
+        "Microsoft/microsoft"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "serverlesslibrary.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "sundry-star-net-geo.trafficmanager.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "trafficmanager.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "tryfunctions.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "vscode-sync-insiders.trafficmanager.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "vscode-sync.trafficmanager.net",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "windowsazure.com",
+      "service": "Microsoft Azure",
+      "owner_category": "Microsoft",
+      "owner_file": null,
+      "target": "Microsoft",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Azure is Microsoft cloud; Microsoft/azure is the sole owner.",
+      "remove_from": [
+        "Cloud/azure"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "argotunnel.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "browser.run",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cf-ipfs.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cfargotunnel.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cfdata.org",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cfl.re",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflare-dns.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflare-ech.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflare-esni.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflare-gateway.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflare-ipfs.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflare-quic.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflare-terms-of-service-abuse.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflare.app",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflare.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflare.dev",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflare.net",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflare.pay",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflare.tv",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflareaccess.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflareapps.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflarebolt.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflarebrowser.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflarechallenge.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflareclient.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflarecp.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflareok.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflarepartners.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflareportal.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflarepreview.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflareregistrar.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflareresearch.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflareresolve.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflaressl.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflarestatus.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflarestorage.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflarestream.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflaresupport.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflaretest.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflarewarp.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudflareworkers.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "encryptedsni.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "every1dns.net",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "foundationdns.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "foundationdns.net",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "foundationdns.org",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "imagedelivery.net",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "isbgpsafeyet.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "one.one.one",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "pacloudflare.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "pages.dev",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "r2.dev",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "teamviewer.com.cdn.cloudflare.net",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "time.cloudflare.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "trycloudflare.com",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "videodelivery.net",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "warp.plus",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "workers.dev",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "www.quora.com.cdn.cloudflare.net",
+      "service": "Cloudflare",
+      "owner_category": "Cloud",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Cloudflare domains are one network/platform service inventory; keep the Cloud source as the single owner.",
+      "remove_from": [
+        "Developer/cloudflare"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "applemusic.berlin",
+      "service": "Apple Music",
+      "owner_category": "Media",
+      "owner_file": null,
+      "target": "媒体娱乐",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Apple Music is a streaming service; keep the Media provider as its sole owner.",
+      "remove_from": [
+        "Apple/music"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "applemusic.co",
+      "service": "Apple Music",
+      "owner_category": "Media",
+      "owner_file": null,
+      "target": "媒体娱乐",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Apple Music is a streaming service; keep the Media provider as its sole owner.",
+      "remove_from": [
+        "Apple/music"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "applemusic.com",
+      "service": "Apple Music",
+      "owner_category": "Media",
+      "owner_file": null,
+      "target": "媒体娱乐",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Apple Music is a streaming service; keep the Media provider as its sole owner.",
+      "remove_from": [
+        "Apple/music"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "applemusic.com.au",
+      "service": "Apple Music",
+      "owner_category": "Media",
+      "owner_file": null,
+      "target": "媒体娱乐",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Apple Music is a streaming service; keep the Media provider as its sole owner.",
+      "remove_from": [
+        "Apple/music"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "applemusic.hamburg",
+      "service": "Apple Music",
+      "owner_category": "Media",
+      "owner_file": null,
+      "target": "媒体娱乐",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Apple Music is a streaming service; keep the Media provider as its sole owner.",
+      "remove_from": [
+        "Apple/music"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "applemusic.wang",
+      "service": "Apple Music",
+      "owner_category": "Media",
+      "owner_file": null,
+      "target": "媒体娱乐",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Apple Music is a streaming service; keep the Media provider as its sole owner.",
+      "remove_from": [
+        "Apple/music"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "applemusicconnect.com",
+      "service": "Apple Music",
+      "owner_category": "Media",
+      "owner_file": null,
+      "target": "媒体娱乐",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Apple Music is a streaming service; keep the Media provider as its sole owner.",
+      "remove_from": [
+        "Apple/music"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "applemusicfestival.com",
+      "service": "Apple Music",
+      "owner_category": "Media",
+      "owner_file": null,
+      "target": "媒体娱乐",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Apple Music is a streaming service; keep the Media provider as its sole owner.",
+      "remove_from": [
+        "Apple/music"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "musickit.net",
+      "service": "Apple Music",
+      "owner_category": "Media",
+      "owner_file": null,
+      "target": "媒体娱乐",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Apple Music is a streaming service; keep the Media provider as its sole owner.",
+      "remove_from": [
+        "Apple/music"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "wwwapplemusic.com",
+      "service": "Apple Music",
+      "owner_category": "Media",
+      "owner_file": null,
+      "target": "媒体娱乐",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Apple Music is a streaming service; keep the Media provider as its sole owner.",
+      "remove_from": [
+        "Apple/music"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "appspot.com",
+      "service": "Google Cloud",
+      "owner_category": "Google",
+      "owner_file": null,
+      "target": "Google",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Google Cloud endpoints belong to Google/cloud; remove the duplicate Cloud classification.",
+      "remove_from": [
+        "Cloud/google",
+        "Google/google"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "cloudfunctions.net",
+      "service": "Google Cloud",
+      "owner_category": "Google",
+      "owner_file": null,
+      "target": "Google",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Google Cloud endpoints belong to Google/cloud; remove the duplicate Cloud classification.",
+      "remove_from": [
+        "Cloud/google"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "gcr.io",
+      "service": "Google Cloud",
+      "owner_category": "Google",
+      "owner_file": null,
+      "target": "Google",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Google Cloud endpoints belong to Google/cloud; remove the duplicate Cloud classification.",
+      "remove_from": [
+        "Cloud/google"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "run.app",
+      "service": "Google Cloud",
+      "owner_category": "Google",
+      "owner_file": null,
+      "target": "Google",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "Google Cloud endpoints belong to Google/cloud; remove the duplicate Cloud classification.",
+      "remove_from": [
+        "Cloud/google"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "discord-attachments-uploads-prd.storage.googleapis.com",
+      "service": "Discord attachment delivery (hosted on Google storage)",
+      "owner_category": "review",
+      "owner_file": "review/unresolved",
+      "target": null,
+      "priority": null,
+      "decision": "review",
+      "reason": "The hostname identifies a Discord attachment endpoint hosted under Google storage; the available list does not establish the intended Discord policy target, so exclude it from Google business sets and retain it for review.",
+      "remove_from": [
+        "Cloud/google",
+        "Google/cloud",
+        "Google/google"
+      ],
+      "write_owner": true,
+      "owner_record": "discord-attachments-uploads-prd.storage.googleapis.com"
+    },
+    {
+      "domain": "replit.com",
+      "service": "Replit AI",
+      "owner_category": "AI",
+      "owner_file": null,
+      "target": "其他 AI",
+      "priority": 20,
+      "decision": "retain",
+      "reason": "The shared replit.com host cannot distinguish IDE from AI features; the task explicitly gives AI precedence for Replit AI, so AI owns this domain.",
+      "remove_from": [
+        "Developer/replit"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "apple-cloudkit.com",
+      "service": "Apple CloudKit developer service",
+      "owner_category": "Apple",
+      "owner_file": null,
+      "target": "开发与下载",
+      "priority": 30,
+      "decision": "retain",
+      "reason": "apple-cloudkit.com is a CloudKit developer API; Apple/developer is its single owner.",
+      "remove_from": [
+        "Apple/icloud"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "copilot-proxy.githubusercontent.com",
+      "service": "Microsoft Copilot",
+      "owner_category": "AI",
+      "owner_file": "AI/copilot",
+      "target": "其他 AI",
+      "priority": 20,
+      "decision": "retain",
+      "reason": "Microsoft Copilot endpoints are AI assistant services; AI owns them and the profile target is the AI policy group.",
+      "remove_from": [
+        "Microsoft/copilot"
+      ],
+      "write_owner": true
+    },
+    {
+      "domain": "copilot-stg.com",
+      "service": "Microsoft Copilot",
+      "owner_category": "AI",
+      "owner_file": "AI/copilot",
+      "target": "其他 AI",
+      "priority": 20,
+      "decision": "retain",
+      "reason": "Microsoft Copilot endpoints are AI assistant services; AI owns them and the profile target is the AI policy group.",
+      "remove_from": [
+        "Microsoft/copilot"
+      ],
+      "write_owner": true
+    },
+    {
+      "domain": "copilot-workspace.githubnext.com",
+      "service": "Microsoft Copilot",
+      "owner_category": "AI",
+      "owner_file": "AI/copilot",
+      "target": "其他 AI",
+      "priority": 20,
+      "decision": "retain",
+      "reason": "Microsoft Copilot endpoints are AI assistant services; AI owns them and the profile target is the AI policy group.",
+      "remove_from": [
+        "Microsoft/copilot"
+      ],
+      "write_owner": true
+    },
+    {
+      "domain": "copilot.com",
+      "service": "Microsoft Copilot",
+      "owner_category": "AI",
+      "owner_file": "AI/copilot",
+      "target": "其他 AI",
+      "priority": 20,
+      "decision": "retain",
+      "reason": "Microsoft Copilot endpoints are AI assistant services; AI owns them and the profile target is the AI policy group.",
+      "remove_from": [
+        "Microsoft/copilot"
+      ],
+      "write_owner": true
+    },
+    {
+      "domain": "copilotprodattachments.blob.core.windows.net",
+      "service": "Microsoft Copilot",
+      "owner_category": "AI",
+      "owner_file": "AI/copilot",
+      "target": "其他 AI",
+      "priority": 20,
+      "decision": "retain",
+      "reason": "Microsoft Copilot endpoints are AI assistant services; AI owns them and the profile target is the AI policy group.",
+      "remove_from": [
+        "Microsoft/copilot"
+      ],
+      "write_owner": true
+    },
+    {
+      "domain": "githubcopilot.com",
+      "service": "Microsoft Copilot",
+      "owner_category": "AI",
+      "owner_file": "AI/copilot",
+      "target": "其他 AI",
+      "priority": 20,
+      "decision": "retain",
+      "reason": "Microsoft Copilot endpoints are AI assistant services; AI owns them and the profile target is the AI policy group.",
+      "remove_from": [
+        "Microsoft/copilot"
+      ],
+      "write_owner": true
+    },
+    {
+      "domain": "production-copilot-host-westus.webpubsub.azure.com",
+      "service": "Microsoft Copilot",
+      "owner_category": "AI",
+      "owner_file": "AI/copilot",
+      "target": "其他 AI",
+      "priority": 20,
+      "decision": "retain",
+      "reason": "Microsoft Copilot endpoints are AI assistant services; AI owns them and the profile target is the AI policy group.",
+      "remove_from": [
+        "Microsoft/copilot"
+      ],
+      "write_owner": true
+    },
+    {
+      "domain": "kimi.ai",
+      "service": "Kimi and MiniMax AI",
+      "owner_category": "AI",
+      "owner_file": null,
+      "target": "其他 AI",
+      "priority": 20,
+      "decision": "retain",
+      "reason": "The configured AI-first policy owns these AI service domains; remove their direct-route duplicates.",
+      "remove_from": [
+        "direct"
+      ],
+      "write_owner": false
+    },
+    {
+      "domain": "minimax.io",
+      "service": "Kimi and MiniMax AI",
+      "owner_category": "AI",
+      "owner_file": null,
+      "target": "其他 AI",
+      "priority": 20,
+      "decision": "retain",
+      "reason": "The configured AI-first policy owns these AI service domains; remove their direct-route duplicates.",
+      "remove_from": [
+        "direct"
+      ],
+      "write_owner": false
+    }
+  ],
+  "ai_domain_inventory": [
+    {
+      "domain": "cerebras.ai",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "civitai.com",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "comfy.org",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "comfyci.org",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "comfyregistry.org",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "deepwiki.com",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "devin.ai",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "gamma.app",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "grok.com",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "h2o.ai",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "jasper.ai",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "kimi.ai",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "langchain.com",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "llama.com",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "lmstudio.ai",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "lovart.ai",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "manus.im",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "manuscdn.com",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "meta.ai",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "metaaiusercontent.com",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "minimax.io",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "notegpt.io",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "nousresearch.com",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "ollama.com",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "openart.ai",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "openrouter.ai",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "sider.ai",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "tripo3d.ai",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "x.ai",
+      "service": "Other AI products",
+      "category": "AI",
+      "source": "AI/ai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Various AI applications explicitly named by their domains."
+    },
+    {
+      "domain": "anthropic.com",
+      "service": "Anthropic / Claude",
+      "category": "AI",
+      "source": "AI/anthropic",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "First-party Anthropic and Claude hostnames in the source list."
+    },
+    {
+      "domain": "claude.ai",
+      "service": "Anthropic / Claude",
+      "category": "AI",
+      "source": "AI/anthropic",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "First-party Anthropic and Claude hostnames in the source list."
+    },
+    {
+      "domain": "claude.app",
+      "service": "Anthropic / Claude",
+      "category": "AI",
+      "source": "AI/anthropic",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "First-party Anthropic and Claude hostnames in the source list."
+    },
+    {
+      "domain": "claude.com",
+      "service": "Anthropic / Claude",
+      "category": "AI",
+      "source": "AI/anthropic",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "First-party Anthropic and Claude hostnames in the source list."
+    },
+    {
+      "domain": "claude.dev",
+      "service": "Anthropic / Claude",
+      "category": "AI",
+      "source": "AI/anthropic",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "First-party Anthropic and Claude hostnames in the source list."
+    },
+    {
+      "domain": "claude.new",
+      "service": "Anthropic / Claude",
+      "category": "AI",
+      "source": "AI/anthropic",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "First-party Anthropic and Claude hostnames in the source list."
+    },
+    {
+      "domain": "claude.site",
+      "service": "Anthropic / Claude",
+      "category": "AI",
+      "source": "AI/anthropic",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "First-party Anthropic and Claude hostnames in the source list."
+    },
+    {
+      "domain": "claudeacademy.com",
+      "service": "Anthropic / Claude",
+      "category": "AI",
+      "source": "AI/anthropic",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "First-party Anthropic and Claude hostnames in the source list."
+    },
+    {
+      "domain": "claudepages.dev",
+      "service": "Anthropic / Claude",
+      "category": "AI",
+      "source": "AI/anthropic",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "First-party Anthropic and Claude hostnames in the source list."
+    },
+    {
+      "domain": "claudeusercontent.com",
+      "service": "Anthropic / Claude",
+      "category": "AI",
+      "source": "AI/anthropic",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "First-party Anthropic and Claude hostnames in the source list."
+    },
+    {
+      "domain": "servd-anthropic-website.b-cdn.net",
+      "service": "Anthropic / Claude",
+      "category": "AI",
+      "source": "AI/anthropic",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "First-party Anthropic and Claude hostnames in the source list."
+    },
+    {
+      "domain": "character.ai",
+      "service": "Character.AI",
+      "category": "AI",
+      "source": "AI/character",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Character.AI first-party domain."
+    },
+    {
+      "domain": "cohere.ai",
+      "service": "Cohere",
+      "category": "AI",
+      "source": "AI/cohere",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Cohere first-party domains."
+    },
+    {
+      "domain": "cohere.com",
+      "service": "Cohere",
+      "category": "AI",
+      "source": "AI/cohere",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Cohere first-party domains."
+    },
+    {
+      "domain": "cursor-cdn.com",
+      "service": "Cursor",
+      "category": "AI",
+      "source": "AI/cursor",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Cursor product and service hostnames."
+    },
+    {
+      "domain": "cursor.com",
+      "service": "Cursor",
+      "category": "AI",
+      "source": "AI/cursor",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Cursor product and service hostnames."
+    },
+    {
+      "domain": "cursor.sh",
+      "service": "Cursor",
+      "category": "AI",
+      "source": "AI/cursor",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Cursor product and service hostnames."
+    },
+    {
+      "domain": "cursorapi.com",
+      "service": "Cursor",
+      "category": "AI",
+      "source": "AI/cursor",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Cursor product and service hostnames."
+    },
+    {
+      "domain": "cursorvm.com",
+      "service": "Cursor",
+      "category": "AI",
+      "source": "AI/cursor",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Cursor product and service hostnames."
+    },
+    {
+      "domain": "elevenlabs.com",
+      "service": "ElevenLabs",
+      "category": "AI",
+      "source": "AI/elevenlabs",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "ElevenLabs product and content hostnames."
+    },
+    {
+      "domain": "elevenlabs.io",
+      "service": "ElevenLabs",
+      "category": "AI",
+      "source": "AI/elevenlabs",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "ElevenLabs product and content hostnames."
+    },
+    {
+      "domain": "elevenlabsusercontent.com",
+      "service": "ElevenLabs",
+      "category": "AI",
+      "source": "AI/elevenlabs",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "ElevenLabs product and content hostnames."
+    },
+    {
+      "domain": "ai.google.dev",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "ai.studio",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "alkalicore-pa.clients6.google.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "alkalimakersuite-pa.clients6.google.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "antigravity-pa.googleapis.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "antigravity.googleapis.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "appsgenaiserver-pa.clients.google.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "appsgenaiserver-pa.clients6.google.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "appsgenaiserver-pa.googleapis.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "cloudaicompanion.googleapis.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "cloudcode-pa.googleapis.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "daily-cloudcode-pa.googleapis.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "deepmind.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "geminiweb-pa.clients.google.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "geminiweb-pa.clients6.google.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "gemma.ai",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "google.ai",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "notebooklm-pa.googleapis.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "notebooklm.googleapis.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "webchannel-alkalimakersuite-pa.clients6.google.com",
+      "service": "Google AI: Gemini, NotebookLM, and related endpoints",
+      "category": "AI",
+      "source": "AI/gemini",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Google-hosted AI endpoints identified by Gemini, NotebookLM, Gemma, Antigravity, Cloud Code, and AI Studio names."
+    },
+    {
+      "domain": "groq.com",
+      "service": "Groq",
+      "category": "AI",
+      "source": "AI/groq",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Groq first-party domain."
+    },
+    {
+      "domain": "hf.co",
+      "service": "Hugging Face",
+      "category": "AI",
+      "source": "AI/huggingface",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Hugging Face model platform and file hostnames."
+    },
+    {
+      "domain": "hf.space",
+      "service": "Hugging Face",
+      "category": "AI",
+      "source": "AI/huggingface",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Hugging Face model platform and file hostnames."
+    },
+    {
+      "domain": "huggingface.co",
+      "service": "Hugging Face",
+      "category": "AI",
+      "source": "AI/huggingface",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Hugging Face model platform and file hostnames."
+    },
+    {
+      "domain": "midjourney.com",
+      "service": "Midjourney",
+      "category": "AI",
+      "source": "AI/midjourney",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Midjourney first-party domain."
+    },
+    {
+      "domain": "mistral.ai",
+      "service": "Mistral AI",
+      "category": "AI",
+      "source": "AI/mistral",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Mistral AI first-party domain."
+    },
+    {
+      "domain": "chat.com",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "chatgpt.com",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "chatgpt.livekit.cloud",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "chatgpt.site",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "crixet.com",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "oaistatic.com",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "oaistatsig.com",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "oaiusercontent.com",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "openai.com",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "openai.org",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "openaiapi-site.azureedge.net",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "openaiassets.blob.core.windows.net",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "openaicom.imgix.net",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "openaicomproductionae4b.blob.core.windows.net",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "openaimerge.com",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "production-openaicom-storage.azureedge.net",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "searchgpt.com",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "sora.com",
+      "service": "OpenAI: ChatGPT, SearchGPT, and Sora",
+      "category": "AI",
+      "source": "AI/openai",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "OpenAI product, API, asset, and service hostnames listed in the source."
+    },
+    {
+      "domain": "perplexity.ai",
+      "service": "Perplexity",
+      "category": "AI",
+      "source": "AI/perplexity",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Perplexity product and upload hostnames."
+    },
+    {
+      "domain": "perplexity.com",
+      "service": "Perplexity",
+      "category": "AI",
+      "source": "AI/perplexity",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Perplexity product and upload hostnames."
+    },
+    {
+      "domain": "ppl-ai-file-upload.s3.amazonaws.com",
+      "service": "Perplexity",
+      "category": "AI",
+      "source": "AI/perplexity",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Perplexity product and upload hostnames."
+    },
+    {
+      "domain": "pplx-res.cloudinary.com",
+      "service": "Perplexity",
+      "category": "AI",
+      "source": "AI/perplexity",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Perplexity product and upload hostnames."
+    },
+    {
+      "domain": "pplx.ai",
+      "service": "Perplexity",
+      "category": "AI",
+      "source": "AI/perplexity",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Perplexity product and upload hostnames."
+    },
+    {
+      "domain": "poe.com",
+      "service": "Poe",
+      "category": "AI",
+      "source": "AI/poe",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Poe product and content hostnames."
+    },
+    {
+      "domain": "poecdn.net",
+      "service": "Poe",
+      "category": "AI",
+      "source": "AI/poe",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Poe product and content hostnames."
+    },
+    {
+      "domain": "replit.com",
+      "service": "Replit AI",
+      "category": "AI",
+      "source": "AI/replit",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Task priority assigns the shared Replit product domain to AI; its general IDE/AI scope cannot be separated by this hostname."
+    },
+    {
+      "domain": "codeium.com",
+      "service": "Windsurf / Codeium",
+      "category": "AI",
+      "source": "AI/windsurf",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Windsurf and Codeium product hostnames."
+    },
+    {
+      "domain": "codeiumdata.com",
+      "service": "Windsurf / Codeium",
+      "category": "AI",
+      "source": "AI/windsurf",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Windsurf and Codeium product hostnames."
+    },
+    {
+      "domain": "windsurf.build",
+      "service": "Windsurf / Codeium",
+      "category": "AI",
+      "source": "AI/windsurf",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Windsurf and Codeium product hostnames."
+    },
+    {
+      "domain": "windsurf.com",
+      "service": "Windsurf / Codeium",
+      "category": "AI",
+      "source": "AI/windsurf",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "Windsurf and Codeium product hostnames."
+    },
+    {
+      "domain": "copilot-proxy.githubusercontent.com",
+      "service": "Microsoft Copilot",
+      "category": "AI",
+      "source": "AI/copilot",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "AI assistant service; moved to AI/copilot so it receives the AI target and priority."
+    },
+    {
+      "domain": "copilot-stg.com",
+      "service": "Microsoft Copilot",
+      "category": "AI",
+      "source": "AI/copilot",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "AI assistant service; moved to AI/copilot so it receives the AI target and priority."
+    },
+    {
+      "domain": "copilot-workspace.githubnext.com",
+      "service": "Microsoft Copilot",
+      "category": "AI",
+      "source": "AI/copilot",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "AI assistant service; moved to AI/copilot so it receives the AI target and priority."
+    },
+    {
+      "domain": "copilot.com",
+      "service": "Microsoft Copilot",
+      "category": "AI",
+      "source": "AI/copilot",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "AI assistant service; moved to AI/copilot so it receives the AI target and priority."
+    },
+    {
+      "domain": "copilotprodattachments.blob.core.windows.net",
+      "service": "Microsoft Copilot",
+      "category": "AI",
+      "source": "AI/copilot",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "AI assistant service; moved to AI/copilot so it receives the AI target and priority."
+    },
+    {
+      "domain": "githubcopilot.com",
+      "service": "Microsoft Copilot",
+      "category": "AI",
+      "source": "AI/copilot",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "AI assistant service; moved to AI/copilot so it receives the AI target and priority."
+    },
+    {
+      "domain": "production-copilot-host-westus.webpubsub.azure.com",
+      "service": "Microsoft Copilot",
+      "category": "AI",
+      "source": "AI/copilot",
+      "target": "其他 AI",
+      "priority": 20,
+      "reason": "AI assistant service; moved to AI/copilot so it receives the AI target and priority."
+    }
+  ],
+  "keyword_rules": [
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "chatgpt",
+      "service": "OpenAI",
+      "target": "OpenAI",
+      "priority": 10,
+      "order": 0,
+      "reason": "Distinctive product label present in ChatGPT hostnames.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "openai",
+      "service": "OpenAI",
+      "target": "OpenAI",
+      "priority": 10,
+      "order": 1,
+      "reason": "First-party vendor label used by the OpenAI domain family.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "searchgpt",
+      "service": "SearchGPT",
+      "target": "OpenAI",
+      "priority": 10,
+      "order": 2,
+      "reason": "Distinctive product label present in searchgpt.com.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "gemini",
+      "service": "Gemini",
+      "target": "Gemini",
+      "priority": 10,
+      "order": 3,
+      "reason": "AI product label present in Google AI endpoints.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "deepmind",
+      "service": "DeepMind",
+      "target": "Gemini",
+      "priority": 10,
+      "order": 4,
+      "reason": "Distinctive service label in the AI host inventory.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "notebooklm",
+      "service": "NotebookLM",
+      "target": "Gemini",
+      "priority": 10,
+      "order": 5,
+      "reason": "Distinctive AI product label in the AI host inventory.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "gemma",
+      "service": "Gemma",
+      "target": "Gemini",
+      "priority": 10,
+      "order": 6,
+      "reason": "Distinctive model family label in the AI host inventory.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "antigravity",
+      "service": "Antigravity",
+      "target": "Gemini",
+      "priority": 10,
+      "order": 7,
+      "reason": "Distinctive AI service label in the AI host inventory.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "cloudcode",
+      "service": "Cloud Code",
+      "target": "Gemini",
+      "priority": 10,
+      "order": 8,
+      "reason": "Distinctive AI service label in the AI host inventory.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "cloudaicompanion",
+      "service": "Google AI companion",
+      "target": "Gemini",
+      "priority": 10,
+      "order": 9,
+      "reason": "Distinctive AI service label in the AI host inventory.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "appsgenaiserver",
+      "service": "Google AI Apps",
+      "target": "Gemini",
+      "priority": 10,
+      "order": 10,
+      "reason": "Distinctive AI service label in the AI host inventory.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "claude",
+      "service": "Claude",
+      "target": "Anthropic",
+      "priority": 10,
+      "order": 11,
+      "reason": "Distinctive Anthropic product label present in the source inventory.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "anthropic",
+      "service": "Anthropic",
+      "target": "Anthropic",
+      "priority": 10,
+      "order": 12,
+      "reason": "First-party vendor label used by Anthropic endpoints.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "groq",
+      "service": "Groq",
+      "target": "Groq",
+      "priority": 10,
+      "order": 13,
+      "reason": "Distinctive vendor label present in groq.com.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "mistral",
+      "service": "Mistral AI",
+      "target": "Mistral AI",
+      "priority": 10,
+      "order": 14,
+      "reason": "Distinctive vendor label present in mistral.ai.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "perplexity",
+      "service": "Perplexity",
+      "target": "Perplexity",
+      "priority": 10,
+      "order": 15,
+      "reason": "Distinctive vendor label present in Perplexity domains.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "pplx",
+      "service": "Perplexity infrastructure",
+      "target": "Perplexity",
+      "priority": 10,
+      "order": 16,
+      "reason": "Distinctive service alias present in Perplexity hostnames.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "ppl-ai",
+      "service": "Perplexity uploads",
+      "target": "Perplexity",
+      "priority": 10,
+      "order": 17,
+      "reason": "Distinctive upload service label present in the AI source.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "grok",
+      "service": "Grok",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 18,
+      "reason": "Distinctive AI service label present in grok.com.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "cohere",
+      "service": "Cohere",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 19,
+      "reason": "First-party vendor label present in Cohere domains.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "elevenlabs",
+      "service": "ElevenLabs",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 20,
+      "reason": "Distinctive vendor label present in ElevenLabs domains.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "midjourney",
+      "service": "Midjourney",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 21,
+      "reason": "Distinctive vendor label present in midjourney.com.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "huggingface",
+      "service": "Hugging Face",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 22,
+      "reason": "Distinctive vendor label present in Hugging Face domains.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "windsurf",
+      "service": "Windsurf",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 23,
+      "reason": "Distinctive product label present in Windsurf domains.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "codeium",
+      "service": "Codeium",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 24,
+      "reason": "Distinctive vendor label present in Codeium domains.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "ollama",
+      "service": "Ollama",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 25,
+      "reason": "Distinctive vendor label present in ollama.com.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "openrouter",
+      "service": "OpenRouter",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 26,
+      "reason": "Distinctive vendor label present in OpenRouter domains.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "langchain",
+      "service": "LangChain",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 27,
+      "reason": "Distinctive vendor label present in langchain.com.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "civitai",
+      "service": "Civitai",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 28,
+      "reason": "Distinctive vendor label present in civitai.com.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "cerebras",
+      "service": "Cerebras",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 29,
+      "reason": "Distinctive vendor label present in cerebras.ai.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "kimi",
+      "service": "Kimi",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 30,
+      "reason": "Distinctive service label present in kimi.ai.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "minimax",
+      "service": "MiniMax",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 31,
+      "reason": "Distinctive vendor label present in minimax.io.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "manus",
+      "service": "Manus",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 32,
+      "reason": "Distinctive service label present in Manus domains.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "lovart",
+      "service": "Lovart",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 33,
+      "reason": "Distinctive service label present in lovart.ai.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "openart",
+      "service": "OpenArt",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 34,
+      "reason": "Distinctive service label present in openart.ai.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "tripo3d",
+      "service": "Tripo",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 35,
+      "reason": "Distinctive service label present in tripo3d.ai.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "notegpt",
+      "service": "NoteGPT",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 36,
+      "reason": "Distinctive service label present in notegpt.io.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "nousresearch",
+      "service": "Nous Research",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 37,
+      "reason": "Distinctive vendor label present in nousresearch.com.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "deepwiki",
+      "service": "DeepWiki",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 38,
+      "reason": "Distinctive service label present in deepwiki.com.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "jasper",
+      "service": "Jasper",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 39,
+      "reason": "Distinctive vendor label present in jasper.ai.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-KEYWORD",
+      "value": "lmstudio",
+      "service": "LM Studio",
+      "target": "其他 AI",
+      "priority": 10,
+      "order": 40,
+      "reason": "Distinctive product label present in lmstudio.ai.",
+      "enabled": true
+    }
+  ],
+  "suffix_rules": [
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "chat.com",
+      "service": "OpenAI",
+      "target": "OpenAI",
+      "priority": 20,
+      "order": 0,
+      "reason": "OpenAI service hostname not covered by the chatgpt token.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "ai.studio",
+      "service": "Google AI",
+      "target": "Gemini",
+      "priority": 20,
+      "order": 1,
+      "reason": "Google AI Studio service hostname.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "ai.google.dev",
+      "service": "Google AI",
+      "target": "Gemini",
+      "priority": 20,
+      "order": 2,
+      "reason": "Google AI developer endpoint.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "google.ai",
+      "service": "Google AI",
+      "target": "Gemini",
+      "priority": 20,
+      "order": 3,
+      "reason": "Google AI top-level service domain.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "crixet.com",
+      "service": "OpenAI assets",
+      "target": "OpenAI",
+      "priority": 20,
+      "order": 4,
+      "reason": "OpenAI-associated service domain without an identifying vendor keyword.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "character.ai",
+      "service": "Character.AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "order": 5,
+      "reason": "Dedicated Character.AI domain.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "x.ai",
+      "service": "xAI",
+      "target": "其他 AI",
+      "priority": 20,
+      "order": 6,
+      "reason": "Dedicated xAI domain.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "h2o.ai",
+      "service": "H2O AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "order": 7,
+      "reason": "Dedicated H2O AI domain.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "meta.ai",
+      "service": "Meta AI",
+      "target": "其他 AI",
+      "priority": 20,
+      "order": 8,
+      "reason": "Dedicated Meta AI domain.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "metaaiusercontent.com",
+      "service": "Meta AI assets",
+      "target": "其他 AI",
+      "priority": 20,
+      "order": 9,
+      "reason": "Meta AI content delivery domain.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "poe.com",
+      "service": "Poe",
+      "target": "其他 AI",
+      "priority": 20,
+      "order": 10,
+      "reason": "Poe service domain.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "poecdn.net",
+      "service": "Poe assets",
+      "target": "其他 AI",
+      "priority": 20,
+      "order": 11,
+      "reason": "Poe content delivery domain.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "sider.ai",
+      "service": "Sider",
+      "target": "其他 AI",
+      "priority": 20,
+      "order": 12,
+      "reason": "Dedicated AI service domain.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "gamma.app",
+      "service": "Gamma",
+      "target": "其他 AI",
+      "priority": 20,
+      "order": 13,
+      "reason": "AI presentation service domain.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "devin.ai",
+      "service": "Devin",
+      "target": "其他 AI",
+      "priority": 20,
+      "order": 14,
+      "reason": "AI software engineering service domain.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "hf.co",
+      "service": "Hugging Face files",
+      "target": "其他 AI",
+      "priority": 20,
+      "order": 15,
+      "reason": "Hugging Face short file host not covered by its vendor label.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "hf.space",
+      "service": "Hugging Face Spaces",
+      "target": "其他 AI",
+      "priority": 20,
+      "order": 16,
+      "reason": "Hugging Face Spaces domain.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "google.com",
+      "service": "Google general suffix",
+      "target": "Google",
+      "priority": 50,
+      "order": 17,
+      "reason": "Generic parent suffix; configured after the AI-specific block.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "apple.com",
+      "service": "Apple general suffix",
+      "target": "Apple",
+      "priority": 50,
+      "order": 18,
+      "reason": "Generic parent suffix; configured after the AI-specific block.",
+      "enabled": true
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "microsoft.com",
+      "service": "Microsoft general suffix",
+      "target": "Microsoft",
+      "priority": 50,
+      "order": 19,
+      "reason": "Generic parent suffix; configured after the AI-specific block.",
+      "enabled": true
+    }
+  ],
+  "cidr_rules": [
+    {
+      "type": "IP-CIDR",
+      "value": "91.105.192.0/23",
+      "service": "Telegram IP range",
+      "target": "社交通信",
+      "priority": 80,
+      "order": 0,
+      "reason": "Source record is a Telegram IPv4/IPv6 network; retain network type.",
+      "no_resolve": true,
+      "enabled": true
+    },
+    {
+      "type": "IP-CIDR",
+      "value": "91.108.4.0/22",
+      "service": "Telegram IP range",
+      "target": "社交通信",
+      "priority": 80,
+      "order": 1,
+      "reason": "Source record is a Telegram IPv4/IPv6 network; retain network type.",
+      "no_resolve": true,
+      "enabled": true
+    },
+    {
+      "type": "IP-CIDR",
+      "value": "91.108.8.0/21",
+      "service": "Telegram IP range",
+      "target": "社交通信",
+      "priority": 80,
+      "order": 2,
+      "reason": "Source record is a Telegram IPv4/IPv6 network; retain network type.",
+      "no_resolve": true,
+      "enabled": true
+    },
+    {
+      "type": "IP-CIDR",
+      "value": "91.108.16.0/21",
+      "service": "Telegram IP range",
+      "target": "社交通信",
+      "priority": 80,
+      "order": 3,
+      "reason": "Source record is a Telegram IPv4/IPv6 network; retain network type.",
+      "no_resolve": true,
+      "enabled": true
+    },
+    {
+      "type": "IP-CIDR",
+      "value": "91.108.56.0/22",
+      "service": "Telegram IP range",
+      "target": "社交通信",
+      "priority": 80,
+      "order": 4,
+      "reason": "Source record is a Telegram IPv4/IPv6 network; retain network type.",
+      "no_resolve": true,
+      "enabled": true
+    },
+    {
+      "type": "IP-CIDR",
+      "value": "95.161.64.0/20",
+      "service": "Telegram IP range",
+      "target": "社交通信",
+      "priority": 80,
+      "order": 5,
+      "reason": "Source record is a Telegram IPv4/IPv6 network; retain network type.",
+      "no_resolve": true,
+      "enabled": true
+    },
+    {
+      "type": "IP-CIDR",
+      "value": "149.154.160.0/20",
+      "service": "Telegram IP range",
+      "target": "社交通信",
+      "priority": 80,
+      "order": 6,
+      "reason": "Source record is a Telegram IPv4/IPv6 network; retain network type.",
+      "no_resolve": true,
+      "enabled": true
+    },
+    {
+      "type": "IP-CIDR",
+      "value": "185.76.151.0/24",
+      "service": "Telegram IP range",
+      "target": "社交通信",
+      "priority": 80,
+      "order": 7,
+      "reason": "Source record is a Telegram IPv4/IPv6 network; retain network type.",
+      "no_resolve": true,
+      "enabled": true
+    },
+    {
+      "type": "IP-CIDR6",
+      "value": "2001:67c:4e8::/48",
+      "service": "Telegram IP range",
+      "target": "社交通信",
+      "priority": 80,
+      "order": 8,
+      "reason": "Source record is a Telegram IPv4/IPv6 network; retain network type.",
+      "no_resolve": true,
+      "enabled": true
+    },
+    {
+      "type": "IP-CIDR6",
+      "value": "2001:b28:f23c::/47",
+      "service": "Telegram IP range",
+      "target": "社交通信",
+      "priority": 80,
+      "order": 9,
+      "reason": "Source record is a Telegram IPv4/IPv6 network; retain network type.",
+      "no_resolve": true,
+      "enabled": true
+    },
+    {
+      "type": "IP-CIDR6",
+      "value": "2001:b28:f23f::/48",
+      "service": "Telegram IP range",
+      "target": "社交通信",
+      "priority": 80,
+      "order": 10,
+      "reason": "Source record is a Telegram IPv4/IPv6 network; retain network type.",
+      "no_resolve": true,
+      "enabled": true
+    },
+    {
+      "type": "IP-CIDR6",
+      "value": "2a0a:f280::/32",
+      "service": "Telegram IP range",
+      "target": "社交通信",
+      "priority": 80,
+      "order": 11,
+      "reason": "Source record is a Telegram IPv4/IPv6 network; retain network type.",
+      "no_resolve": true,
+      "enabled": true
+    }
+  ],
+  "ai_priority": {
+    "directory": "AI",
+    "keyword_priority": 10,
+    "suffix_priority": 20,
+    "provider_priority": 25,
+    "generic_parent_priority": 50,
+    "reason": "AI keyword and service-specific rules precede ordinary category suffixes; rule order is explicit in generated profiles."
+  },
+  "ai_priority_rules": {
+    "priority_by_block": [
+      {
+        "name": "reject",
+        "priority": 0
+      },
+      {
+        "name": "AI DOMAIN-KEYWORD",
+        "priority": 10
+      },
+      {
+        "name": "AI service DOMAIN-SUFFIX",
+        "priority": 20
+      },
+      {
+        "name": "AI providers",
+        "priority": 25
+      },
+      {
+        "name": "direct and Telegram controls",
+        "priority": 35
+      },
+      {
+        "name": "ordinary business providers",
+        "priority": 60
+      },
+      {
+        "name": "global gfw",
+        "priority": 90
+      },
+      {
+        "name": "MATCH",
+        "priority": 100
+      }
+    ]
+  },
+  "parent_child_conflicts": [
+    {
+      "child": "ai.google.dev",
+      "parent": "google.dev",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/developers",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "alkalicore-pa.clients6.google.com",
+      "parent": "google.com",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/search",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "alkalimakersuite-pa.clients6.google.com",
+      "parent": "google.com",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/search",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "antigravity-pa.googleapis.com",
+      "parent": "googleapis.com",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/google",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "antigravity.googleapis.com",
+      "parent": "googleapis.com",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/google",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "appsgenaiserver-pa.clients.google.com",
+      "parent": "google.com",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/search",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "appsgenaiserver-pa.clients6.google.com",
+      "parent": "google.com",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/search",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "appsgenaiserver-pa.googleapis.com",
+      "parent": "googleapis.com",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/google",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "cloudaicompanion.googleapis.com",
+      "parent": "googleapis.com",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/google",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "cloudcode-pa.googleapis.com",
+      "parent": "googleapis.com",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/google",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "copilotprodattachments.blob.core.windows.net",
+      "parent": "windows.net",
+      "child_source": "Microsoft/copilot",
+      "parent_source": "Microsoft/microsoft",
+      "child_category": "AI",
+      "parent_category": "Microsoft",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "daily-cloudcode-pa.googleapis.com",
+      "parent": "googleapis.com",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/google",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "geminiweb-pa.clients.google.com",
+      "parent": "google.com",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/search",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "geminiweb-pa.clients6.google.com",
+      "parent": "google.com",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/search",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "notebooklm-pa.googleapis.com",
+      "parent": "googleapis.com",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/google",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "notebooklm.googleapis.com",
+      "parent": "googleapis.com",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/google",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "openaiapi-site.azureedge.net",
+      "parent": "azureedge.net",
+      "child_source": "AI/openai",
+      "parent_source": "Microsoft/azure",
+      "child_category": "AI",
+      "parent_category": "Microsoft",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "openaiassets.blob.core.windows.net",
+      "parent": "windows.net",
+      "child_source": "AI/openai",
+      "parent_source": "Microsoft/microsoft",
+      "child_category": "AI",
+      "parent_category": "Microsoft",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net",
+      "parent": "azurefd.net",
+      "child_source": "AI/openai",
+      "parent_source": "Microsoft/azure",
+      "child_category": "AI",
+      "parent_category": "Microsoft",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "openaicomproductionae4b.blob.core.windows.net",
+      "parent": "windows.net",
+      "child_source": "AI/openai",
+      "parent_source": "Microsoft/microsoft",
+      "child_category": "AI",
+      "parent_category": "Microsoft",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "ppl-ai-file-upload.s3.amazonaws.com",
+      "parent": "amazonaws.com",
+      "child_source": "AI/perplexity",
+      "parent_source": "Cloud/aws",
+      "child_category": "AI",
+      "parent_category": "Cloud",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "production-copilot-host-westus.webpubsub.azure.com",
+      "parent": "azure.com",
+      "child_source": "Microsoft/copilot",
+      "parent_source": "Microsoft/azure",
+      "child_category": "AI",
+      "parent_category": "Microsoft",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "production-openaicom-storage.azureedge.net",
+      "parent": "azureedge.net",
+      "child_source": "AI/openai",
+      "parent_source": "Microsoft/azure",
+      "child_category": "AI",
+      "parent_category": "Microsoft",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    },
+    {
+      "child": "webchannel-alkalimakersuite-pa.clients6.google.com",
+      "parent": "google.com",
+      "child_source": "AI/gemini",
+      "parent_source": "Google/search",
+      "child_category": "AI",
+      "parent_category": "Google",
+      "decision": "ai-child-before-parent",
+      "reason": "The configured profile places AI-specific keyword rules and AI source rules before this generic parent suffix; the explicit child must remain earlier in the rendered rule sequence."
+    }
+  ],
+  "rule_precedence": {
+    "profile": "profiles/ProRules.yaml",
+    "expanded_profile": "profiles/ProRules-rules.yaml",
+    "ai_provider_names": [
+      "ai_ai",
+      "ai_anthropic",
+      "ai_character",
+      "ai_cohere",
+      "ai_cursor",
+      "ai_elevenlabs",
+      "ai_gemini",
+      "ai_groq",
+      "ai_huggingface",
+      "ai_midjourney",
+      "ai_mistral",
+      "ai_openai",
+      "ai_perplexity",
+      "ai_poe",
+      "ai_replit",
+      "ai_windsurf",
+      "ai_copilot"
+    ],
+    "ordinary_provider_names": [
+      "payment_paypal",
+      "payment_square",
+      "payment_stripe",
+      "payment_wise",
+      "microsoft_azure",
+      "microsoft_microsoft",
+      "microsoft_nuget",
+      "microsoft_office",
+      "microsoft_onedrive",
+      "microsoft_outlook",
+      "microsoft_update",
+      "microsoft_visualstudio",
+      "microsoft_xbox",
+      "apple_apple",
+      "apple_developer",
+      "apple_icloud",
+      "apple_tv",
+      "google_android",
+      "google_blogger",
+      "google_cloud",
+      "google_developers",
+      "google_drive",
+      "google_firebase",
+      "google_gmail",
+      "google_google",
+      "google_maps",
+      "google_play",
+      "google_search",
+      "google_workspace",
+      "media_applemusic",
+      "media_crunchyroll",
+      "media_deezer",
+      "media_disney",
+      "media_hbo",
+      "media_hulu",
+      "media_kick",
+      "media_netflix",
+      "media_paramount",
+      "media_peacock",
+      "media_plex",
+      "media_primevideo",
+      "media_soundcloud",
+      "media_spotify",
+      "media_tidal",
+      "media_tiktok",
+      "media_twitch",
+      "media_vimeo",
+      "media_youtube",
+      "developer_codespaces",
+      "developer_datadog",
+      "developer_fly",
+      "developer_grafana",
+      "developer_heroku",
+      "developer_netlify",
+      "developer_postman",
+      "developer_sentry",
+      "developer_vercel",
+      "cloud_akamai",
+      "cloud_alibaba",
+      "cloud_aws",
+      "cloud_bunny",
+      "cloud_cloudflare",
+      "cloud_digitalocean",
+      "cloud_fastly",
+      "cloud_hetzner",
+      "cloud_ibm",
+      "cloud_oracle",
+      "cloud_tencent",
+      "cloud_vultr",
+      "repository_bitbucket",
+      "repository_crates",
+      "repository_docker",
+      "repository_ghcr",
+      "repository_github",
+      "repository_gitlab",
+      "repository_golang",
+      "repository_huggingface",
+      "repository_jetbrains",
+      "repository_npm",
+      "repository_nuget",
+      "repository_packagist",
+      "repository_pypi",
+      "repository_quay",
+      "repository_rubygems",
+      "repository_sourceforge",
+      "repository_sourcehut"
+    ],
+    "ai_targets": [
+      "OpenAI",
+      "Anthropic",
+      "Gemini",
+      "DeepSeek",
+      "Perplexity",
+      "Mistral AI",
+      "Groq",
+      "其他 AI"
+    ],
+    "ordered_blocks": [
+      {
+        "name": "reject",
+        "priority": 0,
+        "reason": "Global denylist is first by configured profile policy."
+      },
+      {
+        "name": "AI keyword rules",
+        "priority": 10,
+        "reason": "Configured AI keywords precede all category rule sets."
+      },
+      {
+        "name": "AI service suffixes and providers",
+        "priority": 20,
+        "reason": "AI-specific domains precede generic service parents and ordinary categories."
+      },
+      {
+        "name": "direct and Telegram controls",
+        "priority": 35,
+        "reason": "Global direct and Telegram rules follow AI-specific rules."
+      },
+      {
+        "name": "ordinary category providers",
+        "priority": 60,
+        "reason": "Ordinary business providers follow AI."
+      },
+      {
+        "name": "gfw",
+        "priority": 90,
+        "reason": "Legacy catch-all is last among providers."
+      }
+    ]
+  },
+  "generated_rules": {
+    "path": "build/generated-rules.txt"
+  },
+  "backup": {
+    "path": ".ruleset-backup"
+  },
+  "reports": {
+    "path": "reports"
+  },
+  "verification": {
+    "required_files": [
+      "direct",
+      "reject",
+      "gfw",
+      "profiles/ProRules.yaml",
+      "profiles/ProRules-rules.yaml"
+    ]
+  },
+  "unresolved_items": [
+    {
+      "id": "legacy-review-source",
+      "status": "warning",
+      "item": "24,958 historical review rows are reported as consumed, including 19,419 rows mapped to gfw by an old default.",
+      "source": "docs/CHANGE_REPORT-APPLY-20261207.md",
+      "risk": "The source lines and referenced backup are missing, so those old decisions cannot be re-audited or reversed from this workspace.",
+      "required_action": "Retain this provenance note; re-run semantic review if the original review files or backup are restored."
+    },
+    {
+      "id": "discord-upload-host",
+      "status": "resolved-to-review",
+      "item": "discord-attachments-uploads-prd.storage.googleapis.com",
+      "source": "Cloud/google;Google/cloud;Google/google",
+      "risk": "Third-party service hostname under Google storage; routing target cannot be established from current rule inventory.",
+      "required_action": "Move to review/unresolved and do not include it in active Google business sets."
+    },
+    {
+      "id": "keyword-scope",
+      "status": "warning",
+      "item": "The curated keyword list excludes unsupported codex/deepseek and broad oai/llama/comfy tokens; brand candidates remain subject to later false-positive review.",
+      "source": "AI/*",
+      "risk": "DOMAIN-KEYWORD matches substrings anywhere in a hostname.",
+      "required_action": "Use the config reasons and priority; add a token only with domain evidence and a target decision."
+    },
+    {
+      "id": "global-list-overlap",
+      "status": "warning",
+      "item": "direct, reject, and gfw are global control lists outside business-category exclusivity.",
+      "source": "direct;reject;gfw",
+      "risk": "These lists may overlap business records, and their global order determines the active target.",
+      "required_action": "Preserve the configured order and review future overlaps as enforcement overrides."
+    },
+    {
+      "id": "external-raw-url-consumers",
+      "status": "warning",
+      "item": "Several duplicate-only files and empty AI placeholders are scheduled for deletion after their in-repo provider references are removed.",
+      "source": "profiles/ProRules.yaml; source directory raw URLs",
+      "risk": "The workspace cannot enumerate external configurations that may fetch these raw paths.",
+      "required_action": "Review consumers before publishing this path-changing refactor; backups preserve all removed files."
+    },
+    {
+      "id": "integration-source-files-missing",
+      "status": "warning",
+      "item": "applications, cncidr, lancidr, private, and telegramcidr are absent from the current workspace.",
+      "source": "configured integrations",
+      "risk": "The configured type-preserving converters could not be run against these sources or checked for omitted records. Current direct contains 98 PROCESS-NAME records and no CIDR records; Media/telegram contains 12 CIDR records.",
+      "required_action": "Restore the five source files, review a dry-run plan, then apply and verify source-to-target completeness."
+    }
+  ],
+  "profile_updates": {
+    "enabled": true,
+    "provider_profile": "profiles/ProRules.yaml",
+    "expanded_profile": "profiles/ProRules-rules.yaml",
+    "remove_provider_keys": [
+      "ai_deepseek",
+      "ai_runway",
+      "ai_stability",
+      "microsoft_copilot",
+      "apple_music",
+      "cloud_azure",
+      "cloud_google",
+      "developer_cloudflare",
+      "developer_replit"
+    ],
+    "file_targets": {
+      "reject": "REJECT",
+      "AI/ai": "其他 AI",
+      "AI/anthropic": "Anthropic",
+      "AI/character": "其他 AI",
+      "AI/cohere": "其他 AI",
+      "AI/cursor": "其他 AI",
+      "AI/deepseek": "DeepSeek",
+      "AI/elevenlabs": "其他 AI",
+      "AI/gemini": "Gemini",
+      "AI/groq": "Groq",
+      "AI/huggingface": "其他 AI",
+      "AI/midjourney": "其他 AI",
+      "AI/mistral": "Mistral AI",
+      "AI/openai": "OpenAI",
+      "AI/perplexity": "Perplexity",
+      "AI/poe": "其他 AI",
+      "AI/replit": "其他 AI",
+      "AI/runway": "其他 AI",
+      "AI/stability": "其他 AI",
+      "AI/windsurf": "其他 AI",
+      "direct": "DIRECT",
+      "Media/telegram": "社交通信",
+      "Payment/paypal": "PayPal",
+      "Payment/square": "其他支付服务",
+      "Payment/stripe": "Stripe",
+      "Payment/wise": "Wise",
+      "Microsoft/azure": "Microsoft",
+      "Microsoft/copilot": "开发与下载",
+      "Microsoft/microsoft": "Microsoft",
+      "Microsoft/nuget": "开发与下载",
+      "Microsoft/office": "办公生产力",
+      "Microsoft/onedrive": "办公生产力",
+      "Microsoft/outlook": "办公生产力",
+      "Microsoft/update": "Microsoft",
+      "Microsoft/visualstudio": "开发与下载",
+      "Microsoft/xbox": "游戏",
+      "Apple/apple": "Apple",
+      "Apple/developer": "开发与下载",
+      "Apple/icloud": "Apple",
+      "Apple/music": "媒体娱乐",
+      "Apple/tv": "媒体娱乐",
+      "Google/android": "Google",
+      "Google/blogger": "Google",
+      "Google/cloud": "Google",
+      "Google/developers": "Google",
+      "Google/drive": "办公生产力",
+      "Google/firebase": "Google",
+      "Google/gmail": "办公生产力",
+      "Google/google": "Google",
+      "Google/maps": "Google",
+      "Google/play": "Google",
+      "Google/search": "Google",
+      "Google/workspace": "办公生产力",
+      "Media/applemusic": "媒体娱乐",
+      "Media/crunchyroll": "媒体娱乐",
+      "Media/deezer": "媒体娱乐",
+      "Media/disney": "媒体娱乐",
+      "Media/hbo": "媒体娱乐",
+      "Media/hulu": "媒体娱乐",
+      "Media/kick": "媒体娱乐",
+      "Media/netflix": "媒体娱乐",
+      "Media/paramount": "媒体娱乐",
+      "Media/peacock": "媒体娱乐",
+      "Media/plex": "媒体娱乐",
+      "Media/primevideo": "媒体娱乐",
+      "Media/soundcloud": "媒体娱乐",
+      "Media/spotify": "媒体娱乐",
+      "Media/tidal": "媒体娱乐",
+      "Media/tiktok": "社交通信",
+      "Media/twitch": "媒体娱乐",
+      "Media/vimeo": "媒体娱乐",
+      "Media/youtube": "媒体娱乐",
+      "Developer/cloudflare": "开发与下载",
+      "Developer/codespaces": "开发与下载",
+      "Developer/datadog": "开发与下载",
+      "Developer/fly": "开发与下载",
+      "Developer/grafana": "开发与下载",
+      "Developer/heroku": "开发与下载",
+      "Developer/netlify": "开发与下载",
+      "Developer/postman": "开发与下载",
+      "Developer/replit": "开发与下载",
+      "Developer/sentry": "开发与下载",
+      "Developer/vercel": "开发与下载",
+      "Cloud/akamai": "开发与下载",
+      "Cloud/alibaba": "开发与下载",
+      "Cloud/aws": "开发与下载",
+      "Cloud/azure": "开发与下载",
+      "Cloud/bunny": "开发与下载",
+      "Cloud/cloudflare": "开发与下载",
+      "Cloud/digitalocean": "开发与下载",
+      "Cloud/fastly": "开发与下载",
+      "Cloud/google": "开发与下载",
+      "Cloud/hetzner": "开发与下载",
+      "Cloud/ibm": "开发与下载",
+      "Cloud/oracle": "开发与下载",
+      "Cloud/tencent": "开发与下载",
+      "Cloud/vultr": "开发与下载",
+      "Repository/bitbucket": "开发与下载",
+      "Repository/crates": "开发与下载",
+      "Repository/docker": "开发与下载",
+      "Repository/ghcr": "开发与下载",
+      "Repository/github": "开发与下载",
+      "Repository/gitlab": "开发与下载",
+      "Repository/golang": "开发与下载",
+      "Repository/huggingface": "开发与下载",
+      "Repository/jetbrains": "开发与下载",
+      "Repository/npm": "开发与下载",
+      "Repository/nuget": "开发与下载",
+      "Repository/packagist": "开发与下载",
+      "Repository/pypi": "开发与下载",
+      "Repository/quay": "开发与下载",
+      "Repository/rubygems": "开发与下载",
+      "Repository/sourceforge": "开发与下载",
+      "Repository/sourcehut": "开发与下载",
+      "gfw": "国际通用",
+      "AI/copilot": "其他 AI"
+    },
+    "add_providers": [
+      {
+        "key": "ai_copilot",
+        "source": "AI/copilot",
+        "behavior": "domain",
+        "format": "text",
+        "url_template": "https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/{source}",
+        "local_path_template": "./rule-providers/{key}.yaml",
+        "interval": 86400,
+        "insert_after": "ai_cohere"
+      }
+    ],
+    "add_prepend_rules": [
+      {
+        "rule": "RULE-SET,ai_copilot,其他 AI",
+        "insert_after": "RULE-SET,ai_cohere,其他 AI"
+      }
+    ],
+    "expanded_ai_insert_before": "- DOMAIN-SUFFIX,2mdn-cn.net,DIRECT"
+  },
+  "global_control_policy": {
+    "reject": {
+      "target": "REJECT",
+      "priority": 0,
+      "reason": "Advertising and tracking domains intentionally use the reject target before business-specific service rules."
+    },
+    "direct": {
+      "target": "DIRECT",
+      "priority": 35,
+      "reason": "The global direct list intentionally overrides regular business categories; AI rules are placed earlier and AI overlaps were removed from direct."
+    },
+    "gfw": {
+      "target": "国际通用",
+      "priority": 90,
+      "reason": "Legacy catch-all entries may overlap specific services, but the provider is ordered after AI and ordinary category providers."
+    }
+  }
+}

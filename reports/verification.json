@@ -1,0 +1,55 @@
+{
+  "status": "pass",
+  "issues": [],
+  "warnings": [
+    {
+      "id": "legacy-review-source",
+      "status": "warning",
+      "item": "24,958 historical review rows are reported as consumed, including 19,419 rows mapped to gfw by an old default.",
+      "source": "docs/CHANGE_REPORT-APPLY-20261207.md",
+      "risk": "The source lines and referenced backup are missing, so those old decisions cannot be re-audited or reversed from this workspace.",
+      "required_action": "Retain this provenance note; re-run semantic review if the original review files or backup are restored."
+    },
+    {
+      "id": "discord-upload-host",
+      "status": "resolved-to-review",
+      "item": "discord-attachments-uploads-prd.storage.googleapis.com",
+      "source": "Cloud/google;Google/cloud;Google/google",
+      "risk": "Third-party service hostname under Google storage; routing target cannot be established from current rule inventory.",
+      "required_action": "Move to review/unresolved and do not include it in active Google business sets."
+    },
+    {
+      "id": "keyword-scope",
+      "status": "warning",
+      "item": "The curated keyword list excludes unsupported codex/deepseek and broad oai/llama/comfy tokens; brand candidates remain subject to later false-positive review.",
+      "source": "AI/*",
+      "risk": "DOMAIN-KEYWORD matches substrings anywhere in a hostname.",
+      "required_action": "Use the config reasons and priority; add a token only with domain evidence and a target decision."
+    },
+    {
+      "id": "global-list-overlap",
+      "status": "warning",
+      "item": "direct, reject, and gfw are global control lists outside business-category exclusivity.",
+      "source": "direct;reject;gfw",
+      "risk": "These lists may overlap business records, and their global order determines the active target.",
+      "required_action": "Preserve the configured order and review future overlaps as enforcement overrides."
+    },
+    {
+      "id": "external-raw-url-consumers",
+      "status": "warning",
+      "item": "Several duplicate-only files and empty AI placeholders are scheduled for deletion after their in-repo provider references are removed.",
+      "source": "profiles/ProRules.yaml; source directory raw URLs",
+      "risk": "The workspace cannot enumerate external configurations that may fetch these raw paths.",
+      "required_action": "Review consumers before publishing this path-changing refactor; backups preserve all removed files."
+    },
+    {
+      "id": "integration-source-files-missing",
+      "status": "warning",
+      "item": "applications, cncidr, lancidr, private, and telegramcidr are absent from the current workspace.",
+      "source": "configured integrations",
+      "risk": "The configured type-preserving converters could not be run against these sources or checked for omitted records. Current direct contains 98 PROCESS-NAME records and no CIDR records; Media/telegram contains 12 CIDR records.",
+      "required_action": "Restore the five source files, review a dry-run plan, then apply and verify source-to-target completeness."
+    }
+  ],
+  "checked_utc": "2026-12-07T11:27:01.949358+00:00"
+}

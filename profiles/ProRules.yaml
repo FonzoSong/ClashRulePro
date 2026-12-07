@@ -1,0 +1,1243 @@
+rule-providers:
+  reject:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/reject
+    path: ./rule-providers/reject.yaml
+    interval: 86400
+  ai_ai:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/ai
+    path: ./rule-providers/ai_ai.yaml
+    interval: 86400
+  ai_anthropic:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/anthropic
+    path: ./rule-providers/ai_anthropic.yaml
+    interval: 86400
+  ai_character:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/character
+    path: ./rule-providers/ai_character.yaml
+    interval: 86400
+  ai_cohere:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/cohere
+    path: ./rule-providers/ai_cohere.yaml
+    interval: 86400
+  ai_copilot:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/copilot
+    path: ./rule-providers/ai_copilot.yaml
+    interval: 86400
+  ai_cursor:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/cursor
+    path: ./rule-providers/ai_cursor.yaml
+    interval: 86400
+  ai_elevenlabs:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/elevenlabs
+    path: ./rule-providers/ai_elevenlabs.yaml
+    interval: 86400
+  ai_gemini:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/gemini
+    path: ./rule-providers/ai_gemini.yaml
+    interval: 86400
+  ai_groq:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/groq
+    path: ./rule-providers/ai_groq.yaml
+    interval: 86400
+  ai_huggingface:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/huggingface
+    path: ./rule-providers/ai_huggingface.yaml
+    interval: 86400
+  ai_midjourney:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/midjourney
+    path: ./rule-providers/ai_midjourney.yaml
+    interval: 86400
+  ai_mistral:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/mistral
+    path: ./rule-providers/ai_mistral.yaml
+    interval: 86400
+  ai_openai:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/openai
+    path: ./rule-providers/ai_openai.yaml
+    interval: 86400
+  ai_perplexity:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/perplexity
+    path: ./rule-providers/ai_perplexity.yaml
+    interval: 86400
+  ai_poe:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/poe
+    path: ./rule-providers/ai_poe.yaml
+    interval: 86400
+  ai_replit:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/replit
+    path: ./rule-providers/ai_replit.yaml
+    interval: 86400
+  ai_windsurf:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/windsurf
+    path: ./rule-providers/ai_windsurf.yaml
+    interval: 86400
+  direct:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/direct
+    path: ./rule-providers/direct.yaml
+    interval: 86400
+  media_telegram:
+    type: http
+    behavior: ipcidr
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/telegram
+    path: ./rule-providers/media_telegram.yaml
+    interval: 86400
+  payment_paypal:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Payment/paypal
+    path: ./rule-providers/payment_paypal.yaml
+    interval: 86400
+  payment_square:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Payment/square
+    path: ./rule-providers/payment_square.yaml
+    interval: 86400
+  payment_stripe:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Payment/stripe
+    path: ./rule-providers/payment_stripe.yaml
+    interval: 86400
+  payment_wise:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Payment/wise
+    path: ./rule-providers/payment_wise.yaml
+    interval: 86400
+  microsoft_azure:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Microsoft/azure
+    path: ./rule-providers/microsoft_azure.yaml
+    interval: 86400
+  microsoft_microsoft:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Microsoft/microsoft
+    path: ./rule-providers/microsoft_microsoft.yaml
+    interval: 86400
+  microsoft_nuget:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Microsoft/nuget
+    path: ./rule-providers/microsoft_nuget.yaml
+    interval: 86400
+  microsoft_office:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Microsoft/office
+    path: ./rule-providers/microsoft_office.yaml
+    interval: 86400
+  microsoft_onedrive:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Microsoft/onedrive
+    path: ./rule-providers/microsoft_onedrive.yaml
+    interval: 86400
+  microsoft_outlook:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Microsoft/outlook
+    path: ./rule-providers/microsoft_outlook.yaml
+    interval: 86400
+  microsoft_update:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Microsoft/update
+    path: ./rule-providers/microsoft_update.yaml
+    interval: 86400
+  microsoft_visualstudio:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Microsoft/visualstudio
+    path: ./rule-providers/microsoft_visualstudio.yaml
+    interval: 86400
+  microsoft_xbox:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Microsoft/xbox
+    path: ./rule-providers/microsoft_xbox.yaml
+    interval: 86400
+  apple_apple:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Apple/apple
+    path: ./rule-providers/apple_apple.yaml
+    interval: 86400
+  apple_developer:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Apple/developer
+    path: ./rule-providers/apple_developer.yaml
+    interval: 86400
+  apple_icloud:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Apple/icloud
+    path: ./rule-providers/apple_icloud.yaml
+    interval: 86400
+  apple_tv:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Apple/tv
+    path: ./rule-providers/apple_tv.yaml
+    interval: 86400
+  google_android:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Google/android
+    path: ./rule-providers/google_android.yaml
+    interval: 86400
+  google_blogger:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Google/blogger
+    path: ./rule-providers/google_blogger.yaml
+    interval: 86400
+  google_cloud:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Google/cloud
+    path: ./rule-providers/google_cloud.yaml
+    interval: 86400
+  google_developers:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Google/developers
+    path: ./rule-providers/google_developers.yaml
+    interval: 86400
+  google_drive:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Google/drive
+    path: ./rule-providers/google_drive.yaml
+    interval: 86400
+  google_firebase:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Google/firebase
+    path: ./rule-providers/google_firebase.yaml
+    interval: 86400
+  google_gmail:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Google/gmail
+    path: ./rule-providers/google_gmail.yaml
+    interval: 86400
+  google_google:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Google/google
+    path: ./rule-providers/google_google.yaml
+    interval: 86400
+  google_maps:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Google/maps
+    path: ./rule-providers/google_maps.yaml
+    interval: 86400
+  google_play:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Google/play
+    path: ./rule-providers/google_play.yaml
+    interval: 86400
+  google_search:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Google/search
+    path: ./rule-providers/google_search.yaml
+    interval: 86400
+  google_workspace:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Google/workspace
+    path: ./rule-providers/google_workspace.yaml
+    interval: 86400
+  media_applemusic:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/applemusic
+    path: ./rule-providers/media_applemusic.yaml
+    interval: 86400
+  media_crunchyroll:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/crunchyroll
+    path: ./rule-providers/media_crunchyroll.yaml
+    interval: 86400
+  media_deezer:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/deezer
+    path: ./rule-providers/media_deezer.yaml
+    interval: 86400
+  media_disney:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/disney
+    path: ./rule-providers/media_disney.yaml
+    interval: 86400
+  media_hbo:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/hbo
+    path: ./rule-providers/media_hbo.yaml
+    interval: 86400
+  media_hulu:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/hulu
+    path: ./rule-providers/media_hulu.yaml
+    interval: 86400
+  media_kick:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/kick
+    path: ./rule-providers/media_kick.yaml
+    interval: 86400
+  media_netflix:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/netflix
+    path: ./rule-providers/media_netflix.yaml
+    interval: 86400
+  media_paramount:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/paramount
+    path: ./rule-providers/media_paramount.yaml
+    interval: 86400
+  media_peacock:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/peacock
+    path: ./rule-providers/media_peacock.yaml
+    interval: 86400
+  media_plex:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/plex
+    path: ./rule-providers/media_plex.yaml
+    interval: 86400
+  media_primevideo:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/primevideo
+    path: ./rule-providers/media_primevideo.yaml
+    interval: 86400
+  media_soundcloud:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/soundcloud
+    path: ./rule-providers/media_soundcloud.yaml
+    interval: 86400
+  media_spotify:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/spotify
+    path: ./rule-providers/media_spotify.yaml
+    interval: 86400
+  media_tidal:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/tidal
+    path: ./rule-providers/media_tidal.yaml
+    interval: 86400
+  media_tiktok:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/tiktok
+    path: ./rule-providers/media_tiktok.yaml
+    interval: 86400
+  media_twitch:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/twitch
+    path: ./rule-providers/media_twitch.yaml
+    interval: 86400
+  media_vimeo:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/vimeo
+    path: ./rule-providers/media_vimeo.yaml
+    interval: 86400
+  media_youtube:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Media/youtube
+    path: ./rule-providers/media_youtube.yaml
+    interval: 86400
+  developer_codespaces:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Developer/codespaces
+    path: ./rule-providers/developer_codespaces.yaml
+    interval: 86400
+  developer_datadog:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Developer/datadog
+    path: ./rule-providers/developer_datadog.yaml
+    interval: 86400
+  developer_fly:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Developer/fly
+    path: ./rule-providers/developer_fly.yaml
+    interval: 86400
+  developer_grafana:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Developer/grafana
+    path: ./rule-providers/developer_grafana.yaml
+    interval: 86400
+  developer_heroku:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Developer/heroku
+    path: ./rule-providers/developer_heroku.yaml
+    interval: 86400
+  developer_netlify:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Developer/netlify
+    path: ./rule-providers/developer_netlify.yaml
+    interval: 86400
+  developer_postman:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Developer/postman
+    path: ./rule-providers/developer_postman.yaml
+    interval: 86400
+  developer_sentry:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Developer/sentry
+    path: ./rule-providers/developer_sentry.yaml
+    interval: 86400
+  developer_vercel:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Developer/vercel
+    path: ./rule-providers/developer_vercel.yaml
+    interval: 86400
+  cloud_akamai:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Cloud/akamai
+    path: ./rule-providers/cloud_akamai.yaml
+    interval: 86400
+  cloud_alibaba:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Cloud/alibaba
+    path: ./rule-providers/cloud_alibaba.yaml
+    interval: 86400
+  cloud_aws:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Cloud/aws
+    path: ./rule-providers/cloud_aws.yaml
+    interval: 86400
+  cloud_bunny:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Cloud/bunny
+    path: ./rule-providers/cloud_bunny.yaml
+    interval: 86400
+  cloud_cloudflare:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Cloud/cloudflare
+    path: ./rule-providers/cloud_cloudflare.yaml
+    interval: 86400
+  cloud_digitalocean:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Cloud/digitalocean
+    path: ./rule-providers/cloud_digitalocean.yaml
+    interval: 86400
+  cloud_fastly:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Cloud/fastly
+    path: ./rule-providers/cloud_fastly.yaml
+    interval: 86400
+  cloud_hetzner:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Cloud/hetzner
+    path: ./rule-providers/cloud_hetzner.yaml
+    interval: 86400
+  cloud_ibm:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Cloud/ibm
+    path: ./rule-providers/cloud_ibm.yaml
+    interval: 86400
+  cloud_oracle:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Cloud/oracle
+    path: ./rule-providers/cloud_oracle.yaml
+    interval: 86400
+  cloud_tencent:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Cloud/tencent
+    path: ./rule-providers/cloud_tencent.yaml
+    interval: 86400
+  cloud_vultr:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Cloud/vultr
+    path: ./rule-providers/cloud_vultr.yaml
+    interval: 86400
+  repository_bitbucket:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/bitbucket
+    path: ./rule-providers/repository_bitbucket.yaml
+    interval: 86400
+  repository_crates:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/crates
+    path: ./rule-providers/repository_crates.yaml
+    interval: 86400
+  repository_docker:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/docker
+    path: ./rule-providers/repository_docker.yaml
+    interval: 86400
+  repository_ghcr:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/ghcr
+    path: ./rule-providers/repository_ghcr.yaml
+    interval: 86400
+  repository_github:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/github
+    path: ./rule-providers/repository_github.yaml
+    interval: 86400
+  repository_gitlab:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/gitlab
+    path: ./rule-providers/repository_gitlab.yaml
+    interval: 86400
+  repository_golang:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/golang
+    path: ./rule-providers/repository_golang.yaml
+    interval: 86400
+  repository_huggingface:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/huggingface
+    path: ./rule-providers/repository_huggingface.yaml
+    interval: 86400
+  repository_jetbrains:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/jetbrains
+    path: ./rule-providers/repository_jetbrains.yaml
+    interval: 86400
+  repository_npm:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/npm
+    path: ./rule-providers/repository_npm.yaml
+    interval: 86400
+  repository_nuget:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/nuget
+    path: ./rule-providers/repository_nuget.yaml
+    interval: 86400
+  repository_packagist:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/packagist
+    path: ./rule-providers/repository_packagist.yaml
+    interval: 86400
+  repository_pypi:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/pypi
+    path: ./rule-providers/repository_pypi.yaml
+    interval: 86400
+  repository_quay:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/quay
+    path: ./rule-providers/repository_quay.yaml
+    interval: 86400
+  repository_rubygems:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/rubygems
+    path: ./rule-providers/repository_rubygems.yaml
+    interval: 86400
+  repository_sourceforge:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/sourceforge
+    path: ./rule-providers/repository_sourceforge.yaml
+    interval: 86400
+  repository_sourcehut:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/sourcehut
+    path: ./rule-providers/repository_sourcehut.yaml
+    interval: 86400
+  gfw:
+    type: http
+    behavior: domain
+    format: text
+    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/gfw
+    path: ./rule-providers/gfw.yaml
+    interval: 86400
+proxy-groups:
+- name: 节点选择
+  type: select
+  proxies:
+  - 质量总组
+  - 地区总组
+  - 自动选择
+  - DIRECT
+  default-selected: 质量总组
+- name: 自动选择
+  type: select
+  proxies:
+  - 质量总组
+  - 地区总组
+  default-selected: 质量总组
+- name: 质量总组
+  type: select
+  proxies:
+  - 普通组
+  - 家宽组
+  - 专线组
+  default-selected: 普通组
+- name: 普通组
+  type: select
+  exclude-filter: (?i)(家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip|专线|專線|zhuan.?xian|dedicated|\bIPLC\b|\bIEPL\b)
+  include-all: true
+- name: 家宽组
+  type: select
+  filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  include-all: true
+- name: 专线组
+  type: select
+  filter: (?i)专线|專線|zhuan.?xian|dedicated|\bIPLC\b|\bIEPL\b
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  include-all: true
+- name: 地区总组
+  type: select
+  proxies:
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  - 新加坡节点
+  - 韩国节点
+  - 美国节点
+  - 加拿大节点
+  - 英国节点
+  - 德国节点
+  - 法国节点
+  - 荷兰节点
+  - 土耳其节点
+  - 印度节点
+  - 澳大利亚节点
+  - 其他地区节点
+- name: 香港节点
+  type: url-test
+  filter: (?i)香港|\bHK\b|Hong Kong
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+- name: 台湾节点
+  type: url-test
+  filter: (?i)台湾|台灣|\bTW\b|Taiwan
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+- name: 日本节点
+  type: url-test
+  filter: (?i)日本|\bJP\b|Japan
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+- name: 新加坡节点
+  type: url-test
+  filter: (?i)新加坡|\bSG\b|Singapore
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+- name: 韩国节点
+  type: url-test
+  filter: (?i)韩国|韓國|\bKR\b|South Korea|Korea
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+- name: 美国节点
+  type: url-test
+  filter: (?i)美国|\bUS\b|United States|\bUSA\b|America
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+- name: 加拿大节点
+  type: url-test
+  filter: (?i)加拿大|\bCA\b|Canada
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+- name: 英国节点
+  type: url-test
+  filter: (?i)英国|\bUK\b|\bGB\b|United Kingdom|Britain
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+- name: 德国节点
+  type: url-test
+  filter: (?i)德国|\bDE\b|Germany|Deutschland
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+- name: 法国节点
+  type: url-test
+  filter: (?i)法国|\bFR\b|France
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+- name: 荷兰节点
+  type: url-test
+  filter: (?i)荷兰|\bNL\b|Netherlands|Holland
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+- name: 土耳其节点
+  type: url-test
+  filter: (?i)土耳其|\bTR\b|Turkey|Türkiye
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+- name: 印度节点
+  type: url-test
+  filter: (?i)印度|\bIN\b|India
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+- name: 澳大利亚节点
+  type: url-test
+  filter: (?i)澳大利亚|\bAU\b|Australia
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+- name: 其他地区节点
+  type: url-test
+  filter: (?i).*
+  exclude-filter: (?i)(港|\bHK\b|Hong Kong|湾|台灣|\bTW\b|Taiwan|本|\bJP\b|Japan|加坡|\bSG\b|Singapore|国|韓國|\bKR\b|South Korea|Korea|国|\bUS\b|United States|\bUSA\b|America|拿大|\bCA\b|Canada|国|\bUK\b|\bGB\b|United Kingdom|Britain|国|\bDE\b|Germany|Deutschland|国|\bFR\b|France|兰|\bNL\b|Netherlands|Holland|耳其|\bTR\b|Turkey|Türkiye|度|\bIN\b|India|大利亚|\bAU\b|Australia|家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip)
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  include-all: true
+- name: AI
+  type: select
+  filter: (?i)((美国|United States|\bUS\b|\bUSA\b|America).*(家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip)|(家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip).*(美国|United States|\bUS\b|\bUSA\b|America))
+  include-all: true
+- name: OpenAI
+  type: select
+  proxies:
+  - AI
+  - 家宽组
+  default-selected: AI
+- name: Anthropic
+  type: select
+  proxies:
+  - AI
+  - 家宽组
+  default-selected: AI
+- name: Gemini
+  type: select
+  proxies:
+  - AI
+  - 家宽组
+  default-selected: AI
+- name: DeepSeek
+  type: select
+  proxies:
+  - AI
+  - 家宽组
+  default-selected: AI
+- name: Perplexity
+  type: select
+  proxies:
+  - AI
+  - 家宽组
+  default-selected: AI
+- name: Mistral AI
+  type: select
+  proxies:
+  - AI
+  - 家宽组
+  default-selected: AI
+- name: Groq
+  type: select
+  proxies:
+  - AI
+  - 家宽组
+  default-selected: AI
+- name: 其他 AI
+  type: select
+  proxies:
+  - AI
+  - 家宽组
+  default-selected: AI
+- name: 支付金融
+  type: select
+  filter: (?i)((美国|United States|\bUS\b|\bUSA\b|America).*(家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip)|(家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip).*(美国|United States|\bUS\b|\bUSA\b|America))
+  include-all: true
+- name: PayPal
+  type: select
+  proxies:
+  - 支付金融
+  - 家宽组
+  default-selected: 支付金融
+- name: Stripe
+  type: select
+  proxies:
+  - 支付金融
+  - 家宽组
+  default-selected: 支付金融
+- name: Wise
+  type: select
+  proxies:
+  - 支付金融
+  - 家宽组
+  default-selected: 支付金融
+- name: Payoneer
+  type: select
+  proxies:
+  - 支付金融
+  - 家宽组
+  default-selected: 支付金融
+- name: Revolut
+  type: select
+  proxies:
+  - 支付金融
+  - 家宽组
+  default-selected: 支付金融
+- name: Airwallex
+  type: select
+  proxies:
+  - 支付金融
+  - 家宽组
+  default-selected: 支付金融
+- name: 其他支付服务
+  type: select
+  proxies:
+  - 支付金融
+  - 家宽组
+  default-selected: 支付金融
+- name: Microsoft
+  type: select
+  proxies:
+  - DIRECT
+  - 地区总组
+  - 节点选择
+  - 质量总组
+  default-selected: DIRECT
+- name: Apple
+  type: select
+  proxies:
+  - DIRECT
+  - 地区总组
+  - 节点选择
+  - 质量总组
+  default-selected: DIRECT
+- name: Google
+  type: select
+  proxies:
+  - 地区总组
+  - 节点选择
+  - 质量总组
+  default-selected: 节点选择
+- name: 开发与下载
+  type: select
+  proxies:
+  - 地区总组
+  - 节点选择
+  - 质量总组
+  default-selected: 节点选择
+- name: 媒体娱乐
+  type: select
+  proxies:
+  - 地区总组
+  - 节点选择
+  - 质量总组
+  default-selected: 地区总组
+- name: 社交通信
+  type: select
+  proxies:
+  - 地区总组
+  - 节点选择
+  - 质量总组
+  default-selected: 节点选择
+- name: 办公生产力
+  type: select
+  proxies:
+  - 地区总组
+  - 节点选择
+  - 质量总组
+  default-selected: 节点选择
+- name: 游戏
+  type: select
+  proxies:
+  - 地区总组
+  - 节点选择
+  - 质量总组
+  default-selected: 质量总组
+- name: 电商生活
+  type: select
+  proxies:
+  - 地区总组
+  - 节点选择
+  - 质量总组
+  default-selected: 地区总组
+- name: 国际通用
+  type: select
+  proxies:
+  - 地区总组
+  - 节点选择
+  - 质量总组
+  default-selected: 节点选择
+prepend-rules:
+- RULE-SET,reject,REJECT
+- DOMAIN-KEYWORD,chatgpt,OpenAI
+- DOMAIN-KEYWORD,openai,OpenAI
+- DOMAIN-KEYWORD,searchgpt,OpenAI
+- DOMAIN-KEYWORD,gemini,Gemini
+- DOMAIN-KEYWORD,deepmind,Gemini
+- DOMAIN-KEYWORD,notebooklm,Gemini
+- DOMAIN-KEYWORD,gemma,Gemini
+- DOMAIN-KEYWORD,antigravity,Gemini
+- DOMAIN-KEYWORD,cloudcode,Gemini
+- DOMAIN-KEYWORD,cloudaicompanion,Gemini
+- DOMAIN-KEYWORD,appsgenaiserver,Gemini
+- DOMAIN-KEYWORD,claude,Anthropic
+- DOMAIN-KEYWORD,anthropic,Anthropic
+- DOMAIN-KEYWORD,groq,Groq
+- DOMAIN-KEYWORD,mistral,Mistral AI
+- DOMAIN-KEYWORD,perplexity,Perplexity
+- DOMAIN-KEYWORD,pplx,Perplexity
+- DOMAIN-KEYWORD,ppl-ai,Perplexity
+- DOMAIN-KEYWORD,grok,其他 AI
+- DOMAIN-KEYWORD,cohere,其他 AI
+- DOMAIN-KEYWORD,elevenlabs,其他 AI
+- DOMAIN-KEYWORD,midjourney,其他 AI
+- DOMAIN-KEYWORD,huggingface,其他 AI
+- DOMAIN-KEYWORD,windsurf,其他 AI
+- DOMAIN-KEYWORD,codeium,其他 AI
+- DOMAIN-KEYWORD,ollama,其他 AI
+- DOMAIN-KEYWORD,openrouter,其他 AI
+- DOMAIN-KEYWORD,langchain,其他 AI
+- DOMAIN-KEYWORD,civitai,其他 AI
+- DOMAIN-KEYWORD,cerebras,其他 AI
+- DOMAIN-KEYWORD,kimi,其他 AI
+- DOMAIN-KEYWORD,minimax,其他 AI
+- DOMAIN-KEYWORD,manus,其他 AI
+- DOMAIN-KEYWORD,lovart,其他 AI
+- DOMAIN-KEYWORD,openart,其他 AI
+- DOMAIN-KEYWORD,tripo3d,其他 AI
+- DOMAIN-KEYWORD,notegpt,其他 AI
+- DOMAIN-KEYWORD,nousresearch,其他 AI
+- DOMAIN-KEYWORD,deepwiki,其他 AI
+- DOMAIN-KEYWORD,jasper,其他 AI
+- DOMAIN-KEYWORD,lmstudio,其他 AI
+- RULE-SET,ai_ai,其他 AI
+- RULE-SET,ai_anthropic,Anthropic
+- RULE-SET,ai_character,其他 AI
+- RULE-SET,ai_cohere,其他 AI
+- RULE-SET,ai_copilot,其他 AI
+- RULE-SET,ai_cursor,其他 AI
+- RULE-SET,ai_elevenlabs,其他 AI
+- RULE-SET,ai_gemini,Gemini
+- RULE-SET,ai_groq,Groq
+- RULE-SET,ai_huggingface,其他 AI
+- RULE-SET,ai_midjourney,其他 AI
+- RULE-SET,ai_mistral,Mistral AI
+- RULE-SET,ai_openai,OpenAI
+- RULE-SET,ai_perplexity,Perplexity
+- RULE-SET,ai_poe,其他 AI
+- RULE-SET,ai_replit,其他 AI
+- RULE-SET,ai_windsurf,其他 AI
+- RULE-SET,direct,DIRECT
+- RULE-SET,media_telegram,社交通信
+- RULE-SET,payment_paypal,PayPal
+- RULE-SET,payment_square,其他支付服务
+- RULE-SET,payment_stripe,Stripe
+- RULE-SET,payment_wise,Wise
+- RULE-SET,microsoft_azure,Microsoft
+- RULE-SET,microsoft_microsoft,Microsoft
+- RULE-SET,microsoft_nuget,开发与下载
+- RULE-SET,microsoft_office,办公生产力
+- RULE-SET,microsoft_onedrive,办公生产力
+- RULE-SET,microsoft_outlook,办公生产力
+- RULE-SET,microsoft_update,Microsoft
+- RULE-SET,microsoft_visualstudio,开发与下载
+- RULE-SET,microsoft_xbox,游戏
+- RULE-SET,apple_apple,Apple
+- RULE-SET,apple_developer,开发与下载
+- RULE-SET,apple_icloud,Apple
+- RULE-SET,apple_tv,媒体娱乐
+- RULE-SET,google_android,Google
+- RULE-SET,google_blogger,Google
+- RULE-SET,google_cloud,Google
+- RULE-SET,google_developers,Google
+- RULE-SET,google_drive,办公生产力
+- RULE-SET,google_firebase,Google
+- RULE-SET,google_gmail,办公生产力
+- RULE-SET,google_google,Google
+- RULE-SET,google_maps,Google
+- RULE-SET,google_play,Google
+- RULE-SET,google_search,Google
+- RULE-SET,google_workspace,办公生产力
+- RULE-SET,media_applemusic,媒体娱乐
+- RULE-SET,media_crunchyroll,媒体娱乐
+- RULE-SET,media_deezer,媒体娱乐
+- RULE-SET,media_disney,媒体娱乐
+- RULE-SET,media_hbo,媒体娱乐
+- RULE-SET,media_hulu,媒体娱乐
+- RULE-SET,media_kick,媒体娱乐
+- RULE-SET,media_netflix,媒体娱乐
+- RULE-SET,media_paramount,媒体娱乐
+- RULE-SET,media_peacock,媒体娱乐
+- RULE-SET,media_plex,媒体娱乐
+- RULE-SET,media_primevideo,媒体娱乐
+- RULE-SET,media_soundcloud,媒体娱乐
+- RULE-SET,media_spotify,媒体娱乐
+- RULE-SET,media_tidal,媒体娱乐
+- RULE-SET,media_tiktok,社交通信
+- RULE-SET,media_twitch,媒体娱乐
+- RULE-SET,media_vimeo,媒体娱乐
+- RULE-SET,media_youtube,媒体娱乐
+- RULE-SET,developer_codespaces,开发与下载
+- RULE-SET,developer_datadog,开发与下载
+- RULE-SET,developer_fly,开发与下载
+- RULE-SET,developer_grafana,开发与下载
+- RULE-SET,developer_heroku,开发与下载
+- RULE-SET,developer_netlify,开发与下载
+- RULE-SET,developer_postman,开发与下载
+- RULE-SET,developer_sentry,开发与下载
+- RULE-SET,developer_vercel,开发与下载
+- RULE-SET,cloud_akamai,开发与下载
+- RULE-SET,cloud_alibaba,开发与下载
+- RULE-SET,cloud_aws,开发与下载
+- RULE-SET,cloud_bunny,开发与下载
+- RULE-SET,cloud_cloudflare,开发与下载
+- RULE-SET,cloud_digitalocean,开发与下载
+- RULE-SET,cloud_fastly,开发与下载
+- RULE-SET,cloud_hetzner,开发与下载
+- RULE-SET,cloud_ibm,开发与下载
+- RULE-SET,cloud_oracle,开发与下载
+- RULE-SET,cloud_tencent,开发与下载
+- RULE-SET,cloud_vultr,开发与下载
+- RULE-SET,repository_bitbucket,开发与下载
+- RULE-SET,repository_crates,开发与下载
+- RULE-SET,repository_docker,开发与下载
+- RULE-SET,repository_ghcr,开发与下载
+- RULE-SET,repository_github,开发与下载
+- RULE-SET,repository_gitlab,开发与下载
+- RULE-SET,repository_golang,开发与下载
+- RULE-SET,repository_huggingface,开发与下载
+- RULE-SET,repository_jetbrains,开发与下载
+- RULE-SET,repository_npm,开发与下载
+- RULE-SET,repository_nuget,开发与下载
+- RULE-SET,repository_packagist,开发与下载
+- RULE-SET,repository_pypi,开发与下载
+- RULE-SET,repository_quay,开发与下载
+- RULE-SET,repository_rubygems,开发与下载
+- RULE-SET,repository_sourceforge,开发与下载
+- RULE-SET,repository_sourcehut,开发与下载
+- RULE-SET,gfw,国际通用
+- MATCH,国际通用
