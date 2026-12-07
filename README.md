@@ -13,7 +13,7 @@
 - [reports/pre-change.md](reports/pre-change.md) / [reports/post-change.md](reports/post-change.md)：前后快照与执行结果。
 - [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)：验收测试命令与标准。
 
-规则源目录白名单包括 `Apple`、`Cloud`、`Developer`、`Google`、`Media`、`Microsoft`、`Payment`、`Repository`、`review`，并保留 `AI` 目录以满足任务单单独要求的 AI 规则优先级。`direct`、`reject` 和 `gfw` 是被配置保护的根级全局规则文件。项目文档、工具、报告和 `profiles/` 不是待清理规则目录。
+规则源目录白名单包括 `Apple`、`Cloud`、`Developer`、`Google`、`Media`、`Microsoft`、`Payment`、`Repository`、`review`，并保留 `AI` 目录以满足任务单单独要求的 AI 规则优先级。`direct` 和 `reject` 是活动的根级全局规则文件。根级 `gfw` 原始文件保留为数据，但 profile 不再定义或匹配该 provider，未匹配规则由 `MATCH` 处理。项目文档、工具、报告和 `profiles/` 不是待清理规则目录。
 
 ## 环境
 

@@ -741,13 +741,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Repository/sourcehut
     path: ./rule-providers/repository_sourcehut.yaml
     interval: 86400
-  gfw:
-    type: http
-    behavior: domain
-    format: text
-    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/gfw
-    path: ./rule-providers/gfw.yaml
-    interval: 86400
 proxy-groups:
 - name: 节点选择
   type: select
@@ -1239,5 +1232,4 @@ prepend-rules:
 - RULE-SET,repository_rubygems,开发与下载
 - RULE-SET,repository_sourceforge,开发与下载
 - RULE-SET,repository_sourcehut,开发与下载
-- RULE-SET,gfw,国际通用
 - MATCH,国际通用

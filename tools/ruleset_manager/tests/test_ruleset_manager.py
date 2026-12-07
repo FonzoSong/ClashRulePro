@@ -155,7 +155,8 @@ class RulesetManagerTests(unittest.TestCase):
         )
         (self.root / "profiles" / "ProRules-rules.yaml").write_text(
             "proxy-groups: []\nrules:\n- DOMAIN-KEYWORD,old,AI\n"
-            "- DOMAIN-SUFFIX,ai.example,AI\n- DOMAIN-SUFFIX,anchor.example,DIRECT\n",
+            "- DOMAIN-SUFFIX,ai.example,AI\n- DOMAIN-SUFFIX,old.example,Global\n"
+            "- DOMAIN-SUFFIX,anchor.example,DIRECT\n- MATCH,Global\n",
             encoding="utf-8",
         )
         cfg = self.config()
@@ -168,6 +169,7 @@ class RulesetManagerTests(unittest.TestCase):
             "file_targets": {},
             "add_providers": [],
             "add_prepend_rules": [],
+            "remove_expanded_rules": [{"target": "Global", "types": ["DOMAIN-SUFFIX"]}],
             "expanded_ai_insert_before": "- DOMAIN-SUFFIX,anchor.example,DIRECT",
         }
         cfg["rule_precedence"]["ai_targets"] = ["AI"]
@@ -178,6 +180,8 @@ class RulesetManagerTests(unittest.TestCase):
         self.assertNotIn("DOMAIN-KEYWORD,old,AI", main)
         self.assertIn("- RULE-SET,ai_demo,AI", main)
         self.assertNotIn("- DOMAIN-KEYWORD,old,AI", expanded)
+        self.assertNotIn("DOMAIN-SUFFIX,old.example,Global", expanded)
+        self.assertIn("- MATCH,Global", expanded)
         self.assertIn("- DOMAIN-KEYWORD,new,AI", expanded)
         cfg["rule_precedence"]["ai_provider_names"] = ["ai_demo"]
         cfg["rule_precedence"]["ordinary_provider_names"] = ["apple_demo"]

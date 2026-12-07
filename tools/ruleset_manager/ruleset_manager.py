@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 
 class RulesetError(RuntimeError):
@@ -540,6 +540,16 @@ def edit_profile_text(root: Path, config: dict[str, Any]) -> dict[str, bytes]:
     missing_profile_rows = {line: count for line, count in counts.items() if count > 0}
     if missing_profile_rows:
         raise RulesetError("Configured source rows were not found in expanded profile: " + json.dumps(missing_profile_rows, ensure_ascii=False))
+    expanded_rule_removals = config.get("profile_updates", {}).get("remove_expanded_rules", [])
+    filtered = []
+    for line in retained:
+        value = line.strip()[2:].strip(" '\"") if line.lstrip().startswith("- ") else ""
+        parts = [part.strip() for part in value.split(",")]
+        if len(parts) >= 3 and any(parts[0] in item.get("types", []) and parts[2] == item["target"]
+                                   for item in expanded_rule_removals):
+            continue
+        filtered.append(line)
+    retained = filtered
     # Drop all previous AI keyword rows at their current location, then insert the configured set there.
     first_keyword = next((i for i, line in enumerate(retained) if line.startswith("- DOMAIN-KEYWORD,")), None)
     retained = [line for line in retained if not (line.startswith("- DOMAIN-KEYWORD,") and any(line.endswith("," + t) for t in keyword_targets))]
@@ -890,6 +900,38 @@ def verify(root: Path, config: dict[str, Any]) -> tuple[bool, list[str]]:
     for path in config.get("verification", {}).get("required_files", []):
         if not safe_path(root, path).exists():
             issues.append(f"required file missing: {path}")
+    profile_spec = config.get("profile_updates", {})
+    if profile_spec.get("enabled", False):
+        provider_rel = profile_spec.get("provider_profile")
+        provider_path = safe_path(root, provider_rel) if provider_rel else None
+        if provider_path and provider_path.is_file():
+            provider_lines = read_lines(provider_path)
+            for key in profile_spec.get("remove_provider_keys", []):
+                if any(line == f"  {key}:" or line.startswith(f"- RULE-SET,{key},") for line in provider_lines):
+                    issues.append(f"configured removed provider remains in profile: {key}")
+        expanded_rel = profile_spec.get("expanded_profile")
+        expanded_path = safe_path(root, expanded_rel) if expanded_rel else None
+        if expanded_path and expanded_path.is_file():
+            for line in read_lines(expanded_path):
+                value = line.strip()[2:].strip(" '\"") if line.lstrip().startswith("- ") else ""
+                parts = [part.strip() for part in value.split(",")]
+                if len(parts) >= 3 and any(parts[0] in item.get("types", []) and parts[2] == item["target"]
+                                           for item in profile_spec.get("remove_expanded_rules", [])):
+                    issues.append(f"configured expanded-profile rule remains: {line.strip()}")
+    fallback_rule = config.get("rule_precedence", {}).get("fallback_rule")
+    if fallback_rule:
+        expected = "- " + fallback_rule
+        for rel in [config.get("rule_precedence", {}).get("profile"), config.get("rule_precedence", {}).get("expanded_profile")]:
+            if not rel:
+                continue
+            path = safe_path(root, rel)
+            if not path.is_file():
+                continue
+            top_level_rules = [line.strip() for line in read_lines(path) if line.startswith("- ")]
+            if top_level_rules.count(expected) != 1:
+                issues.append(f"configured MATCH fallback must appear exactly once in {rel}: {fallback_rule}")
+            elif not top_level_rules or top_level_rules[-1] != expected:
+                issues.append(f"configured MATCH fallback must be last in {rel}: {fallback_rule}")
     precedence = validate_precedence(root, config)
     if precedence["status"] != "pass":
         issues.append("AI profile precedence checks failed")

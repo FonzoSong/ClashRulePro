@@ -59,6 +59,7 @@
   "rule_precedence": {
     "profile": "profiles/ProRules.yaml",
     "expanded_profile": "profiles/ProRules-rules.yaml",
+    "fallback_rule": null,
     "ai_provider_names": [],
     "ordinary_provider_names": [],
     "ai_targets": [],
@@ -69,10 +70,10 @@
   "reports": {"path": "reports"},
   "verification": {"required_files": []},
   "unresolved_items": [],
-  "profile_updates": {"enabled": false, "provider_profile": "profiles/ProRules.yaml", "expanded_profile": "profiles/ProRules-rules.yaml", "remove_provider_keys": [], "file_targets": {}},
+  "profile_updates": {"enabled": false, "provider_profile": "profiles/ProRules.yaml", "expanded_profile": "profiles/ProRules-rules.yaml", "remove_provider_keys": [], "remove_expanded_rules": [], "file_targets": {}},
   "global_control_policy": {
     "reject": {"target": "REJECT", "priority": 0, "reason": "Configure explicitly."},
     "direct": {"target": "DIRECT", "priority": 35, "reason": "Configure explicitly."},
-    "gfw": {"target": "国际通用", "priority": 90, "reason": "Configure explicitly."}
+    "gfw": {"target": null, "priority": null, "status": "unused-source-only", "reason": "Keep raw data separate; configure any fallback rule explicitly."}
   }
 }

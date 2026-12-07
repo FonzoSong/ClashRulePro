@@ -4918,10 +4918,6 @@
         "priority": 60
       },
       {
-        "name": "global gfw",
-        "priority": 90
-      },
-      {
         "name": "MATCH",
         "priority": 100
       }
@@ -5316,11 +5312,12 @@
         "reason": "Ordinary business providers follow AI."
       },
       {
-        "name": "gfw",
-        "priority": 90,
-        "reason": "Legacy catch-all is last among providers."
+        "name": "MATCH fallback",
+        "priority": 100,
+        "reason": "No generic international provider is matched; unmatched traffic follows the configured MATCH rule."
       }
-    ]
+    ],
+    "fallback_rule": "MATCH,国际通用"
   },
   "generated_rules": {
     "path": "build/generated-rules.txt"
@@ -5368,10 +5365,10 @@
     {
       "id": "global-list-overlap",
       "status": "warning",
-      "item": "direct, reject, and gfw are global control lists outside business-category exclusivity.",
-      "source": "direct;reject;gfw",
-      "risk": "These lists may overlap business records, and their global order determines the active target.",
-      "required_action": "Preserve the configured order and review future overlaps as enforcement overrides."
+      "item": "direct and reject are active global control lists; root gfw remains as data but is no longer matched by the profiles.",
+      "source": "direct;reject;gfw source-only",
+      "risk": "direct and reject may overlap business records; gfw has no profile provider or route rule.",
+      "required_action": "Preserve configured direct/reject precedence and keep the gfw source file out of profile matching unless a later explicit policy changes it."
     },
     {
       "id": "external-raw-url-consumers",
@@ -5403,7 +5400,8 @@
       "cloud_azure",
       "cloud_google",
       "developer_cloudflare",
-      "developer_replit"
+      "developer_replit",
+      "gfw"
     ],
     "file_targets": {
       "reject": "REJECT",
@@ -5541,7 +5539,20 @@
         "insert_after": "RULE-SET,ai_cohere,其他 AI"
       }
     ],
-    "expanded_ai_insert_before": "- DOMAIN-SUFFIX,2mdn-cn.net,DIRECT"
+    "expanded_ai_insert_before": "- DOMAIN-SUFFIX,2mdn-cn.net,DIRECT",
+    "remove_expanded_rules": [
+      {
+        "target": "国际通用",
+        "types": [
+          "DOMAIN",
+          "DOMAIN-SUFFIX",
+          "DOMAIN-KEYWORD",
+          "IP-CIDR",
+          "IP-CIDR6",
+          "PROCESS-NAME"
+        ]
+      }
+    ]
   },
   "global_control_policy": {
     "reject": {
@@ -5555,9 +5566,10 @@
       "reason": "The global direct list intentionally overrides regular business categories; AI rules are placed earlier and AI overlaps were removed from direct."
     },
     "gfw": {
-      "target": "国际通用",
-      "priority": 90,
-      "reason": "Legacy catch-all entries may overlap specific services, but the provider is ordered after AI and ordinary category providers."
+      "target": null,
+      "priority": null,
+      "status": "unused-source-only",
+      "reason": "The root gfw source file is retained, but its provider and expanded rules are removed. Unmatched traffic falls through to MATCH."
     }
   }
 }

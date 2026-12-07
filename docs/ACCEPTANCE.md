@@ -49,6 +49,7 @@ python3 tools/ruleset_manager/ruleset_manager.py apply --apply
 4. `profiles/ProRules-rules.yaml` 中 AI 精确规则在相交父域后缀之前。
 5. CIDR 仍是 `IP-CIDR` / `IP-CIDR6`；`direct` 仍包含 classical 行。
 6. `review/unresolved` 中的内容不会出现在 Google 等活动业务目录。
+7. profile 不再有 `gfw` provider 或指向 `国际通用` 的展开规则，且最后保留 `MATCH,国际通用`。
 
 历史 review 源文件和旧备份缺失是可复现性限制，会保留在审计记录中；这不能由自动测试证明为已逐行复核。
 
