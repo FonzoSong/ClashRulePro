@@ -12,6 +12,7 @@ from tools.ruleset_manager.ruleset_manager import (
     generated_rules,
     main,
     restore_backup,
+    render_shadowrocket_rules,
     validate_precedence,
     verify,
 )
@@ -224,6 +225,33 @@ class RulesetManagerTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(first["profiles/ProRules.yaml"].decode().count("  ai_extra:"), 1)
         self.assertEqual(first["profiles/ProRules.yaml"].decode().count("RULE-SET,ai_extra,AI"), 1)
+
+    def test_shadowrocket_export_maps_rules_skips_process_name_and_converts_match(self):
+        source = (
+            "proxy-groups:\n  - name: Test\nrules:\n"
+            "- DOMAIN-KEYWORD,chatgpt,OpenAI\n"
+            "- IP-CIDR6,2001:db8::/32,DIRECT,no-resolve\n"
+            "- PROCESS-NAME,ExampleApp,DIRECT\n"
+            "- MATCH,International\n"
+        )
+        spec = {
+            "source_profile": "fixture.yaml",
+            "section_header": "[Rule]",
+            "source_section_marker": "rules:",
+            "match_rule_type": "MATCH",
+            "fallback_rule_type": "FINAL",
+            "supported_rule_types": ["DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6"],
+            "ignored_rule_types": {"PROCESS-NAME": "not expressible in this fixture"},
+            "policy_map": {"OpenAI": "SR-AI", "DIRECT": "DIRECT", "International": "SR-Fallback"},
+        }
+        rendered, metadata = render_shadowrocket_rules(source, spec)
+        text = rendered.decode("utf-8")
+        self.assertIn("[Rule]\nDOMAIN-KEYWORD,chatgpt,SR-AI", text)
+        self.assertIn("IP-CIDR6,2001:db8::/32,DIRECT,no-resolve", text)
+        self.assertNotIn("PROCESS-NAME", text)
+        self.assertTrue(text.endswith("FINAL,SR-Fallback\n"))
+        self.assertEqual(metadata["rules_written"], 3)
+        self.assertEqual(metadata["skipped_by_type"], {"PROCESS-NAME": 1})
 
     def test_apply_requires_flag_before_building_plan(self):
         config_path = self.root / "config.json"
