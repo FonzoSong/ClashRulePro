@@ -1,19 +1,23 @@
 # ClashRulePro 规则集重构
 
-本项目提供配置驱动的 Clash/Mihomo 规则集处理工具。业务归属、关键字、优先级、review 决策和冲突处理都写在 [config.json](tools/ruleset_manager/config.json)；Python 只按配置扫描、合并、清理、排序、备份、回滚和生成报告。
+本项目提供配置驱动的 Clash/Mihomo 规则集处理工具，并可导出 Shadowrocket `[Rule]` 片段。业务归属、关键字、优先级、review 决策和冲突处理都写在 [config.json](tools/ruleset_manager/config.json)；Python 只按配置扫描、合并、清理、排序、备份、回滚和生成报告。
 
 ## 交付内容
 
-- [ruleset_manager.py](tools/ruleset_manager/ruleset_manager.py)：审计、分析、计划、执行、验证和回滚。
+- [ruleset_manager.py](tools/ruleset_manager/ruleset_manager.py)：审计、分析、计划、执行、验证和回滚，并按配置导出 Shadowrocket 规则片段。
 - [config.json](tools/ruleset_manager/config.json)：当前规则集的实际语义配置，包含白名单、逐域名归属、AI 清单、关键字、后缀、CIDR、冲突与优先级。
 - [config.template.json](tools/ruleset_manager/config.template.json)：从零建立规则集配置的安全模板，清理与 profile 写入默认关闭。
 - [analysis/](analysis/)：原始规则统计、域名归属矩阵、review 映射、冲突与未决项。
 - [reports/](reports/)：变更计划、执行报告、JSONL 日志与验收结果。
 - [analysis/semantic-decisions.md](analysis/semantic-decisions.md)：本轮归属、关键字、冲突与优先级决定。
 - [reports/pre-change.md](reports/pre-change.md) / [reports/post-change.md](reports/post-change.md)：前后快照与执行结果。
+- [docs/SHADOWROCKET.md](docs/SHADOWROCKET.md)：Shadowrocket 导出格式、策略映射与限制。
+- [ProRules-shadowrocket.conf](profiles/ProRules-shadowrocket.conf)：生成的 Shadowrocket `[Rule]` 片段；[导出计数](reports/shadowrocket-export.json)记录规则数和省略类型。
 - [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)：验收测试命令与标准。
 
 规则源目录白名单包括 `Apple`、`Cloud`、`Developer`、`Google`、`Media`、`Microsoft`、`Payment`、`Repository`、`review`，并保留 `AI` 目录以满足任务单单独要求的 AI 规则优先级。`direct` 和 `reject` 是活动的根级全局规则文件。根级 `gfw` 原始文件保留为数据，但 profile 不再定义或匹配该 provider，未匹配规则由 `MATCH` 处理。项目文档、工具、报告和 `profiles/` 不是待清理规则目录。
+
+`shadowrocket_export` 配置输出路径、匹配策略名和 fallback；输出文件为规则片段，不包含服务器节点或策略组定义。
 
 ## 环境
 

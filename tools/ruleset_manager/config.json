@@ -5322,6 +5322,51 @@
   "generated_rules": {
     "path": "build/generated-rules.txt"
   },
+  "shadowrocket_export": {
+    "enabled": true,
+    "source_profile": "profiles/ProRules-rules.yaml",
+    "source_section_marker": "rules:",
+    "section_header": "[Rule]",
+    "output_path": "profiles/ProRules-shadowrocket.conf",
+    "report_path": "reports/shadowrocket-export.json",
+    "supported_rule_types": [
+      "DOMAIN",
+      "DOMAIN-SUFFIX",
+      "DOMAIN-KEYWORD",
+      "IP-CIDR",
+      "IP-CIDR6"
+    ],
+    "ignored_rule_types": {
+      "PROCESS-NAME": "Configure an explicit client-specific omission or converter."
+    },
+    "match_rule_type": "MATCH",
+    "fallback_rule_type": "FINAL",
+    "fallback_source_rule": "MATCH,国际通用",
+    "policy_map": {
+      "Anthropic": "Anthropic",
+      "Apple": "Apple",
+      "DIRECT": "DIRECT",
+      "Gemini": "Gemini",
+      "Google": "Google",
+      "Groq": "Groq",
+      "Microsoft": "Microsoft",
+      "Mistral AI": "Mistral AI",
+      "OpenAI": "OpenAI",
+      "PayPal": "PayPal",
+      "Perplexity": "Perplexity",
+      "REJECT": "REJECT",
+      "Stripe": "Stripe",
+      "Wise": "Wise",
+      "其他 AI": "其他 AI",
+      "其他支付服务": "其他支付服务",
+      "办公生产力": "办公生产力",
+      "国际通用": "国际通用",
+      "媒体娱乐": "媒体娱乐",
+      "开发与下载": "开发与下载",
+      "游戏": "游戏",
+      "社交通信": "社交通信"
+    }
+  },
   "backup": {
     "path": ".ruleset-backup"
   },

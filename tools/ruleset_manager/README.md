@@ -24,6 +24,7 @@ python3 tools/ruleset_manager/ruleset_manager.py rollback --restore .ruleset-bac
 - `keyword_rules`, `suffix_rules`, `cidr_rules`: output records with type, target, order, and priority.
 - `ai_priority`, `parent_child_conflicts`, `rule_precedence`, `profile_updates`: AI service priority and exact generated-profile edits.
 - `backup`, `reports`, `verification`: output locations and checks.
+- `shadowrocket_export`: a configured `[Rule]` fragment, explicit policy-name mapping, `MATCH` to `FINAL` conversion, and per-type omission report.
 
 JSON is used to avoid a YAML runtime dependency. Every entry is reviewable and editable by hand.
 

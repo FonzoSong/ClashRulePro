@@ -4,41 +4,149 @@
   "description": "Safe starter schema. Fill semantic decisions before enabling cleanup or profile writes.",
   "dry_run": true,
   "scope": {
-    "whitelist_dirs": ["Apple", "Cloud", "Developer", "Google", "Media", "Microsoft", "Payment", "Repository", "review", "AI"],
-    "exclusive_categories": ["AI", "Apple", "Cloud", "Developer", "Google", "Media", "Microsoft", "Payment", "Repository"],
-    "data_files": ["direct", "reject", "gfw"]
+    "whitelist_dirs": [
+      "Apple",
+      "Cloud",
+      "Developer",
+      "Google",
+      "Media",
+      "Microsoft",
+      "Payment",
+      "Repository",
+      "review",
+      "AI"
+    ],
+    "exclusive_categories": [
+      "AI",
+      "Apple",
+      "Cloud",
+      "Developer",
+      "Google",
+      "Media",
+      "Microsoft",
+      "Payment",
+      "Repository"
+    ],
+    "data_files": [
+      "direct",
+      "reject",
+      "gfw"
+    ]
   },
   "cleanup": {
-    "empty_file_cleanup": {"enabled": false, "directories": [], "preserve_paths": []},
+    "empty_file_cleanup": {
+      "enabled": false,
+      "directories": [],
+      "preserve_paths": []
+    },
     "whitelist_cleanup": {
       "enabled": false,
       "whitelist_dirs": [],
-      "protected_top_level": ["README.md", ".gitignore", "direct", "reject", "gfw", "build", "docs", "profiles", "reports", "analysis", "tools"]
+      "protected_top_level": [
+        "README.md",
+        ".gitignore",
+        "direct",
+        "reject",
+        "gfw",
+        "build",
+        "docs",
+        "profiles",
+        "reports",
+        "analysis",
+        "tools"
+      ]
     }
   },
-  "review": {"directory": "review", "default_decision": "pending", "historical_audit": {}, "pending_records": []},
+  "review": {
+    "directory": "review",
+    "default_decision": "pending",
+    "historical_audit": {},
+    "pending_records": []
+  },
   "review_merge_map": [],
-  "review_rules": {"default_target": null, "unmapped": "retain_in_review", "target_must_be_outside_review": true},
-  "reject_rules": {"source": "reject", "target": "REJECT", "semantic_role": "global enforcement list", "reason": "Populate and review the denylist outside the mechanical processor."},
+  "review_rules": {
+    "default_target": null,
+    "unmapped": "retain_in_review",
+    "target_must_be_outside_review": true
+  },
+  "reject_rules": {
+    "source": "reject",
+    "target": "REJECT",
+    "semantic_role": "global enforcement list",
+    "reason": "Populate and review the denylist outside the mechanical processor."
+  },
   "direct_integrations": [
-    {"sources": ["applications"], "target": "direct", "format": "classical", "preserve_type": true},
-    {"sources": ["cncidr", "lancidr", "private"], "target": "direct", "format": "classical", "preserve_type": true}
+    {
+      "sources": [
+        "applications"
+      ],
+      "target": "direct",
+      "format": "classical",
+      "preserve_type": true
+    },
+    {
+      "sources": [
+        "cncidr",
+        "lancidr",
+        "private"
+      ],
+      "target": "direct",
+      "format": "classical",
+      "preserve_type": true
+    }
   ],
-  "media_telegram": {"source": "telegramcidr", "target": "Media/telegram", "format": "ipcidr", "preserve_type": true},
+  "media_telegram": {
+    "source": "telegramcidr",
+    "target": "Media/telegram",
+    "format": "ipcidr",
+    "preserve_type": true
+  },
   "integrations": [
     {
       "name": "direct_integrations",
-      "sources": ["applications", "cncidr", "lancidr", "private"],
+      "sources": [
+        "applications",
+        "cncidr",
+        "lancidr",
+        "private"
+      ],
       "target": "direct",
-      "required_type": ["IP-CIDR", "IP-CIDR6", "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "PROCESS-NAME"],
+      "required_type": [
+        "IP-CIDR",
+        "IP-CIDR6",
+        "DOMAIN",
+        "DOMAIN-SUFFIX",
+        "DOMAIN-KEYWORD",
+        "PROCESS-NAME"
+      ],
       "converters_by_source": {
-        "applications": {"plain": "PROCESS-NAME,{value}"},
-        "cncidr": {"IP-CIDR": "IP-CIDR,{value}", "IP-CIDR6": "IP-CIDR6,{value}"},
-        "lancidr": {"IP-CIDR": "IP-CIDR,{value}", "IP-CIDR6": "IP-CIDR6,{value}"},
-        "private": {"plain": "DOMAIN-SUFFIX,{value}"}
+        "applications": {
+          "plain": "PROCESS-NAME,{value}"
+        },
+        "cncidr": {
+          "IP-CIDR": "IP-CIDR,{value}",
+          "IP-CIDR6": "IP-CIDR6,{value}"
+        },
+        "lancidr": {
+          "IP-CIDR": "IP-CIDR,{value}",
+          "IP-CIDR6": "IP-CIDR6,{value}"
+        },
+        "private": {
+          "plain": "DOMAIN-SUFFIX,{value}"
+        }
       }
     },
-    {"name": "telegram_cidr", "sources": ["telegramcidr"], "target": "Media/telegram", "required_type": ["IP-CIDR", "IP-CIDR6"]}
+    {
+      "name": "telegram_cidr",
+      "sources": [
+        "telegramcidr"
+      ],
+      "target": "Media/telegram",
+      "required_type": [
+        "IP-CIDR",
+        "IP-CIDR6"
+      ]
+    }
   ],
   "file_ownership": {},
   "domain_ownership": [],
@@ -54,7 +162,9 @@
     "generic_parent_priority": 50,
     "reason": "Set precedence explicitly from reviewed routing policy."
   },
-  "ai_priority_rules": {"priority_by_block": []},
+  "ai_priority_rules": {
+    "priority_by_block": []
+  },
   "parent_child_conflicts": [],
   "rule_precedence": {
     "profile": "profiles/ProRules.yaml",
@@ -65,15 +175,65 @@
     "ai_targets": [],
     "ordered_blocks": []
   },
-  "generated_rules": {"path": null},
-  "backup": {"path": ".ruleset-backup"},
-  "reports": {"path": "reports"},
-  "verification": {"required_files": []},
+  "generated_rules": {
+    "path": null
+  },
+  "shadowrocket_export": {
+    "enabled": false,
+    "source_profile": "profiles/ProRules-rules.yaml",
+    "source_section_marker": "rules:",
+    "section_header": "[Rule]",
+    "output_path": "profiles/ProRules-shadowrocket.conf",
+    "report_path": "reports/shadowrocket-export.json",
+    "supported_rule_types": [
+      "DOMAIN",
+      "DOMAIN-SUFFIX",
+      "DOMAIN-KEYWORD",
+      "IP-CIDR",
+      "IP-CIDR6"
+    ],
+    "ignored_rule_types": {
+      "PROCESS-NAME": "Configure an explicit client-specific omission or converter."
+    },
+    "match_rule_type": "MATCH",
+    "fallback_rule_type": "FINAL",
+    "fallback_source_rule": null,
+    "policy_map": {}
+  },
+  "backup": {
+    "path": ".ruleset-backup"
+  },
+  "reports": {
+    "path": "reports"
+  },
+  "verification": {
+    "required_files": []
+  },
   "unresolved_items": [],
-  "profile_updates": {"enabled": false, "provider_profile": "profiles/ProRules.yaml", "expanded_profile": "profiles/ProRules-rules.yaml", "remove_provider_keys": [], "remove_expanded_rules": [], "file_targets": {}},
+  "profile_updates": {
+    "enabled": false,
+    "provider_profile": "profiles/ProRules.yaml",
+    "expanded_profile": "profiles/ProRules-rules.yaml",
+    "remove_provider_keys": [],
+    "remove_expanded_rules": [],
+    "file_targets": {}
+  },
   "global_control_policy": {
-    "reject": {"target": "REJECT", "priority": 0, "reason": "Configure explicitly."},
-    "direct": {"target": "DIRECT", "priority": 35, "reason": "Configure explicitly."},
-    "gfw": {"target": null, "priority": null, "status": "unused-source-only", "reason": "Keep raw data separate; configure any fallback rule explicitly."}
+    "reject": {
+      "target": "REJECT",
+      "priority": 0,
+      "reason": "Configure explicitly."
+    },
+    "direct": {
+      "target": "DIRECT",
+      "priority": 35,
+      "reason": "Configure explicitly."
+    },
+    "gfw": {
+      "target": null,
+      "priority": null,
+      "status": "unused-source-only",
+      "reason": "Keep raw data separate; configure any fallback rule explicitly."
+    }
   }
 }
