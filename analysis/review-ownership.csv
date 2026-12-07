@@ -1,2 +1,0 @@
-source,line,rule,target,decision,reason
-review/unresolved,1,discord-attachments-uploads-prd.storage.googleapis.com,,pending,No exact line decision in config; retain in review.
