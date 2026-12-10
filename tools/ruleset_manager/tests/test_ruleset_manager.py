@@ -8,6 +8,7 @@ from tools.ruleset_manager.ruleset_manager import (
     backup_and_apply,
     build_changes,
     classify_line,
+    compact_ordered_rule_lines,
     compact_rule_lines,
     edit_profile_text,
     generated_rules,
@@ -320,6 +321,41 @@ class RulesetManagerTests(unittest.TestCase):
         ])
         self.assertEqual(removed, {"covered-descendant": 4, "duplicate": 1})
 
+    def test_ordered_rule_compaction_only_removes_later_unreachable_domains(self):
+        lines = [
+            "rules:",
+            "- DOMAIN-SUFFIX,ads.example,REJECT",
+            "- DOMAIN-SUFFIX,ads.example,DIRECT",
+            "- DOMAIN-KEYWORD,openai,OpenAI",
+            "- DOMAIN-SUFFIX,api.openai.com,OpenAI",
+            "- DOMAIN-SUFFIX,parent.example,DIRECT",
+            "- DOMAIN-SUFFIX,child.parent.example,Google",
+            "- DOMAIN-SUFFIX,uncovered.example,Google",
+            "- DOMAIN-SUFFIX,parent.uncovered.example,DIRECT",
+            "- IP-CIDR,192.0.2.0/24,DIRECT",
+            "- MATCH,国际通用",
+        ]
+        compacted, removed, removed_by_target = compact_ordered_rule_lines(lines)
+        self.assertEqual(compacted, [
+            "rules:",
+            "- DOMAIN-SUFFIX,ads.example,REJECT",
+            "- DOMAIN-KEYWORD,openai,OpenAI",
+            "- DOMAIN-SUFFIX,parent.example,DIRECT",
+            "- DOMAIN-SUFFIX,uncovered.example,Google",
+            "- IP-CIDR,192.0.2.0/24,DIRECT",
+            "- MATCH,国际通用",
+        ])
+        self.assertEqual(removed, {
+            "covered-by-keyword": 1,
+            "covered-by-parent": 2,
+            "duplicate-suffix": 1,
+        })
+        self.assertEqual(removed_by_target, {
+            "DIRECT": {"ads.example", "parent.uncovered.example"},
+            "Google": {"child.parent.example"},
+            "OpenAI": {"api.openai.com"},
+        })
+
     def test_proxy_group_transform_applies_policy_and_is_idempotent(self):
         lines = (
             "proxy-groups:\n"
@@ -397,6 +433,53 @@ class RulesetManagerTests(unittest.TestCase):
         expanded = edit_profile_text(self.root, cfg)["profiles/ProRules-rules.yaml"].decode("utf-8")
         self.assertNotIn("huggingface.co,AI", expanded)
         self.assertIn("huggingface.co,Developer", expanded)
+
+    def test_configured_unused_source_is_removed(self):
+        (self.root / "gfw").write_text("unused.example\n", encoding="utf-8")
+        cfg = self.config()
+        cfg["source_removals"] = [{"path": "gfw", "reason": "Profile no longer references this source."}]
+        changes, ops = build_changes(self.root, cfg)
+        self.assertIsNone(changes["gfw"])
+        self.assertIn("remove-source", [op["action"] for op in ops])
+
+    def test_missing_ai_anchor_falls_back_to_first_direct_rule(self):
+        (self.root / "profiles").mkdir()
+        (self.root / "profiles" / "ProRules.yaml").write_text(
+            "rule-providers:\n  ai_demo:\n    type: http\n"
+            "proxy-groups:\n- name: Test\n"
+            "prepend-rules:\n- RULE-SET,reject,REJECT\n- RULE-SET,ai_demo,AI\n",
+            encoding="utf-8",
+        )
+        (self.root / "profiles" / "ProRules-rules.yaml").write_text(
+            "proxy-groups:\n- name: Test\nrules:\n"
+            "- DOMAIN-KEYWORD,old,AI\n"
+            "- DOMAIN-SUFFIX,anchor.example,DIRECT\n- MATCH,国际通用\n",
+            encoding="utf-8",
+        )
+        cfg = self.config()
+        cfg["domain_ownership"] = [{
+            "domain": "ai.example",
+            "owner_file": "AI/demo",
+            "target": "AI",
+            "write_owner": True,
+            "decision": "retain",
+        }]
+        cfg["profile_updates"] = {
+            "enabled": True,
+            "provider_profile": "profiles/ProRules.yaml",
+            "expanded_profile": "profiles/ProRules-rules.yaml",
+            "remove_provider_keys": [],
+            "file_targets": {},
+            "add_providers": [],
+            "add_prepend_rules": [],
+            "expanded_ai_insert_before": "- DOMAIN-SUFFIX,removed-anchor.example,DIRECT",
+        }
+        cfg["rule_precedence"]["ai_targets"] = ["AI"]
+        expanded = edit_profile_text(self.root, cfg)["profiles/ProRules-rules.yaml"].decode("utf-8")
+        self.assertIn(
+            "- DOMAIN-SUFFIX,ai.example,AI\n- DOMAIN-SUFFIX,anchor.example,DIRECT",
+            expanded,
+        )
 
 
 if __name__ == "__main__":

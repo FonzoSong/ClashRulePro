@@ -15,7 +15,9 @@
 - [ProRules-shadowrocket.conf](profiles/ProRules-shadowrocket.conf)：生成的 Shadowrocket `[Rule]` 片段；[导出计数](reports/shadowrocket-export.json)记录规则数和省略类型。
 - [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)：验收测试命令与标准。
 
-规则源目录白名单包括 `Apple`、`Cloud`、`Developer`、`Google`、`Media`、`Microsoft`、`Payment`、`Repository`、`review`，并保留 `AI` 目录以满足任务单单独要求的 AI 规则优先级。`direct` 和 `reject` 是活动的根级全局规则文件。根级 `gfw` 原始文件保留为数据，但 profile 不再定义或匹配该 provider，未匹配规则由 `MATCH` 处理。项目文档、工具、报告和 `profiles/` 不是待清理规则目录。
+规则源目录白名单包括 `Apple`、`Cloud`、`Developer`、`Google`、`Media`、`Microsoft`、`Payment`、`Repository`、`review`，并保留 `AI` 目录以满足任务单单独要求的 AI 规则优先级。`direct` 和 `reject` 是活动的根级全局规则文件。原根级 `gfw` provider 和规则已从 profile 移除，未引用的源文件也由配置显式清理，变更前的完整内容保留在备份中；未匹配流量由 `MATCH` 处理。项目文档、工具、报告和 `profiles/` 不是待清理规则目录。
+
+`rule_compaction` 会删除同目标重复项和已被父级后缀覆盖的子域。profile 还会按实际规则顺序删除后续不可达项，例如已被更早的 `REJECT`、父级后缀或 `DOMAIN-KEYWORD` 命中的规则；这样减少规则数量时不会改变有效路由。
 
 `shadowrocket_export` 配置输出路径、匹配策略名和 fallback；输出文件为规则片段，不包含服务器节点或策略组定义。
 

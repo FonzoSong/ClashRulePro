@@ -13,26 +13,12 @@ rule-providers:
     url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/ai
     path: ./rule-providers/ai_ai.yaml
     interval: 86400
-  ai_anthropic:
-    type: http
-    behavior: domain
-    format: text
-    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/anthropic
-    path: ./rule-providers/ai_anthropic.yaml
-    interval: 86400
   ai_character:
     type: http
     behavior: domain
     format: text
     url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/character
     path: ./rule-providers/ai_character.yaml
-    interval: 86400
-  ai_cohere:
-    type: http
-    behavior: domain
-    format: text
-    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/cohere
-    path: ./rule-providers/ai_cohere.yaml
     interval: 86400
   ai_copilot:
     type: http
@@ -48,13 +34,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/cursor
     path: ./rule-providers/ai_cursor.yaml
     interval: 86400
-  ai_elevenlabs:
-    type: http
-    behavior: domain
-    format: text
-    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/elevenlabs
-    path: ./rule-providers/ai_elevenlabs.yaml
-    interval: 86400
   ai_gemini:
     type: http
     behavior: domain
@@ -62,40 +41,12 @@ rule-providers:
     url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/gemini
     path: ./rule-providers/ai_gemini.yaml
     interval: 86400
-  ai_groq:
-    type: http
-    behavior: domain
-    format: text
-    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/groq
-    path: ./rule-providers/ai_groq.yaml
-    interval: 86400
-  ai_midjourney:
-    type: http
-    behavior: domain
-    format: text
-    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/midjourney
-    path: ./rule-providers/ai_midjourney.yaml
-    interval: 86400
-  ai_mistral:
-    type: http
-    behavior: domain
-    format: text
-    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/mistral
-    path: ./rule-providers/ai_mistral.yaml
-    interval: 86400
   ai_openai:
     type: http
     behavior: domain
     format: text
     url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/openai
     path: ./rule-providers/ai_openai.yaml
-    interval: 86400
-  ai_perplexity:
-    type: http
-    behavior: domain
-    format: text
-    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/perplexity
-    path: ./rule-providers/ai_perplexity.yaml
     interval: 86400
   ai_poe:
     type: http
@@ -110,13 +61,6 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/replit
     path: ./rule-providers/ai_replit.yaml
-    interval: 86400
-  ai_windsurf:
-    type: http
-    behavior: domain
-    format: text
-    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/AI/windsurf
-    path: ./rule-providers/ai_windsurf.yaml
     interval: 86400
   direct:
     type: http
@@ -600,13 +544,6 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Cloud/oracle
     path: ./rule-providers/cloud_oracle.yaml
-    interval: 86400
-  cloud_tencent:
-    type: http
-    behavior: domain
-    format: text
-    url: https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/Cloud/tencent
-    path: ./rule-providers/cloud_tencent.yaml
     interval: 86400
   cloud_vultr:
     type: http
@@ -1115,21 +1052,13 @@ prepend-rules:
 - DOMAIN-KEYWORD,jasper,其他 AI
 - DOMAIN-KEYWORD,lmstudio,其他 AI
 - RULE-SET,ai_ai,其他 AI
-- RULE-SET,ai_anthropic,Anthropic
 - RULE-SET,ai_character,其他 AI
-- RULE-SET,ai_cohere,其他 AI
 - RULE-SET,ai_copilot,其他 AI
 - RULE-SET,ai_cursor,其他 AI
-- RULE-SET,ai_elevenlabs,其他 AI
 - RULE-SET,ai_gemini,Gemini
-- RULE-SET,ai_groq,Groq
-- RULE-SET,ai_midjourney,其他 AI
-- RULE-SET,ai_mistral,Mistral AI
 - RULE-SET,ai_openai,OpenAI
-- RULE-SET,ai_perplexity,Perplexity
 - RULE-SET,ai_poe,其他 AI
 - RULE-SET,ai_replit,其他 AI
-- RULE-SET,ai_windsurf,其他 AI
 - RULE-SET,direct,DIRECT
 - RULE-SET,media_telegram,社交通信
 - RULE-SET,payment_paypal,PayPal
@@ -1199,7 +1128,6 @@ prepend-rules:
 - RULE-SET,cloud_hetzner,开发与下载
 - RULE-SET,cloud_ibm,开发与下载
 - RULE-SET,cloud_oracle,开发与下载
-- RULE-SET,cloud_tencent,开发与下载
 - RULE-SET,cloud_vultr,开发与下载
 - RULE-SET,repository_bitbucket,开发与下载
 - RULE-SET,repository_crates,开发与下载

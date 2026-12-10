@@ -29,8 +29,7 @@
     ],
     "data_files": [
       "direct",
-      "reject",
-      "gfw"
+      "reject"
     ]
   },
   "cleanup": {
@@ -69,7 +68,6 @@
         ".gitignore",
         "direct",
         "reject",
-        "gfw",
         "build",
         "docs",
         "profiles",
@@ -101,6 +99,48 @@
       "target": "Repository/huggingface",
       "old_target": "其他 AI",
       "reason": "Hugging Face is categorized as a developer/repository service, not an AI policy target."
+    }
+  ],
+  "source_removals": [
+    {
+      "path": "gfw",
+      "reason": "The gfw provider and expanded rules were removed; retaining this unreferenced 23k-record source consumes space without affecting active routing."
+    },
+    {
+      "path": "AI/anthropic",
+      "reason": "All records are covered by earlier Anthropic keywords."
+    },
+    {
+      "path": "AI/cohere",
+      "reason": "All records are covered by earlier Cohere keywords."
+    },
+    {
+      "path": "AI/elevenlabs",
+      "reason": "All records are covered by earlier ElevenLabs keywords."
+    },
+    {
+      "path": "AI/groq",
+      "reason": "All records are covered by earlier Groq keywords."
+    },
+    {
+      "path": "AI/midjourney",
+      "reason": "All records are covered by earlier Midjourney keywords."
+    },
+    {
+      "path": "AI/mistral",
+      "reason": "All records are covered by earlier Mistral keywords."
+    },
+    {
+      "path": "AI/perplexity",
+      "reason": "All records are covered by earlier Perplexity keywords."
+    },
+    {
+      "path": "AI/windsurf",
+      "reason": "All records are covered by earlier Windsurf keywords."
+    },
+    {
+      "path": "Cloud/tencent",
+      "reason": "All records are unreachable behind earlier exact or parent rules."
     }
   ],
   "review_rules": {
@@ -5093,6 +5133,7 @@
       "child": "ppl-ai-file-upload.s3.amazonaws.com",
       "parent": "amazonaws.com",
       "child_source": "AI/perplexity",
+      "child_target": "Perplexity",
       "parent_source": "Cloud/aws",
       "child_category": "AI",
       "parent_category": "Cloud",
@@ -5135,20 +5176,12 @@
     "expanded_profile": "profiles/ProRules-rules.yaml",
     "ai_provider_names": [
       "ai_ai",
-      "ai_anthropic",
       "ai_character",
-      "ai_cohere",
       "ai_cursor",
-      "ai_elevenlabs",
       "ai_gemini",
-      "ai_groq",
-      "ai_midjourney",
-      "ai_mistral",
       "ai_openai",
-      "ai_perplexity",
       "ai_poe",
       "ai_replit",
-      "ai_windsurf",
       "ai_copilot"
     ],
     "ordinary_provider_names": [
@@ -5219,7 +5252,6 @@
       "cloud_hetzner",
       "cloud_ibm",
       "cloud_oracle",
-      "cloud_tencent",
       "cloud_vultr",
       "repository_bitbucket",
       "repository_crates",
@@ -5340,7 +5372,6 @@
     "required_files": [
       "direct",
       "reject",
-      "gfw",
       "profiles/ProRules.yaml",
       "profiles/ProRules-rules.yaml"
     ]
@@ -5373,15 +5404,15 @@
     {
       "id": "global-list-overlap",
       "status": "warning",
-      "item": "direct and reject are active global control lists; root gfw remains as data but is no longer matched by the profiles.",
-      "source": "direct;reject;gfw source-only",
-      "risk": "direct and reject may overlap business records; gfw has no profile provider or route rule.",
-      "required_action": "Preserve configured direct/reject precedence and keep the gfw source file out of profile matching unless a later explicit policy changes it."
+      "item": "direct and reject are active global control lists; the unreferenced gfw source has been removed.",
+      "source": "direct;reject",
+      "risk": "direct and reject may overlap business records; unreachable later records are removed only when an earlier exact, suffix, parent, or keyword rule already determines the same route.",
+      "required_action": "Preserve configured direct/reject precedence and re-run semantic verification after changing rule order."
     },
     {
       "id": "external-raw-url-consumers",
       "status": "warning",
-      "item": "Several duplicate-only files and empty AI placeholders are scheduled for deletion after their in-repo provider references are removed.",
+      "item": "Several duplicate-only files and empty AI placeholders were deleted after their in-repo provider references were removed.",
       "source": "profiles/ProRules.yaml; source directory raw URLs",
       "risk": "The workspace cannot enumerate external configurations that may fetch these raw paths.",
       "required_action": "Review consumers before publishing this path-changing refactor; backups preserve all removed files."
@@ -5409,10 +5440,9 @@
       "Repository",
       "review",
       "direct",
-      "reject",
-      "gfw"
+      "reject"
     ],
-    "strategy": "Remove only duplicates and descendant domain rules already covered by a parent DOMAIN-SUFFIX for the same target."
+    "strategy": "Remove duplicates, same-target descendants covered by a parent suffix, and later ordered rules already made unreachable by an earlier exact, suffix, parent, or keyword rule."
   },
   "profile_updates": {
     "enabled": true,
@@ -5420,12 +5450,21 @@
     "expanded_profile": "profiles/ProRules-rules.yaml",
     "remove_provider_keys": [
       "ai_deepseek",
+      "ai_anthropic",
+      "ai_cohere",
+      "ai_elevenlabs",
+      "ai_groq",
+      "ai_midjourney",
+      "ai_mistral",
+      "ai_perplexity",
+      "ai_windsurf",
       "ai_runway",
       "ai_stability",
       "microsoft_copilot",
       "apple_music",
       "cloud_azure",
       "cloud_google",
+      "cloud_tencent",
       "developer_cloudflare",
       "developer_replit",
       "gfw",
@@ -5470,26 +5509,19 @@
       "node_name_exclusion": "3x|6x"
     },
     "compact_profile_rules": true,
+    "compact_ordered_domain_rules": true,
     "file_targets": {
       "reject": "REJECT",
       "AI/ai": "其他 AI",
-      "AI/anthropic": "Anthropic",
       "AI/character": "其他 AI",
-      "AI/cohere": "其他 AI",
       "AI/cursor": "其他 AI",
       "AI/deepseek": "DIRECT",
-      "AI/elevenlabs": "其他 AI",
       "AI/gemini": "Gemini",
-      "AI/groq": "Groq",
-      "AI/midjourney": "其他 AI",
-      "AI/mistral": "Mistral AI",
       "AI/openai": "OpenAI",
-      "AI/perplexity": "Perplexity",
       "AI/poe": "其他 AI",
       "AI/replit": "其他 AI",
       "AI/runway": "其他 AI",
       "AI/stability": "其他 AI",
-      "AI/windsurf": "其他 AI",
       "direct": "DIRECT",
       "Media/telegram": "社交通信",
       "Payment/paypal": "PayPal",
@@ -5565,7 +5597,6 @@
       "Cloud/hetzner": "开发与下载",
       "Cloud/ibm": "开发与下载",
       "Cloud/oracle": "开发与下载",
-      "Cloud/tencent": "开发与下载",
       "Cloud/vultr": "开发与下载",
       "Repository/bitbucket": "开发与下载",
       "Repository/crates": "开发与下载",
@@ -5584,7 +5615,6 @@
       "Repository/rubygems": "开发与下载",
       "Repository/sourceforge": "开发与下载",
       "Repository/sourcehut": "开发与下载",
-      "gfw": "国际通用",
       "AI/copilot": "其他 AI"
     },
     "add_providers": [
@@ -5605,7 +5635,7 @@
         "insert_after": "RULE-SET,ai_cohere,其他 AI"
       }
     ],
-    "expanded_ai_insert_before": "- DOMAIN-SUFFIX,2mdn-cn.net,DIRECT",
+    "expanded_ai_insert_before": "- DOMAIN-SUFFIX,a1.mzstatic.com,DIRECT",
     "remove_expanded_rules": [
       {
         "target": "国际通用",
@@ -5634,8 +5664,8 @@
     "gfw": {
       "target": null,
       "priority": null,
-      "status": "unused-source-only",
-      "reason": "The root gfw source file is retained, but its provider and expanded rules are removed. Unmatched traffic falls through to MATCH."
+      "status": "removed-unused-source",
+      "reason": "The provider, expanded rules, and unreferenced source file are removed. Unmatched traffic falls through to MATCH."
     }
   }
 }

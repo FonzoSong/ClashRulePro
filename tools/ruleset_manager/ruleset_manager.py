@@ -349,12 +349,23 @@ def validate_precedence(root: Path, config: dict[str, Any]) -> dict[str, Any]:
             child_target = conflict.get("child_target") or (owner_decision.get("target") if owner_decision else None) or targets.get(conflict.get("child_source", ""), "")
             parent_target = conflict.get("parent_target") or targets.get(conflict.get("parent_source", ""), "")
             cpos = min(line_positions.get((child, child_target), [10**18]))
+            keyword_positions = [
+                index for index, line in enumerate(lines)
+                if (fields := [part.strip() for part in line.lstrip("- ").strip().split(",")])
+                and fields[0] == "DOMAIN-KEYWORD"
+                and len(fields) >= 3
+                and fields[2] == child_target
+                and fields[1].lower() in child
+            ]
+            if keyword_positions:
+                cpos = min(cpos, min(keyword_positions))
             ppos = min(line_positions.get((parent, parent_target), [10**18]))
             expected = conflict.get("decision") == "ai-child-before-parent"
             expanded_checks.append({"name": f"{child} before {parent}",
                                     "pass": cpos < ppos if expected else True,
                                     "child_target": child_target, "parent_target": parent_target,
                                     "child_line": cpos + 1 if cpos < 10**18 else None,
+                                    "child_covered_by_keyword": bool(keyword_positions),
                                     "parent_line": ppos + 1 if ppos < 10**18 else None})
         checks.extend(expanded_checks)
     status = "pass" if checks and all(c["pass"] for c in checks) else "fail"
@@ -449,6 +460,69 @@ def compact_rule_lines(
 
     retained = [line for index, line in enumerate(lines) if index not in removed]
     return retained, dict(sorted(stats.items()))
+
+
+def compact_ordered_rule_lines(
+    lines: list[str],
+) -> tuple[list[str], dict[str, int], dict[str, set[str]]]:
+    """Drop domain rules made unreachable by earlier rules in the same ordered list."""
+    exact_domains: dict[str, str] = {}
+    suffix_domains: dict[str, str] = {}
+    keywords: list[tuple[str, str]] = []
+    stats: Counter[str] = Counter()
+    removed_domains: dict[str, set[str]] = defaultdict(set)
+    removed_indexes: set[int] = set()
+
+    for index, line in enumerate(lines):
+        value = line.strip()
+        if value.startswith("- "):
+            value = value[2:].strip()
+        parts = [part.strip() for part in value.split(",")]
+        if len(parts) < 3:
+            continue
+        kind, domain, target = parts[0], parts[1].lower().rstrip("."), parts[2]
+        if kind == "DOMAIN-KEYWORD":
+            keywords.append((domain, target))
+            continue
+        if kind not in {"DOMAIN", "DOMAIN-SUFFIX"}:
+            continue
+
+        reason = ""
+        if kind == "DOMAIN" and domain in exact_domains:
+            reason = "duplicate-exact"
+        elif domain in suffix_domains:
+            reason = "duplicate-suffix"
+        else:
+            labels = domain.split(".")
+            if any(".".join(labels[offset:]) in suffix_domains for offset in range(1, len(labels))):
+                reason = "covered-by-parent"
+            elif any(keyword in domain for keyword, _ in keywords):
+                reason = "covered-by-keyword"
+
+        if reason:
+            stats[reason] += 1
+            removed_domains[target].add(domain)
+            removed_indexes.add(index)
+            continue
+        if kind == "DOMAIN":
+            exact_domains[domain] = target
+        else:
+            suffix_domains[domain] = target
+
+    retained = [line for index, line in enumerate(lines) if index not in removed_indexes]
+    return retained, dict(sorted(stats.items())), dict(removed_domains)
+
+
+def domain_rule_counts(lines: list[str]) -> Counter[tuple[str, str, str]]:
+    counts: Counter[tuple[str, str, str]] = Counter()
+    for line in lines:
+        value = line.strip()
+        if value.startswith("- "):
+            value = value[2:].strip()
+        parts = [part.strip() for part in value.split(",")]
+        if len(parts) >= 3 and parts[0] in {"DOMAIN", "DOMAIN-SUFFIX"}:
+            counts[(parts[0], parts[2], parts[1].lower().rstrip("."))] += 1
+    return counts
 
 
 def _set_group_scalar(block: list[str], key: str, value: str) -> None:
@@ -786,8 +860,11 @@ def edit_profile_text(root: Path, config: dict[str, Any]) -> dict[str, bytes]:
     anchor = spec.get("expanded_ai_insert_before")
     try:
         insert_at = retained.index(anchor)
-    except ValueError as exc:
-        raise RulesetError(f"Expanded-profile AI insertion anchor missing: {anchor}") from exc
+    except ValueError:
+        insert_at = next((index for index, line in enumerate(retained)
+                          if line.startswith("- DOMAIN") and line.endswith(",DIRECT")), -1)
+        if insert_at < 0:
+            raise RulesetError(f"Expanded-profile AI insertion anchor missing: {anchor}")
     for rule in additions:
         if rule not in retained:
             retained.insert(insert_at, rule)
@@ -802,6 +879,8 @@ def edit_profile_text(root: Path, config: dict[str, Any]) -> dict[str, bytes]:
                 rules_end = index
                 break
         compacted, _ = compact_rule_lines(retained[rules_start + 1:rules_end])
+        if spec.get("compact_ordered_domain_rules", False):
+            compacted, _, _ = compact_ordered_rule_lines(compacted)
         retained[rules_start + 1:rules_end] = compacted
     retained = transform_proxy_groups(retained, spec.get("proxy_groups", {}))
     out[expanded_rel] = ("\n".join(retained) + "\n").encode("utf-8")
@@ -960,6 +1039,13 @@ def build_changes(root: Path, config: dict[str, Any]) -> tuple[dict[str, bytes |
                     "records": len(source_lines), "added": moved,
                     "reason": move.get("reason", "Configured source category move")})
 
+    for removal in config.get("source_removals", []):
+        rel = removal["path"]
+        if safe_path(root, rel).exists():
+            changes[rel] = None
+            ops.append({"action": "remove-source", "path": rel,
+                        "reason": removal.get("reason", "Remove configured unused source")})
+
     compaction = config.get("rule_compaction", {})
     if compaction.get("enabled", False):
         compact_paths: set[str] = set()
@@ -968,6 +1054,42 @@ def build_changes(root: Path, config: dict[str, Any]) -> tuple[dict[str, bytes |
             for path in iter_text_files(base):
                 compact_paths.add(path.relative_to(root).as_posix())
         file_targets = config.get("profile_updates", {}).get("file_targets", {})
+        ordered_spec = config.get("profile_updates", {})
+        if ordered_spec.get("compact_ordered_domain_rules", False):
+            expanded_rel = ordered_spec["expanded_profile"]
+            expanded_lines = read_lines(safe_path(root, expanded_rel))
+            rules_start = expanded_lines.index("rules:") if "rules:" in expanded_lines else -1
+            if rules_start < 0:
+                raise RulesetError(f"rules section not found in {expanded_rel}")
+            original_rules = expanded_lines[rules_start + 1:]
+            compacted_rules, ordered_removed, _ = compact_ordered_rule_lines(original_rules)
+            if ordered_removed:
+                remaining = domain_rule_counts(original_rules) - domain_rule_counts(compacted_rules)
+                source_removed = 0
+                for rel in sorted(compact_paths, reverse=True):
+                    target = file_targets.get(rel)
+                    if not target or not any(key[1] == target for key in remaining):
+                        continue
+                    lines = get_lines(rel)
+                    retained = []
+                    removed_count = 0
+                    for line in lines:
+                        parsed = classify_line(line)
+                        key = (parsed[0], target, parsed[1]) if parsed else None
+                        if (key and parsed[0] in {"DOMAIN", "DOMAIN-SUFFIX"}
+                                and remaining[key] > 0):
+                            removed_count += 1
+                            remaining[key] -= 1
+                            continue
+                        retained.append(line)
+                    if removed_count:
+                        set_lines(rel, retained)
+                        source_removed += removed_count
+                ops.append({"action": "compact-ordered-rules", "path": expanded_rel,
+                            "removed": sum(ordered_removed.values()),
+                            "removed_by_reason": ordered_removed,
+                            "source_records_removed": source_removed,
+                            "reason": "Remove later domain rules made unreachable by earlier exact, suffix, parent, or keyword rules."})
         for rel in sorted(compact_paths):
             lines = get_lines(rel)
             compacted, removed = compact_rule_lines(lines, file_targets.get(rel))
@@ -1010,7 +1132,7 @@ def build_changes(root: Path, config: dict[str, Any]) -> tuple[dict[str, bytes |
         protected = set(cleanup["whitelist_cleanup"].get("protected_top_level", []))
         for child in sorted(root.iterdir()):
             rel = child.relative_to(root).as_posix()
-            if rel in allowed or rel in protected or rel.startswith("."):
+            if rel in allowed or rel in protected or rel.startswith(".") or rel in changes:
                 continue
             if child.is_dir() or child.is_file():
                 changes[rel] = None
