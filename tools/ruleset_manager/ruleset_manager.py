@@ -576,6 +576,7 @@ def transform_proxy_groups(lines: list[str], spec: dict[str, Any]) -> list[str]:
     regional_names = set(regional.get("groups", []))
     regional_values = {key: str(value) for key, value in regional.items() if key != "groups"}
     node_exclusion = spec.get("node_name_exclusion")
+    replaced_exclusions = spec.get("node_name_exclusion_replace", [])
 
     transformed: list[str] = []
     for block in blocks:
@@ -590,6 +591,12 @@ def transform_proxy_groups(lines: list[str], spec: dict[str, Any]) -> list[str]:
             if node_exclusion:
                 current = next((line.split(":", 1)[1].strip() for line in block
                                 if line.startswith("  exclude-filter:")), "")
+                for previous in replaced_exclusions:
+                    current = current.replace(f"|{previous}|", "|")
+                    current = current.replace(f"{previous}|", "")
+                    current = current.replace(f"|{previous}", "")
+                    if current == previous:
+                        current = ""
                 combined = current if node_exclusion in current else (f"{current}|{node_exclusion}" if current else node_exclusion)
                 _set_group_scalar(block, "exclude-filter", combined)
         transformed.extend(block)

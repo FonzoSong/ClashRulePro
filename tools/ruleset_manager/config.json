@@ -5506,7 +5506,10 @@
         "tolerance": "50",
         "include-all": "true"
       },
-      "node_name_exclusion": "3x|6x"
+      "node_name_exclusion": "((1\\.[0-9]*[1-9]|[2-9](\\.[0-9]+)?|[1-9][0-9]+(\\.[0-9]+)?)\\s*[xX×倍]|[xX×]\\s*(1\\.[0-9]*[1-9]|[2-9](\\.[0-9]+)?|[1-9][0-9]+(\\.[0-9]+)?)|[二两三四五六七八九十百]+倍|双倍)",
+      "node_name_exclusion_replace": [
+        "3x|6x"
+      ]
     },
     "compact_profile_rules": true,
     "compact_ordered_domain_rules": true,

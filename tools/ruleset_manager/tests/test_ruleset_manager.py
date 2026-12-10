@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -18,6 +19,12 @@ from tools.ruleset_manager.ruleset_manager import (
     transform_proxy_groups,
     validate_precedence,
     verify,
+)
+
+REGION_NODE_EXCLUSION = (
+    r"((1\.[0-9]*[1-9]|[2-9](\.[0-9]+)?|[1-9][0-9]+(\.[0-9]+)?)\s*[xX×倍]|"
+    r"[xX×]\s*(1\.[0-9]*[1-9]|[2-9](\.[0-9]+)?|[1-9][0-9]+(\.[0-9]+)?)|"
+    r"[二两三四五六七八九十百]+倍|双倍)"
 )
 
 
@@ -370,6 +377,7 @@ class RulesetManagerTests(unittest.TestCase):
             "- name: 美国节点\n"
             "  type: select\n"
             "  filter: US\n"
+            "  exclude-filter: 3x|6x\n"
             "  include-all: true\n"
             "prepend-rules:\n"
             "- MATCH,国际通用\n"
@@ -385,7 +393,8 @@ class RulesetManagerTests(unittest.TestCase):
                 "tolerance": "50",
                 "include-all": "true",
             },
-            "node_name_exclusion": "3x|6x",
+            "node_name_exclusion": REGION_NODE_EXCLUSION,
+            "node_name_exclusion_replace": ["3x|6x"],
         }
         transformed = transform_proxy_groups(lines, spec)
         text = "\n".join(transformed)
@@ -393,8 +402,20 @@ class RulesetManagerTests(unittest.TestCase):
         self.assertIn("- name: Google\n  type: select\n  proxies:\n  - DIRECT\n  - 家宽组", text)
         self.assertIn("- name: 美国节点\n  type: url-test", text)
         self.assertIn("url: https://www.gstatic.com/generate_204", text)
-        self.assertIn("exclude-filter: 3x|6x", text)
+        self.assertIn(f"exclude-filter: {REGION_NODE_EXCLUSION}", text)
+        self.assertNotIn("3x|6x", text)
         self.assertEqual(transform_proxy_groups(transformed, spec), transformed)
+
+    def test_region_node_filter_excludes_every_multiplier_above_one(self):
+        excluded = [
+            "US-2x", "US-3X", "JP-6x", "SG-9x", "US-10x",
+            "US-1.5倍", "US×3", "US-x12", "美国双倍", "美国十倍",
+        ]
+        retained = ["US-1x", "US-1倍", "US-1.0x", "US-10Mbps", "US-Premium"]
+        for name in excluded:
+            self.assertIsNotNone(re.search(REGION_NODE_EXCLUSION, name, re.IGNORECASE), name)
+        for name in retained:
+            self.assertIsNone(re.search(REGION_NODE_EXCLUSION, name, re.IGNORECASE), name)
 
     def test_source_move_removes_old_expanded_target_and_keeps_repository_copy(self):
         (self.root / "AI").mkdir()
