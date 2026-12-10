@@ -403,6 +403,126 @@ def generated_rules(config: dict[str, Any]) -> list[str]:
     return [item[2] for item in items]
 
 
+def compact_rule_lines(
+    lines: list[str],
+    target_for_path: str | None = None,
+) -> tuple[list[str], dict[str, int]]:
+    """Remove only target-equivalent duplicate and covered domain rules."""
+    suffix_domains: dict[str, set[str]] = defaultdict(set)
+    entries: list[tuple[int, str, str, str]] = []
+    seen: set[tuple[str, str, str]] = set()
+    stats: Counter[str] = Counter()
+    removed: set[int] = set()
+
+    for index, line in enumerate(lines):
+        value = line.strip()
+        if value.startswith("- "):
+            value = value[2:].strip()
+        parsed = classify_line(value)
+        if not parsed or parsed[0] not in {"DOMAIN", "DOMAIN-SUFFIX"}:
+            continue
+        parts = [part.strip() for part in value.split(",")]
+        target = parts[2] if len(parts) >= 3 else target_for_path
+        if not target:
+            continue
+        kind, domain = parsed
+        extras = ",".join(parts[3:]) if len(parts) > 3 else ""
+        rule_key = (kind, domain, target + "," + extras)
+        if rule_key in seen:
+            stats["duplicate"] += 1
+            removed.add(index)
+            continue
+        seen.add(rule_key)
+        entries.append((index, kind, domain, target))
+        if kind == "DOMAIN-SUFFIX":
+            suffix_domains[target].add(domain)
+
+    for index, kind, domain, target in entries:
+        labels = domain.split(".")
+        covered = domain in suffix_domains[target] if kind == "DOMAIN" else False
+        if not covered:
+            covered = any(".".join(labels[index:]) in suffix_domains[target]
+                          for index in range(1, len(labels)))
+        if covered:
+            stats["covered-descendant"] += 1
+            removed.add(index)
+
+    retained = [line for index, line in enumerate(lines) if index not in removed]
+    return retained, dict(sorted(stats.items()))
+
+
+def _set_group_scalar(block: list[str], key: str, value: str) -> None:
+    prefix = f"  {key}:"
+    for index, line in enumerate(block):
+        if line.startswith(prefix):
+            block[index] = f"{prefix} {value}"
+            return
+    block.append(f"{prefix} {value}")
+
+
+def _add_group_proxy(block: list[str], proxy: str) -> bool:
+    if f"  - {proxy}" in block:
+        return False
+    proxies_index = next((index for index, line in enumerate(block) if line == "  proxies:"), None)
+    if proxies_index is None:
+        type_index = next((index for index, line in enumerate(block) if line.startswith("  type:")), 0)
+        block.insert(type_index + 1, "  proxies:")
+        block.insert(type_index + 2, f"  - {proxy}")
+        return True
+    insert_at = proxies_index + 1
+    while insert_at < len(block) and block[insert_at].startswith("  - "):
+        insert_at += 1
+    block.insert(insert_at, f"  - {proxy}")
+    return True
+
+
+def transform_proxy_groups(lines: list[str], spec: dict[str, Any]) -> list[str]:
+    """Apply explicit proxy-group changes without interpreting other YAML."""
+    if not spec:
+        return lines
+    section_start = next((index for index, line in enumerate(lines) if line == "proxy-groups:"), None)
+    if section_start is None:
+        raise RulesetError("proxy-groups section not found")
+    section_end = len(lines)
+    for index in range(section_start + 1, len(lines)):
+        line = lines[index]
+        if line and not line.startswith((" ", "-")):
+            section_end = index
+            break
+
+    group_starts = [index for index in range(section_start + 1, section_end) if lines[index].startswith("- name:")]
+    blocks: list[list[str]] = []
+    for number, group_start in enumerate(group_starts):
+        group_end = group_starts[number + 1] if number + 1 < len(group_starts) else section_end
+        blocks.append(lines[group_start:group_end])
+
+    remove_groups = set(spec.get("remove_groups", []))
+    add_proxies = {item["name"]: item.get("add", []) for item in spec.get("add_proxies", [])}
+    regional = spec.get("regional", {})
+    regional_names = set(regional.get("groups", []))
+    regional_values = {key: str(value) for key, value in regional.items() if key != "groups"}
+    node_exclusion = spec.get("node_name_exclusion")
+
+    transformed: list[str] = []
+    for block in blocks:
+        name = block[0].split(":", 1)[1].strip()
+        if name in remove_groups:
+            continue
+        for proxy in add_proxies.get(name, []):
+            _add_group_proxy(block, proxy)
+        if name in regional_names:
+            for key, value in regional_values.items():
+                _set_group_scalar(block, key, value)
+            if node_exclusion:
+                current = next((line.split(":", 1)[1].strip() for line in block
+                                if line.startswith("  exclude-filter:")), "")
+                combined = current if node_exclusion in current else (f"{current}|{node_exclusion}" if current else node_exclusion)
+                _set_group_scalar(block, "exclude-filter", combined)
+        transformed.extend(block)
+
+    return lines[:section_start + 1] + transformed + lines[section_end:]
+
+
 def render_shadowrocket_rules(source_text: str, spec: dict[str, Any]) -> tuple[bytes, dict[str, Any]]:
     """Render an explicit Shadowrocket [Rule] section from a configured source profile."""
     marker = spec.get("source_section_marker", "rules:")
@@ -580,6 +700,7 @@ def edit_profile_text(root: Path, config: dict[str, Any]) -> dict[str, bytes]:
         raise RulesetError(f"Reject rule anchor not found in {provider_rel}")
     keyword_lines = [list_prefix + rule for rule in configured_keyword_rules(config)]
     new_provider_lines[reject_line + 1:reject_line + 1] = keyword_lines
+    new_provider_lines = transform_proxy_groups(new_provider_lines, spec.get("proxy_groups", {}))
     out[provider_rel] = ("\n".join(new_provider_lines) + "\n").encode("utf-8")
 
     expanded_rel = spec["expanded_profile"]
@@ -611,6 +732,28 @@ def edit_profile_text(root: Path, config: dict[str, Any]) -> dict[str, bytes]:
     missing_profile_rows = {line: count for line, count in counts.items() if count > 0}
     if missing_profile_rows:
         raise RulesetError("Configured source rows were not found in expanded profile: " + json.dumps(missing_profile_rows, ensure_ascii=False))
+    moved_domains: dict[str, set[str]] = defaultdict(set)
+    for move in config.get("source_moves", []):
+        old_target = move.get("old_target")
+        if not old_target:
+            continue
+        source_path = safe_path(root, move["source"])
+        if not source_path.is_file():
+            continue
+        for raw in read_lines(source_path):
+            parsed = classify_line(raw)
+            if parsed and parsed[0] in {"DOMAIN", "DOMAIN-SUFFIX"}:
+                moved_domains[old_target].add(parsed[1])
+    if moved_domains:
+        retained = [
+            line for line in retained
+            if not (
+                line.lstrip().startswith("- ")
+                and len(parts := [part.strip() for part in line.strip()[2:].split(",")]) >= 3
+                and parts[2] in moved_domains
+                and parts[1].lower().rstrip(".") in moved_domains[parts[2]]
+            )
+        ]
     expanded_rule_removals = config.get("profile_updates", {}).get("remove_expanded_rules", [])
     filtered = []
     for line in retained:
@@ -649,6 +792,18 @@ def edit_profile_text(root: Path, config: dict[str, Any]) -> dict[str, bytes]:
         if rule not in retained:
             retained.insert(insert_at, rule)
             insert_at += 1
+    if spec.get("compact_profile_rules", False):
+        rules_start = next((index for index, line in enumerate(retained) if line == "rules:"), None)
+        if rules_start is None:
+            raise RulesetError(f"rules section not found in {expanded_rel}")
+        rules_end = len(retained)
+        for index in range(rules_start + 1, len(retained)):
+            if retained[index] and not retained[index].startswith((" ", "-")):
+                rules_end = index
+                break
+        compacted, _ = compact_rule_lines(retained[rules_start + 1:rules_end])
+        retained[rules_start + 1:rules_end] = compacted
+    retained = transform_proxy_groups(retained, spec.get("proxy_groups", {}))
     out[expanded_rel] = ("\n".join(retained) + "\n").encode("utf-8")
     return out
 
@@ -785,6 +940,44 @@ def build_changes(root: Path, config: dict[str, Any]) -> tuple[dict[str, bytes |
         if added:
             ops.append({"action": "integrate", "name": integration["name"], "target": target, "added": added})
 
+    # Explicit source moves relocate records before compaction and profile export.
+    for move in config.get("source_moves", []):
+        source = move["source"]
+        target = move["target"]
+        source_lines = get_lines(source)
+        if not source_lines:
+            continue
+        target_lines = get_lines(target)
+        merged = list(target_lines)
+        moved = 0
+        for line in source_lines:
+            if line not in merged:
+                merged.append(line)
+                moved += 1
+        set_lines(target, merged)
+        changes[source] = None
+        ops.append({"action": "move-source", "source": source, "target": target,
+                    "records": len(source_lines), "added": moved,
+                    "reason": move.get("reason", "Configured source category move")})
+
+    compaction = config.get("rule_compaction", {})
+    if compaction.get("enabled", False):
+        compact_paths: set[str] = set()
+        for rel_root in compaction.get("path_roots", []):
+            base = safe_path(root, rel_root)
+            for path in iter_text_files(base):
+                compact_paths.add(path.relative_to(root).as_posix())
+        file_targets = config.get("profile_updates", {}).get("file_targets", {})
+        for rel in sorted(compact_paths):
+            lines = get_lines(rel)
+            compacted, removed = compact_rule_lines(lines, file_targets.get(rel))
+            if compacted != lines:
+                set_lines(rel, compacted)
+                ops.append({"action": "compact-rules", "path": rel,
+                            "records_before": len(lines), "records_after": len(compacted),
+                            "removed": len(lines) - len(compacted), "removed_by_reason": removed,
+                            "reason": "Remove target-equivalent duplicates and descendant suffixes already covered by a parent suffix."})
+
     generated_path = config.get("generated_rules", {}).get("path")
     if generated_path:
         block = config.get("generated_rules", {})
@@ -805,7 +998,7 @@ def build_changes(root: Path, config: dict[str, Any]) -> tuple[dict[str, bytes |
             base = safe_path(root, dirname)
             for path in iter_text_files(base):
                 rel = path.relative_to(root).as_posix()
-                if rel in preserve:
+                if rel in preserve or rel in changes:
                     continue
                 current = get_lines(rel)
                 if not current:
@@ -828,7 +1021,9 @@ def build_changes(root: Path, config: dict[str, Any]) -> tuple[dict[str, bytes |
         if before != data:
             changes[rel] = data
             ops.append({"action": "update-profile-order", "target": rel,
-                        "reason": "Apply explicit provider removals, AI provider move, and configured keyword rules from config.json."})
+                        "records_before": sum(1 for line in before.decode("utf-8").splitlines() if line.startswith("- ")),
+                        "records_after": sum(1 for line in data.decode("utf-8").splitlines() if line.startswith("- ")),
+                        "reason": "Apply explicit provider removals, AI provider move, proxy-group policy, keyword rules, and safe rule compaction from config.json."})
     shadowrocket_spec = config.get("shadowrocket_export", {})
     if shadowrocket_spec.get("enabled", False):
         source_rel = shadowrocket_spec["source_profile"]
@@ -1015,6 +1210,16 @@ def verify(root: Path, config: dict[str, Any]) -> tuple[bool, list[str]]:
                 if len(parts) >= 3 and any(parts[0] in item.get("types", []) and parts[2] == item["target"]
                                            for item in profile_spec.get("remove_expanded_rules", [])):
                     issues.append(f"configured expanded-profile rule remains: {line.strip()}")
+        group_spec = profile_spec.get("proxy_groups", {})
+        if group_spec:
+            for rel in [provider_rel, expanded_rel]:
+                if not rel:
+                    continue
+                path = safe_path(root, rel)
+                if path.is_file():
+                    lines = read_lines(path)
+                    if transform_proxy_groups(lines, group_spec) != lines:
+                        issues.append(f"configured proxy-group policy is not applied: {rel}")
     fallback_rule = config.get("rule_precedence", {}).get("fallback_rule")
     if fallback_rule:
         expected = "- " + fallback_rule

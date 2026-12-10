@@ -95,6 +95,14 @@
     ]
   },
   "review_merge_map": [],
+  "source_moves": [
+    {
+      "source": "AI/huggingface",
+      "target": "Repository/huggingface",
+      "old_target": "其他 AI",
+      "reason": "Hugging Face is categorized as a developer/repository service, not an AI policy target."
+    }
+  ],
   "review_rules": {
     "default_target": null,
     "unmapped": "retain_in_review",
@@ -218,9 +226,9 @@
     "AI/deepseek": {
       "service": "DeepSeek",
       "category": "AI",
-      "target": "DeepSeek",
-      "priority": 20,
-      "reason": "Empty source at audit time; no host decision without source evidence."
+      "target": "DIRECT",
+      "priority": 35,
+      "reason": "DeepSeek is routed directly and has no standalone policy group."
     },
     "AI/elevenlabs": {
       "service": "ElevenLabs",
@@ -242,13 +250,6 @@
       "target": "Groq",
       "priority": 20,
       "reason": "Groq first-party domain."
-    },
-    "AI/huggingface": {
-      "service": "Hugging Face",
-      "category": "AI",
-      "target": "其他 AI",
-      "priority": 20,
-      "reason": "Hugging Face model platform and file hostnames."
     },
     "AI/midjourney": {
       "service": "Midjourney",
@@ -3748,33 +3749,6 @@
       "reason": "Groq first-party domain."
     },
     {
-      "domain": "hf.co",
-      "service": "Hugging Face",
-      "category": "AI",
-      "source": "AI/huggingface",
-      "target": "其他 AI",
-      "priority": 20,
-      "reason": "Hugging Face model platform and file hostnames."
-    },
-    {
-      "domain": "hf.space",
-      "service": "Hugging Face",
-      "category": "AI",
-      "source": "AI/huggingface",
-      "target": "其他 AI",
-      "priority": 20,
-      "reason": "Hugging Face model platform and file hostnames."
-    },
-    {
-      "domain": "huggingface.co",
-      "service": "Hugging Face",
-      "category": "AI",
-      "source": "AI/huggingface",
-      "target": "其他 AI",
-      "priority": 20,
-      "reason": "Hugging Face model platform and file hostnames."
-    },
-    {
       "domain": "midjourney.com",
       "service": "Midjourney",
       "category": "AI",
@@ -4029,7 +4003,7 @@
     {
       "domain": "replit.com",
       "service": "Replit AI",
-      "category": "AI",
+      "owner_category": "AI",
       "source": "AI/replit",
       "target": "其他 AI",
       "priority": 20,
@@ -4074,7 +4048,7 @@
     {
       "domain": "copilot-proxy.githubusercontent.com",
       "service": "Microsoft Copilot",
-      "category": "AI",
+      "owner_category": "AI",
       "source": "AI/copilot",
       "target": "其他 AI",
       "priority": 20,
@@ -4083,7 +4057,7 @@
     {
       "domain": "copilot-stg.com",
       "service": "Microsoft Copilot",
-      "category": "AI",
+      "owner_category": "AI",
       "source": "AI/copilot",
       "target": "其他 AI",
       "priority": 20,
@@ -4092,7 +4066,7 @@
     {
       "domain": "copilot-workspace.githubnext.com",
       "service": "Microsoft Copilot",
-      "category": "AI",
+      "owner_category": "AI",
       "source": "AI/copilot",
       "target": "其他 AI",
       "priority": 20,
@@ -4101,7 +4075,7 @@
     {
       "domain": "copilot.com",
       "service": "Microsoft Copilot",
-      "category": "AI",
+      "owner_category": "AI",
       "source": "AI/copilot",
       "target": "其他 AI",
       "priority": 20,
@@ -4110,16 +4084,17 @@
     {
       "domain": "copilotprodattachments.blob.core.windows.net",
       "service": "Microsoft Copilot",
-      "category": "AI",
+      "owner_category": "AI",
       "source": "AI/copilot",
       "target": "其他 AI",
       "priority": 20,
+      "decision": "retain",
       "reason": "AI assistant service; moved to AI/copilot so it receives the AI target and priority."
     },
     {
       "domain": "githubcopilot.com",
       "service": "Microsoft Copilot",
-      "category": "AI",
+      "owner_category": "AI",
       "source": "AI/copilot",
       "target": "其他 AI",
       "priority": 20,
@@ -4128,7 +4103,7 @@
     {
       "domain": "production-copilot-host-westus.webpubsub.azure.com",
       "service": "Microsoft Copilot",
-      "category": "AI",
+      "owner_category": "AI",
       "source": "AI/copilot",
       "target": "其他 AI",
       "priority": 20,
@@ -4354,16 +4329,6 @@
       "priority": 10,
       "order": 21,
       "reason": "Distinctive vendor label present in midjourney.com.",
-      "enabled": true
-    },
-    {
-      "type": "DOMAIN-KEYWORD",
-      "value": "huggingface",
-      "service": "Hugging Face",
-      "target": "其他 AI",
-      "priority": 10,
-      "order": 22,
-      "reason": "Distinctive vendor label present in Hugging Face domains.",
       "enabled": true
     },
     {
@@ -5177,7 +5142,6 @@
       "ai_elevenlabs",
       "ai_gemini",
       "ai_groq",
-      "ai_huggingface",
       "ai_midjourney",
       "ai_mistral",
       "ai_openai",
@@ -5279,7 +5243,6 @@
       "OpenAI",
       "Anthropic",
       "Gemini",
-      "DeepSeek",
       "Perplexity",
       "Mistral AI",
       "Groq",
@@ -5432,6 +5395,25 @@
       "required_action": "Restore the five source files, review a dry-run plan, then apply and verify source-to-target completeness."
     }
   ],
+  "rule_compaction": {
+    "enabled": true,
+    "path_roots": [
+      "AI",
+      "Apple",
+      "Cloud",
+      "Developer",
+      "Google",
+      "Media",
+      "Microsoft",
+      "Payment",
+      "Repository",
+      "review",
+      "direct",
+      "reject",
+      "gfw"
+    ],
+    "strategy": "Remove only duplicates and descendant domain rules already covered by a parent DOMAIN-SUFFIX for the same target."
+  },
   "profile_updates": {
     "enabled": true,
     "provider_profile": "profiles/ProRules.yaml",
@@ -5446,8 +5428,48 @@
       "cloud_google",
       "developer_cloudflare",
       "developer_replit",
-      "gfw"
+      "gfw",
+      "ai_huggingface"
     ],
+    "proxy_groups": {
+      "remove_groups": [
+        "DeepSeek"
+      ],
+      "add_proxies": [
+        {
+          "name": "Google",
+          "add": [
+            "家宽组"
+          ]
+        }
+      ],
+      "regional": {
+        "groups": [
+          "香港节点",
+          "台湾节点",
+          "日本节点",
+          "新加坡节点",
+          "韩国节点",
+          "美国节点",
+          "加拿大节点",
+          "英国节点",
+          "德国节点",
+          "法国节点",
+          "荷兰节点",
+          "土耳其节点",
+          "印度节点",
+          "澳大利亚节点",
+          "其他地区节点"
+        ],
+        "type": "url-test",
+        "url": "https://www.gstatic.com/generate_204",
+        "interval": "300",
+        "tolerance": "50",
+        "include-all": "true"
+      },
+      "node_name_exclusion": "3x|6x"
+    },
+    "compact_profile_rules": true,
     "file_targets": {
       "reject": "REJECT",
       "AI/ai": "其他 AI",
@@ -5455,11 +5477,10 @@
       "AI/character": "其他 AI",
       "AI/cohere": "其他 AI",
       "AI/cursor": "其他 AI",
-      "AI/deepseek": "DeepSeek",
+      "AI/deepseek": "DIRECT",
       "AI/elevenlabs": "其他 AI",
       "AI/gemini": "Gemini",
       "AI/groq": "Groq",
-      "AI/huggingface": "其他 AI",
       "AI/midjourney": "其他 AI",
       "AI/mistral": "Mistral AI",
       "AI/openai": "OpenAI",

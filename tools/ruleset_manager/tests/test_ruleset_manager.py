@@ -8,11 +8,13 @@ from tools.ruleset_manager.ruleset_manager import (
     backup_and_apply,
     build_changes,
     classify_line,
+    compact_rule_lines,
     edit_profile_text,
     generated_rules,
     main,
     restore_backup,
     render_shadowrocket_rules,
+    transform_proxy_groups,
     validate_precedence,
     verify,
 )
@@ -277,6 +279,124 @@ class RulesetManagerTests(unittest.TestCase):
         cfg["review_merge_map"] = [{"source": "review/inbox", "line": 1, "target": "review/out", "decision": "merge"}]
         with self.assertRaises(RulesetError):
             build_changes(self.root, cfg)
+
+    def test_explicit_source_move_merges_records_and_removes_source(self):
+        (self.root / "AI").mkdir()
+        (self.root / "Repository").mkdir()
+        (self.root / "AI" / "huggingface").write_text("hf.co\nhf.space\nhuggingface.co\n", encoding="utf-8")
+        (self.root / "Repository" / "huggingface").write_text("huggingface.co\n", encoding="utf-8")
+        cfg = self.config()
+        cfg["scope"]["whitelist_dirs"] = ["AI", "Repository", "review"]
+        cfg["scope"]["exclusive_categories"] = ["AI", "Repository"]
+        cfg["cleanup"]["empty_file_cleanup"]["directories"] = ["AI", "Repository", "review"]
+        cfg["source_moves"] = [{"source": "AI/huggingface", "target": "Repository/huggingface", "reason": "Move Hugging Face out of AI"}]
+        changes, ops = build_changes(self.root, cfg)
+        self.assertIsNone(changes["AI/huggingface"])
+        self.assertEqual(changes["Repository/huggingface"], b"huggingface.co\nhf.co\nhf.space\n")
+        self.assertIn("move-source", [op["action"] for op in ops])
+
+    def test_rule_compaction_only_removes_target_equivalent_redundancy(self):
+        lines = [
+            "# keep comments",
+            "example.com",
+            "example.com",
+            "api.example.com",
+            "api.other.com",
+            "other.com",
+            "DOMAIN,exact.other.com,OTHER",
+            "DOMAIN-SUFFIX,other.com,OTHER",
+            "DOMAIN-KEYWORD,example,AI",
+            "- DOMAIN-SUFFIX,profile.example,AI",
+            "- DOMAIN-SUFFIX,child.profile.example,AI",
+        ]
+        compacted, removed = compact_rule_lines(lines, "AI")
+        self.assertEqual(compacted, [
+            "# keep comments",
+            "example.com",
+            "other.com",
+            "DOMAIN-SUFFIX,other.com,OTHER",
+            "DOMAIN-KEYWORD,example,AI",
+            "- DOMAIN-SUFFIX,profile.example,AI",
+        ])
+        self.assertEqual(removed, {"covered-descendant": 4, "duplicate": 1})
+
+    def test_proxy_group_transform_applies_policy_and_is_idempotent(self):
+        lines = (
+            "proxy-groups:\n"
+            "- name: Google\n"
+            "  type: select\n"
+            "  proxies:\n"
+            "  - DIRECT\n"
+            "- name: DeepSeek\n"
+            "  type: select\n"
+            "  proxies:\n"
+            "  - AI\n"
+            "- name: 美国节点\n"
+            "  type: select\n"
+            "  filter: US\n"
+            "  include-all: true\n"
+            "prepend-rules:\n"
+            "- MATCH,国际通用\n"
+        ).splitlines()
+        spec = {
+            "remove_groups": ["DeepSeek"],
+            "add_proxies": [{"name": "Google", "add": ["家宽组"]}],
+            "regional": {
+                "groups": ["美国节点"],
+                "type": "url-test",
+                "url": "https://www.gstatic.com/generate_204",
+                "interval": "300",
+                "tolerance": "50",
+                "include-all": "true",
+            },
+            "node_name_exclusion": "3x|6x",
+        }
+        transformed = transform_proxy_groups(lines, spec)
+        text = "\n".join(transformed)
+        self.assertNotIn("- name: DeepSeek", text)
+        self.assertIn("- name: Google\n  type: select\n  proxies:\n  - DIRECT\n  - 家宽组", text)
+        self.assertIn("- name: 美国节点\n  type: url-test", text)
+        self.assertIn("url: https://www.gstatic.com/generate_204", text)
+        self.assertIn("exclude-filter: 3x|6x", text)
+        self.assertEqual(transform_proxy_groups(transformed, spec), transformed)
+
+    def test_source_move_removes_old_expanded_target_and_keeps_repository_copy(self):
+        (self.root / "AI").mkdir()
+        (self.root / "Repository").mkdir()
+        (self.root / "profiles").mkdir()
+        (self.root / "AI" / "huggingface").write_text("huggingface.co\n", encoding="utf-8")
+        (self.root / "Repository" / "huggingface").write_text("huggingface.co\n", encoding="utf-8")
+        (self.root / "profiles" / "ProRules.yaml").write_text(
+            "rule-providers:\n  repository_huggingface:\n    type: http\n"
+            "proxy-groups:\n  - name: Test\n"
+            "prepend-rules:\n- RULE-SET,reject,REJECT\n- RULE-SET,repository_huggingface,Developer\n",
+            encoding="utf-8",
+        )
+        (self.root / "profiles" / "ProRules-rules.yaml").write_text(
+            "proxy-groups:\n- name: Test\nrules:\n"
+            "- DOMAIN-KEYWORD,old,AI\n"
+            "- DOMAIN-SUFFIX,huggingface.co,AI\n"
+            "- DOMAIN-SUFFIX,huggingface.co,Developer\n"
+            "- DOMAIN-SUFFIX,anchor.example,DIRECT\n"
+            "- MATCH,国际通用\n",
+            encoding="utf-8",
+        )
+        cfg = self.config()
+        cfg["source_moves"] = [{"source": "AI/huggingface", "target": "Repository/huggingface", "old_target": "AI"}]
+        cfg["profile_updates"] = {
+            "enabled": True,
+            "provider_profile": "profiles/ProRules.yaml",
+            "expanded_profile": "profiles/ProRules-rules.yaml",
+            "remove_provider_keys": [],
+            "file_targets": {"Repository/huggingface": "Developer"},
+            "add_providers": [],
+            "add_prepend_rules": [],
+            "expanded_ai_insert_before": "- DOMAIN-SUFFIX,anchor.example,DIRECT",
+        }
+        cfg["rule_precedence"]["ai_targets"] = []
+        expanded = edit_profile_text(self.root, cfg)["profiles/ProRules-rules.yaml"].decode("utf-8")
+        self.assertNotIn("huggingface.co,AI", expanded)
+        self.assertIn("huggingface.co,Developer", expanded)
 
 
 if __name__ == "__main__":

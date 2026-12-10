@@ -54,7 +54,7 @@ proxy-groups:
 - name: 香港节点
   type: url-test
   filter: (?i)香港|\bHK\b|Hong Kong
-  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip|3x|6x
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -62,7 +62,7 @@ proxy-groups:
 - name: 台湾节点
   type: url-test
   filter: (?i)台湾|台灣|\bTW\b|Taiwan
-  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip|3x|6x
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -70,7 +70,7 @@ proxy-groups:
 - name: 日本节点
   type: url-test
   filter: (?i)日本|\bJP\b|Japan
-  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip|3x|6x
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -78,7 +78,7 @@ proxy-groups:
 - name: 新加坡节点
   type: url-test
   filter: (?i)新加坡|\bSG\b|Singapore
-  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip|3x|6x
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -86,7 +86,7 @@ proxy-groups:
 - name: 韩国节点
   type: url-test
   filter: (?i)韩国|韓國|\bKR\b|South Korea|Korea
-  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip|3x|6x
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -94,7 +94,7 @@ proxy-groups:
 - name: 美国节点
   type: url-test
   filter: (?i)美国|\bUS\b|United States|\bUSA\b|America
-  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip|3x|6x
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -102,7 +102,7 @@ proxy-groups:
 - name: 加拿大节点
   type: url-test
   filter: (?i)加拿大|\bCA\b|Canada
-  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip|3x|6x
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -110,7 +110,7 @@ proxy-groups:
 - name: 英国节点
   type: url-test
   filter: (?i)英国|\bUK\b|\bGB\b|United Kingdom|Britain
-  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip|3x|6x
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -118,7 +118,7 @@ proxy-groups:
 - name: 德国节点
   type: url-test
   filter: (?i)德国|\bDE\b|Germany|Deutschland
-  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip|3x|6x
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -126,7 +126,7 @@ proxy-groups:
 - name: 法国节点
   type: url-test
   filter: (?i)法国|\bFR\b|France
-  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip|3x|6x
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -134,7 +134,7 @@ proxy-groups:
 - name: 荷兰节点
   type: url-test
   filter: (?i)荷兰|\bNL\b|Netherlands|Holland
-  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip|3x|6x
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -142,7 +142,7 @@ proxy-groups:
 - name: 土耳其节点
   type: url-test
   filter: (?i)土耳其|\bTR\b|Turkey|Türkiye
-  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip|3x|6x
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -150,7 +150,7 @@ proxy-groups:
 - name: 印度节点
   type: url-test
   filter: (?i)印度|\bIN\b|India
-  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip|3x|6x
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -158,7 +158,7 @@ proxy-groups:
 - name: 澳大利亚节点
   type: url-test
   filter: (?i)澳大利亚|\bAU\b|Australia
-  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip
+  exclude-filter: (?i)家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip|3x|6x
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -166,7 +166,7 @@ proxy-groups:
 - name: 其他地区节点
   type: url-test
   filter: (?i).*
-  exclude-filter: (?i)(港|\bHK\b|Hong Kong|湾|台灣|\bTW\b|Taiwan|本|\bJP\b|Japan|加坡|\bSG\b|Singapore|国|韓國|\bKR\b|South Korea|Korea|国|\bUS\b|United States|\bUSA\b|America|拿大|\bCA\b|Canada|国|\bUK\b|\bGB\b|United Kingdom|Britain|国|\bDE\b|Germany|Deutschland|国|\bFR\b|France|兰|\bNL\b|Netherlands|Holland|耳其|\bTR\b|Turkey|Türkiye|度|\bIN\b|India|大利亚|\bAU\b|Australia|家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip)
+  exclude-filter: (?i)(港|\bHK\b|Hong Kong|湾|台灣|\bTW\b|Taiwan|本|\bJP\b|Japan|加坡|\bSG\b|Singapore|国|韓國|\bKR\b|South Korea|Korea|国|\bUS\b|United States|\bUSA\b|America|拿大|\bCA\b|Canada|国|\bUK\b|\bGB\b|United Kingdom|Britain|国|\bDE\b|Germany|Deutschland|国|\bFR\b|France|兰|\bNL\b|Netherlands|Holland|耳其|\bTR\b|Turkey|Türkiye|度|\bIN\b|India|大利亚|\bAU\b|Australia|家宽|家庭宽带|家庭寬頻|住宅|residential|home.?broadband|home.?ip)|3x|6x
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -188,12 +188,6 @@ proxy-groups:
   - 家宽组
   default-selected: AI
 - name: Gemini
-  type: select
-  proxies:
-  - AI
-  - 家宽组
-  default-selected: AI
-- name: DeepSeek
   type: select
   proxies:
   - AI
@@ -291,6 +285,7 @@ proxy-groups:
   - 地区总组
   - 节点选择
   - 质量总组
+  - 家宽组
   default-selected: 节点选择
 - name: 开发与下载
   type: select
@@ -4224,7 +4219,6 @@ rules:
 - DOMAIN-SUFFIX,a.rb-ya.ru,REJECT
 - DOMAIN-SUFFIX,a.reaporte.dk,REJECT
 - DOMAIN-SUFFIX,a.receptskatt.se,REJECT
-- DOMAIN-SUFFIX,a.redd.porn,REJECT
 - DOMAIN-SUFFIX,a.replaytheseries.com,REJECT
 - DOMAIN-SUFFIX,a.reventide.store,REJECT
 - DOMAIN-SUFFIX,a.reymit.ir,REJECT
@@ -4234,7 +4228,6 @@ rules:
 - DOMAIN-SUFFIX,a.rohde-schwarz.com,REJECT
 - DOMAIN-SUFFIX,a.rohde-schwarz.com.cn,REJECT
 - DOMAIN-SUFFIX,a.rowlandspharmacy.co.uk,REJECT
-- DOMAIN-SUFFIX,a.rule34.porn,REJECT
 - DOMAIN-SUFFIX,a.rutube.ru,REJECT
 - DOMAIN-SUFFIX,a.rw10srv.com,REJECT
 - DOMAIN-SUFFIX,a.safest.gmbh,REJECT
@@ -5908,7 +5901,6 @@ rules:
 - DOMAIN-SUFFIX,aa.paramountplus.com,REJECT
 - DOMAIN-SUFFIX,aa.philippineairlines.com,REJECT
 - DOMAIN-SUFFIX,aa.poptv.com,REJECT
-- DOMAIN-SUFFIX,aa.pornvideotop.com,REJECT
 - DOMAIN-SUFFIX,aa.postbank.de,REJECT
 - DOMAIN-SUFFIX,aa.reebok.com,REJECT
 - DOMAIN-SUFFIX,aa.sparebank1.no,REJECT
@@ -6094,7 +6086,6 @@ rules:
 - DOMAIN-SUFFIX,ab.oney.es,REJECT
 - DOMAIN-SUFFIX,ab.pchat.com,REJECT
 - DOMAIN-SUFFIX,ab.rejushe.com,REJECT
-- DOMAIN-SUFFIX,ab.rule34.porn,REJECT
 - DOMAIN-SUFFIX,ab.secretwealthhack.com,REJECT
 - DOMAIN-SUFFIX,ab.servogram.io,REJECT
 - DOMAIN-SUFFIX,ab.thepornstar.com,REJECT
@@ -7460,7 +7451,6 @@ rules:
 - DOMAIN-SUFFIX,ad.planbplus.co.kr,REJECT
 - DOMAIN-SUFFIX,ad.plus,REJECT
 - DOMAIN-SUFFIX,ad.pontualcargo.com.br,REJECT
-- DOMAIN-SUFFIX,ad.pornimg.xyz,REJECT
 - DOMAIN-SUFFIX,ad.pphungary.hu,REJECT
 - DOMAIN-SUFFIX,ad.pping.kr,REJECT
 - DOMAIN-SUFFIX,ad.pravda.ru,REJECT
@@ -8679,7 +8669,6 @@ rules:
 - DOMAIN-SUFFIX,adn.bursadabugun.com,REJECT
 - DOMAIN-SUFFIX,adn.ebay.com,REJECT
 - DOMAIN-SUFFIX,adn.lrb.co.uk,REJECT
-- DOMAIN-SUFFIX,adn.porndig.com,REJECT
 - DOMAIN-SUFFIX,adn.zone-telechargement.com,REJECT
 - DOMAIN-SUFFIX,adnade.net,REJECT
 - DOMAIN-SUFFIX,adnami.io,REJECT
@@ -13905,7 +13894,6 @@ rules:
 - DOMAIN-SUFFIX,analytics.adobe.io,REJECT
 - DOMAIN-SUFFIX,analytics.adoffice.11st.co.kr,REJECT
 - DOMAIN-SUFFIX,analytics.adpost.org,REJECT
-- DOMAIN-SUFFIX,analytics.adultempire.com,REJECT
 - DOMAIN-SUFFIX,analytics.adultswim.co.uk,REJECT
 - DOMAIN-SUFFIX,analytics.aenor.ch,REJECT
 - DOMAIN-SUFFIX,analytics.afirstsoft.cn,REJECT
@@ -18976,12 +18964,9 @@ rules:
 - DOMAIN-SUFFIX,as.computerbild.de,REJECT
 - DOMAIN-SUFFIX,as.easyads.de,REJECT
 - DOMAIN-SUFFIX,as.ebacdn.com,REJECT
-- DOMAIN-SUFFIX,as.ebalovo.adult,REJECT
 - DOMAIN-SUFFIX,as.fitbook-magazine.com,REJECT
 - DOMAIN-SUFFIX,as.fitbook.de,REJECT
-- DOMAIN-SUFFIX,as.hobby.porn,REJECT
 - DOMAIN-SUFFIX,as.lencdn.com,REJECT
-- DOMAIN-SUFFIX,as.lenkino.adult,REJECT
 - DOMAIN-SUFFIX,as.metal-hammer.de,REJECT
 - DOMAIN-SUFFIX,as.musikexpress.de,REJECT
 - DOMAIN-SUFFIX,as.myhomebook-magazine.com,REJECT
@@ -19084,7 +19069,6 @@ rules:
 - DOMAIN-SUFFIX,asg.dormtapes.com,REJECT
 - DOMAIN-SUFFIX,asg.earn150.com,REJECT
 - DOMAIN-SUFFIX,asg.faperoni.com,REJECT
-- DOMAIN-SUFFIX,asg.hobby.porn,REJECT
 - DOMAIN-SUFFIX,asg.hornygrail.com,REJECT
 - DOMAIN-SUFFIX,asg.irontube.net,REJECT
 - DOMAIN-SUFFIX,asg.javhoho.com,REJECT
@@ -20934,7 +20918,6 @@ rules:
 - DOMAIN-SUFFIX,b1.b2b168.net,REJECT
 - DOMAIN-SUFFIX,b1.c1km4.com,REJECT
 - DOMAIN-SUFFIX,b1.engdvd.com,REJECT
-- DOMAIN-SUFFIX,b1.hentaibaka.one,REJECT
 - DOMAIN-SUFFIX,b1.xiao84.com,REJECT
 - DOMAIN-SUFFIX,b10.justacdn.net,REJECT
 - DOMAIN-SUFFIX,b11tuokk6g.com,REJECT
@@ -21430,7 +21413,6 @@ rules:
 - DOMAIN-SUFFIX,banner.volynnews.com,REJECT
 - DOMAIN-SUFFIX,banner.webtar.hu,REJECT
 - DOMAIN-SUFFIX,banner.zol.ru,REJECT
-- DOMAIN-SUFFIX,banner1.pornhost.com,REJECT
 - DOMAIN-SUFFIX,banner10.zetasystem.dk,REJECT
 - DOMAIN-SUFFIX,banneradder.se,REJECT
 - DOMAIN-SUFFIX,bannerads.anytimenews.com,REJECT
@@ -29192,7 +29174,6 @@ rules:
 - DOMAIN-SUFFIX,cdn2cdn.me,REJECT
 - DOMAIN-SUFFIX,cdn2reference.com,REJECT
 - DOMAIN-SUFFIX,cdn3.cartoonporn.to,REJECT
-- DOMAIN-SUFFIX,cdn3.hentaihand.com,REJECT
 - DOMAIN-SUFFIX,cdn3.hentok.com,REJECT
 - DOMAIN-SUFFIX,cdn3.r34comix.com,REJECT
 - DOMAIN-SUFFIX,cdn44221613.ahacdn.me,REJECT
@@ -35134,7 +35115,6 @@ rules:
 - DOMAIN-SUFFIX,crumblefilchactive.com,REJECT
 - DOMAIN-SUFFIX,crumengoldy.com,REJECT
 - DOMAIN-SUFFIX,crummydevioussucculent.com,REJECT
-- DOMAIN-SUFFIX,crumpet.xxxpornhd.pro,REJECT
 - DOMAIN-SUFFIX,crumpetjheel.com,REJECT
 - DOMAIN-SUFFIX,crumpetprankerstench.com,REJECT
 - DOMAIN-SUFFIX,crunchcontrol.com,REJECT
@@ -45702,7 +45682,6 @@ rules:
 - DOMAIN-SUFFIX,delivery.lululemon.com,REJECT
 - DOMAIN-SUFFIX,delivery.momentummedia.com.au,REJECT
 - DOMAIN-SUFFIX,delivery.myswitchads.com,REJECT
-- DOMAIN-SUFFIX,delivery.porn.com,REJECT
 - DOMAIN-SUFFIX,delivery.pryzmads.com,REJECT
 - DOMAIN-SUFFIX,delivery.reklamz.com,REJECT
 - DOMAIN-SUFFIX,delivery.rottne.com,REJECT
@@ -47514,7 +47493,6 @@ rules:
 - DOMAIN-SUFFIX,dkzqeqvdfdqyj.com,REJECT
 - DOMAIN-SUFFIX,dl-adx.op-mobile.opera.com,REJECT
 - DOMAIN-SUFFIX,dl-rms.com,REJECT
-- DOMAIN-SUFFIX,dl.4kporn.xxx,REJECT
 - DOMAIN-SUFFIX,dl.baddiesonlyporn.com,REJECT
 - DOMAIN-SUFFIX,dl.crazyporn.xxx,REJECT
 - DOMAIN-SUFFIX,dl.dakslopers.nl,REJECT
@@ -71485,7 +71463,6 @@ rules:
 - DOMAIN-SUFFIX,gw.eesti.org.au,REJECT
 - DOMAIN-SUFFIX,gw.foodymange.com,REJECT
 - DOMAIN-SUFFIX,gw.gbdmarketing.com,REJECT
-- DOMAIN-SUFFIX,gw.milfy.com,REJECT
 - DOMAIN-SUFFIX,gw.onofficeom.com,REJECT
 - DOMAIN-SUFFIX,gw.pro-alarm.be,REJECT
 - DOMAIN-SUFFIX,gw.pro-alarm.nl,REJECT
@@ -74441,14 +74418,12 @@ rules:
 - DOMAIN-SUFFIX,hp.hubs.vn,REJECT
 - DOMAIN-SUFFIX,hp.myway.com,REJECT
 - DOMAIN-SUFFIX,hp1.tcbnet.ne.jp,REJECT
-- DOMAIN-SUFFIX,hpacdn.pornpics.com,REJECT
 - DOMAIN-SUFFIX,hpacdn.pornpics.de,REJECT
 - DOMAIN-SUFFIX,hpad.www.infoseek.co.jp,REJECT
 - DOMAIN-SUFFIX,hpadjptcyyafh.space,REJECT
 - DOMAIN-SUFFIX,hpaewshjrgvjz.online,REJECT
 - DOMAIN-SUFFIX,hpaomcbfszjs.com,REJECT
 - DOMAIN-SUFFIX,hpapmsbhbdlit.site,REJECT
-- DOMAIN-SUFFIX,hpast.pornpics.com,REJECT
 - DOMAIN-SUFFIX,hpbapjnepnyke.online,REJECT
 - DOMAIN-SUFFIX,hpbgx.podcompany.com,REJECT
 - DOMAIN-SUFFIX,hpbrqr.daihatsu.co.jp,REJECT
@@ -74496,7 +74471,6 @@ rules:
 - DOMAIN-SUFFIX,hpqiktoilcksn.site,REJECT
 - DOMAIN-SUFFIX,hprbm.thermoflask.com,REJECT
 - DOMAIN-SUFFIX,hprofits.com,REJECT
-- DOMAIN-SUFFIX,hps.pornpics.com,REJECT
 - DOMAIN-SUFFIX,hps93z2u.xyz,REJECT
 - DOMAIN-SUFFIX,hpsatusskaszi.site,REJECT
 - DOMAIN-SUFFIX,hpsbiffdokrzo.online,REJECT
@@ -77379,7 +77353,6 @@ rules:
 - DOMAIN-SUFFIX,img.sn00.net,REJECT
 - DOMAIN-SUFFIX,img.sparkasse-koelnbonn.de,REJECT
 - DOMAIN-SUFFIX,img.website-security.symantec.com,REJECT
-- DOMAIN-SUFFIX,img.xnxx.com,REJECT
 - DOMAIN-SUFFIX,img.yangshengtang123.com,REJECT
 - DOMAIN-SUFFIX,img.zuowen8.com,REJECT
 - DOMAIN-SUFFIX,img.zuowenwang.net,REJECT
@@ -107854,7 +107827,6 @@ rules:
 - DOMAIN-SUFFIX,mobile-10.com,REJECT
 - DOMAIN-SUFFIX,mobile-ads.fetish-matters.net,REJECT
 - DOMAIN-SUFFIX,mobile-ads.gaygalls.net,REJECT
-- DOMAIN-SUFFIX,mobile-ads.wycc.porn,REJECT
 - DOMAIN-SUFFIX,mobile-browser.me,REJECT
 - DOMAIN-SUFFIX,mobile-campaigns.avast.com,REJECT
 - DOMAIN-SUFFIX,mobile-collector.newrelic.com,REJECT
@@ -109357,7 +109329,6 @@ rules:
 - DOMAIN-SUFFIX,mulgmzzbvwqcl.space,REJECT
 - DOMAIN-SUFFIX,mulitauptoretitters.cyou,REJECT
 - DOMAIN-SUFFIX,mulletscohere.com,REJECT
-- DOMAIN-SUFFIX,multi.xnxx.com,REJECT
 - DOMAIN-SUFFIX,multibux.org,REJECT
 - DOMAIN-SUFFIX,multicoloredprofessor.pro,REJECT
 - DOMAIN-SUFFIX,multicounter.de,REJECT
@@ -115680,7 +115651,6 @@ rules:
 - DOMAIN-SUFFIX,omfkankuuqaze.site,REJECT
 - DOMAIN-SUFFIX,omfoom.thepoolfactory.com,REJECT
 - DOMAIN-SUFFIX,omftdc.morijuku.com,REJECT
-- DOMAIN-SUFFIX,omg.house.porn,REJECT
 - DOMAIN-SUFFIX,omg.joseuzcategui.com,REJECT
 - DOMAIN-SUFFIX,omg10.com,REJECT
 - DOMAIN-SUFFIX,omg2.com,REJECT
@@ -117872,7 +117842,6 @@ rules:
 - DOMAIN-SUFFIX,p.growsurf.com,REJECT
 - DOMAIN-SUFFIX,p.henckels.com,REJECT
 - DOMAIN-SUFFIX,p.hostedapp.one,REJECT
-- DOMAIN-SUFFIX,p.hot-sex-tube.com,REJECT
 - DOMAIN-SUFFIX,p.i9i1x9lyq4oqh7o.cyou,REJECT
 - DOMAIN-SUFFIX,p.iforge.app,REJECT
 - DOMAIN-SUFFIX,p.imgur.com,REJECT
@@ -120726,7 +120695,6 @@ rules:
 - DOMAIN-SUFFIX,pigtre.com,REJECT
 - DOMAIN-SUFFIX,pigu.accbacknow.cfd,REJECT
 - DOMAIN-SUFFIX,pihatggmav.in,REJECT
-- DOMAIN-SUFFIX,pihu.xxxpornhd.pro,REJECT
 - DOMAIN-SUFFIX,pihxmq.98doci.com,REJECT
 - DOMAIN-SUFFIX,piiarrbigagxo.site,REJECT
 - DOMAIN-SUFFIX,piiesnlyvmt.com,REJECT
@@ -121874,8 +121842,6 @@ rules:
 - DOMAIN-SUFFIX,plwfwc.teknozone.it,REJECT
 - DOMAIN-SUFFIX,plwnxe.pascalcoste-shopping.com,REJECT
 - DOMAIN-SUFFIX,plx.eispop.com,REJECT
-- DOMAIN-SUFFIX,plx.porndig.com,REJECT
-- DOMAIN-SUFFIX,plx.tik.porn,REJECT
 - DOMAIN-SUFFIX,plxhfwcrqzwoi.online,REJECT
 - DOMAIN-SUFFIX,plxnt.com,REJECT
 - DOMAIN-SUFFIX,plxpubyxarcjl.space,REJECT
@@ -162896,7 +162862,6 @@ rules:
 - DOMAIN-SUFFIX,sst.quiell.co,REJECT
 - DOMAIN-SUFFIX,sst.quotesavvy.net,REJECT
 - DOMAIN-SUFFIX,sst.quovadissoho.co.uk,REJECT
-- DOMAIN-SUFFIX,sst.rabbitscams.sex,REJECT
 - DOMAIN-SUFFIX,sst.race-omakase.com,REJECT
 - DOMAIN-SUFFIX,sst.raceacrosstheworldexperience.com,REJECT
 - DOMAIN-SUFFIX,sst.raffleade.co.uk,REJECT
@@ -172765,7 +172730,6 @@ rules:
 - DOMAIN-SUFFIX,sub.victoryacademy.be,REJECT
 - DOMAIN-SUFFIX,sub.visionultramx.com,REJECT
 - DOMAIN-SUFFIX,sub.wildling.shoes,REJECT
-- DOMAIN-SUFFIX,sub.xxx-porn-tube.com,REJECT
 - DOMAIN-SUFFIX,sub.zahabperfumes.com,REJECT
 - DOMAIN-SUFFIX,sub1.abbnfo.info,REJECT
 - DOMAIN-SUFFIX,sub1.adultredirection.site,REJECT
@@ -174951,7 +174915,6 @@ rules:
 - DOMAIN-SUFFIX,t.helsingo.com,REJECT
 - DOMAIN-SUFFIX,t.helsingo.fi,REJECT
 - DOMAIN-SUFFIX,t.helsingo.se,REJECT
-- DOMAIN-SUFFIX,t.hentaivox.com,REJECT
 - DOMAIN-SUFFIX,t.herceptin.com,REJECT
 - DOMAIN-SUFFIX,t.herdzone.com,REJECT
 - DOMAIN-SUFFIX,t.herfinances.com,REJECT
@@ -175329,7 +175292,6 @@ rules:
 - DOMAIN-SUFFIX,t.silvinst.com,REJECT
 - DOMAIN-SUFFIX,t.simons-voss.com,REJECT
 - DOMAIN-SUFFIX,t.simplesaverguide.com,REJECT
-- DOMAIN-SUFFIX,t.simply-hentai.com,REJECT
 - DOMAIN-SUFFIX,t.siusalukis.com,REJECT
 - DOMAIN-SUFFIX,t.sjiainfo.com,REJECT
 - DOMAIN-SUFFIX,t.sjsuspartans.com,REJECT
@@ -175606,9 +175568,6 @@ rules:
 - DOMAIN-SUFFIX,t8q2m8poqti14y.cfd,REJECT
 - DOMAIN-SUFFIX,t8yctltd8s.com,REJECT
 - DOMAIN-SUFFIX,t969.sentinelandenterprise.com,REJECT
-- DOMAIN-SUFFIX,t97.nudevista.com,REJECT
-- DOMAIN-SUFFIX,t98.nudevista.com,REJECT
-- DOMAIN-SUFFIX,t99.nudevista.com,REJECT
 - DOMAIN-SUFFIX,t9h2.ricardocuisine.com,REJECT
 - DOMAIN-SUFFIX,t9j3lrvrv.com,REJECT
 - DOMAIN-SUFFIX,t9k3a.jeanpaulfortin.com,REJECT
@@ -180566,7 +180525,6 @@ rules:
 - DOMAIN-SUFFIX,toplaunch.net,REJECT
 - DOMAIN-SUFFIX,toplist.cz,REJECT
 - DOMAIN-SUFFIX,toplist.eu,REJECT
-- DOMAIN-SUFFIX,toplist.pornhost.com,REJECT
 - DOMAIN-SUFFIX,toplist.raidrush.ws,REJECT
 - DOMAIN-SUFFIX,toplist.sk,REJECT
 - DOMAIN-SUFFIX,toplist.throughput.de,REJECT
@@ -183248,7 +183206,6 @@ rules:
 - DOMAIN-SUFFIX,track.msadcenter.wup.com,REJECT
 - DOMAIN-SUFFIX,track.msadcenter.xda.com,REJECT
 - DOMAIN-SUFFIX,track.msadcenter.xpp.com,REJECT
-- DOMAIN-SUFFIX,track.msadcenter.xxx.com,REJECT
 - DOMAIN-SUFFIX,track.msadcenter.xzwy.com,REJECT
 - DOMAIN-SUFFIX,track.msadcenter.ybi.com,REJECT
 - DOMAIN-SUFFIX,track.msadcenter.ytbp.com,REJECT
@@ -184964,7 +184921,6 @@ rules:
 - DOMAIN-SUFFIX,tracking.plinga.de,REJECT
 - DOMAIN-SUFFIX,tracking.ploegendienst.nl,REJECT
 - DOMAIN-SUFFIX,tracking.porndoelabs.com,REJECT
-- DOMAIN-SUFFIX,tracking.pornhd.com,REJECT
 - DOMAIN-SUFFIX,tracking.portal.wida.us,REJECT
 - DOMAIN-SUFFIX,tracking.portofrotterdam.com,REJECT
 - DOMAIN-SUFFIX,tracking.positivesparks.com,REJECT
@@ -202115,7 +202071,6 @@ rules:
 - DOMAIN-SUFFIX,x.mochiads.com,REJECT
 - DOMAIN-SUFFIX,x.nightoffreestyle.de,REJECT
 - DOMAIN-SUFFIX,x.pandaloo.ch,REJECT
-- DOMAIN-SUFFIX,x.sexhd.pics,REJECT
 - DOMAIN-SUFFIX,x.snowbeat.de,REJECT
 - DOMAIN-SUFFIX,x.tradexprop.com,REJECT
 - DOMAIN-SUFFIX,x.trvdp.com,REJECT
@@ -202123,7 +202078,6 @@ rules:
 - DOMAIN-SUFFIX,x.weather.com,REJECT
 - DOMAIN-SUFFIX,x.xxxbf.tv,REJECT
 - DOMAIN-SUFFIX,x.xxxbp.tv,REJECT
-- DOMAIN-SUFFIX,x.xxxbule.com,REJECT
 - DOMAIN-SUFFIX,x.yaohuo.me,REJECT
 - DOMAIN-SUFFIX,x011bt.com,REJECT
 - DOMAIN-SUFFIX,x01omk083.com,REJECT
@@ -209188,7 +209142,6 @@ rules:
 - DOMAIN-SUFFIX,adult-sex-games.com,REJECT
 - DOMAIN-SUFFIX,adult-web-site.net,REJECT
 - DOMAIN-SUFFIX,adult.contents.fc2.com,REJECT
-- DOMAIN-SUFFIX,adult.friendfinder.com,REJECT
 - DOMAIN-SUFFIX,adult.toonsearch.net,REJECT
 - DOMAIN-SUFFIX,adult3dfantasycomics.com,REJECT
 - DOMAIN-SUFFIX,adult3dporno.com,REJECT
@@ -210322,7 +210275,6 @@ rules:
 - DOMAIN-KEYWORD,cohere,其他 AI
 - DOMAIN-KEYWORD,elevenlabs,其他 AI
 - DOMAIN-KEYWORD,midjourney,其他 AI
-- DOMAIN-KEYWORD,huggingface,其他 AI
 - DOMAIN-KEYWORD,windsurf,其他 AI
 - DOMAIN-KEYWORD,codeium,其他 AI
 - DOMAIN-KEYWORD,ollama,其他 AI
@@ -210413,9 +210365,6 @@ rules:
 - DOMAIN-SUFFIX,notebooklm.googleapis.com,Gemini
 - DOMAIN-SUFFIX,webchannel-alkalimakersuite-pa.clients6.google.com,Gemini
 - DOMAIN-SUFFIX,groq.com,Groq
-- DOMAIN-SUFFIX,hf.co,其他 AI
-- DOMAIN-SUFFIX,hf.space,其他 AI
-- DOMAIN-SUFFIX,huggingface.co,其他 AI
 - DOMAIN-SUFFIX,midjourney.com,其他 AI
 - DOMAIN-SUFFIX,mistral.ai,Mistral AI
 - DOMAIN-SUFFIX,chat.com,OpenAI
@@ -210463,56 +210412,39 @@ rules:
 - DOMAIN-SUFFIX,a3.mzstatic.com,DIRECT
 - DOMAIN-SUFFIX,a4.mzstatic.com,DIRECT
 - DOMAIN-SUFFIX,a5.mzstatic.com,DIRECT
-- DOMAIN-SUFFIX,account-cn.alibabacloud.com,DIRECT
-- DOMAIN-SUFFIX,activate.activation-v2.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,activation-v2.geo.kaspersky.com,DIRECT
 - DOMAIN-SUFFIX,activation-v2.kaspersky.com,DIRECT
 - DOMAIN-SUFFIX,adcdownload.apple.com,DIRECT
 - DOMAIN-SUFFIX,adcdownload.apple.com.akadns.net,DIRECT
 - DOMAIN-SUFFIX,admob-cn.com,DIRECT
 - DOMAIN-SUFFIX,adservice.google.com,DIRECT
-- DOMAIN-SUFFIX,ai.zhaomi.cn,DIRECT
 - DOMAIN-SUFFIX,alibaba.cdn.steampipe.steamcontent.com,DIRECT
-- DOMAIN-SUFFIX,amp-api-edge-lb-cn.itunes-apple.com.akadns.net,DIRECT
-- DOMAIN-SUFFIX,amp-api-edge-lb.itunes-apple.com.akadns.net,DIRECT
 - DOMAIN-SUFFIX,amp-api-edge.apps.apple.com,DIRECT
-- DOMAIN-SUFFIX,amp-api-edge.music.apple.com,DIRECT
 - DOMAIN-SUFFIX,amp-api-search-edge.apps.apple.com,DIRECT
 - DOMAIN-SUFFIX,amp-api-updates.apps.apple.com,DIRECT
 - DOMAIN-SUFFIX,amp-api.apps.apple.com,DIRECT
 - DOMAIN-SUFFIX,amp-api.media.apple.com,DIRECT
-- DOMAIN-SUFFIX,amp-api.music.apple.com,DIRECT
-- DOMAIN-SUFFIX,amp-api.podcasts.apple.com,DIRECT
-- DOMAIN-SUFFIX,aod-ssl.itunes.apple.com,DIRECT
-- DOMAIN-SUFFIX,aod.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,api-edge.apps.apple.com,DIRECT
-- DOMAIN-SUFFIX,api.alibabacloud.com,DIRECT
 - DOMAIN-SUFFIX,api.blipsandchitz.me,DIRECT
 - DOMAIN-SUFFIX,app-analytics-services.com,DIRECT
 - DOMAIN-SUFFIX,app-measurement-cn.com,DIRECT
 - DOMAIN-SUFFIX,app-measurement.com,DIRECT
 - DOMAIN-SUFFIX,app-site-association.cdn-apple.com,DIRECT
-- DOMAIN-SUFFIX,app.moegirl.org.cn,DIRECT
 - DOMAIN-SUFFIX,appldnld.apple.com,DIRECT
 - DOMAIN-SUFFIX,appldnld.g.aaplimg.com,DIRECT
 - DOMAIN-SUFFIX,appleid.cdn-apple.com,DIRECT
 - DOMAIN-SUFFIX,apps.mzstatic.com,DIRECT
 - DOMAIN-SUFFIX,apps5.oingo.com,DIRECT
-- DOMAIN-SUFFIX,apptrailers.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,avail.googleflights.net,DIRECT
 - DOMAIN-SUFFIX,azuremigrate.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,azuremigratetest.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,azurestackhub.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,azurestackhubuat.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,b.c2r.ts.cdn.office.net,DIRECT
-- DOMAIN-SUFFIX,bag-cdn.itunes-apple.com.akadns.net,DIRECT
-- DOMAIN-SUFFIX,bag.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,beacons.gcp.gvt2.com,DIRECT
 - DOMAIN-SUFFIX,beacons.gvt2.com,DIRECT
 - DOMAIN-SUFFIX,beacons2.gvt2.com,DIRECT
 - DOMAIN-SUFFIX,beacons3.gvt2.com,DIRECT
 - DOMAIN-SUFFIX,bj1.api.bing.com,DIRECT
-- DOMAIN-SUFFIX,bookkeeper.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,c.admob.com,DIRECT
 - DOMAIN-SUFFIX,c.android.clients.google.com,DIRECT
 - DOMAIN-SUFFIX,c.pki.goog,DIRECT
@@ -210554,13 +210486,10 @@ rules:
 - DOMAIN-SUFFIX,clickserve.cc-dt.com,DIRECT
 - DOMAIN-SUFFIX,clickserve.dartsearch.net,DIRECT
 - DOMAIN-SUFFIX,clickserver.googleads.com,DIRECT
-- DOMAIN-SUFFIX,client-api.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,clientflow.apple.com,DIRECT
 - DOMAIN-SUFFIX,clientflow.apple.com.akadns.net,DIRECT
 - DOMAIN-SUFFIX,clientservices.googleapis.com,DIRECT
-- DOMAIN-SUFFIX,cma.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,cn-smp-paymentservices.apple.com,DIRECT
-- DOMAIN-SUFFIX,cn.alibabacloud.com,DIRECT
 - DOMAIN-SUFFIX,cn.download.nvidia.com,DIRECT
 - DOMAIN-SUFFIX,cn.widevine.com,DIRECT
 - DOMAIN-SUFFIX,cn.windowssearch.com,DIRECT
@@ -210581,9 +210510,7 @@ rules:
 - DOMAIN-SUFFIX,csi.gstatic.com,DIRECT
 - DOMAIN-SUFFIX,cstat.apple.com,DIRECT
 - DOMAIN-SUFFIX,cstat.cdn-apple.com,DIRECT
-- DOMAIN-SUFFIX,ctdsb.clouddiffuse.xyz,DIRECT
 - DOMAIN-SUFFIX,ctldl.windowsupdate.com,DIRECT
-- DOMAIN-SUFFIX,cueme-api.quark.cn,DIRECT
 - DOMAIN-SUFFIX,dartsearch-cn.net,DIRECT
 - DOMAIN-SUFFIX,dc1-cert.ksn.kaspersky-labs.com,DIRECT
 - DOMAIN-SUFFIX,dc1-file.ksn.kaspersky-labs.com,DIRECT
@@ -210599,26 +210526,6 @@ rules:
 - DOMAIN-SUFFIX,discussionschinese.apple.com,DIRECT
 - DOMAIN-SUFFIX,dl.google.com,DIRECT
 - DOMAIN-SUFFIX,dl.l.google.com,DIRECT
-- DOMAIN-SUFFIX,dnl-00.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-01.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-02.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-03.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-04.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-05.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-06.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-07.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-08.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-09.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-10.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-11.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-12.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-13.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-14.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-15.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-16.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-17.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-18.geo.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,dnl-19.geo.kaspersky.com,DIRECT
 - DOMAIN-SUFFIX,doubleclick-cn.net,DIRECT
 - DOMAIN-SUFFIX,doubleclick.net,DIRECT
 - DOMAIN-SUFFIX,download.developer.apple.com,DIRECT
@@ -210626,14 +210533,11 @@ rules:
 - DOMAIN-SUFFIX,download.mlcc.google.com,DIRECT
 - DOMAIN-SUFFIX,download.tensorflow.google.com,DIRECT
 - DOMAIN-SUFFIX,download.visualstudio.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,downloaddispatch.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,dreamspark.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,dreamsparkuat.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,drivers.amd.com,DIRECT
-- DOMAIN-SUFFIX,edge.geo.kaspersky.com,DIRECT
 - DOMAIN-SUFFIX,end-api.shallow.ink,DIRECT
 - DOMAIN-SUFFIX,end.shallow.ink,DIRECT
-- DOMAIN-SUFFIX,entitlements-edge.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,experiments.apple.com,DIRECT
 - DOMAIN-SUFFIX,f.c2r.ts.cdn.office.net,DIRECT
 - DOMAIN-SUFFIX,fides-pol.apple.com,DIRECT
@@ -210641,13 +210545,10 @@ rules:
 - DOMAIN-SUFFIX,fontfiles.googleapis.com,DIRECT
 - DOMAIN-SUFFIX,fonts.googleapis.com,DIRECT
 - DOMAIN-SUFFIX,fonts.gstatic.com,DIRECT
-- DOMAIN-SUFFIX,fpinit.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,g0.gstatic.com,DIRECT
 - DOMAIN-SUFFIX,g1.gstatic.com,DIRECT
 - DOMAIN-SUFFIX,g2.gstatic.com,DIRECT
 - DOMAIN-SUFFIX,g3.gstatic.com,DIRECT
-- DOMAIN-SUFFIX,geetest.datasink.sensorsdata.cn,DIRECT
-- DOMAIN-SUFFIX,gog.qtlglb.com,DIRECT
 - DOMAIN-SUFFIX,gonglchuangl.net,DIRECT
 - DOMAIN-SUFFIX,gongyichuangyi.net,DIRECT
 - DOMAIN-SUFFIX,google-analytics-cn.com,DIRECT
@@ -210696,17 +210597,11 @@ rules:
 - DOMAIN-SUFFIX,guzzoni-apple-com.v.aaplimg.com,DIRECT
 - DOMAIN-SUFFIX,guzzoni.apple.com,DIRECT
 - DOMAIN-SUFFIX,guzzoni.smoot.apple.com,DIRECT
-- DOMAIN-SUFFIX,hellofontpreview.oss-cn-beijing.aliyuncs.com,DIRECT
-- DOMAIN-SUFFIX,hellowebfonts.oss-cn-beijing.aliyuncs.com,DIRECT
-- DOMAIN-SUFFIX,hospital.pku.edu.cn,DIRECT
 - DOMAIN-SUFFIX,i.pki.goog,DIRECT
 - DOMAIN-SUFFIX,images-cn-8.ssl-images-amazon.com,DIRECT
 - DOMAIN-SUFFIX,images-cn.ssl-images-amazon.com,DIRECT
 - DOMAIN-SUFFIX,images.apple.com.edgekey.net.globalredir.akadns.net,DIRECT
 - DOMAIN-SUFFIX,imasdk.googleapis.com,DIRECT
-- DOMAIN-SUFFIX,inappcheck-cn.itunes-apple.com.akadns.net,DIRECT
-- DOMAIN-SUFFIX,inappcheck-lb.itunes-apple.com.akadns.net,DIRECT
-- DOMAIN-SUFFIX,inappcheck.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,init-kt.apple.com,DIRECT
 - DOMAIN-SUFFIX,init-p01md-lb.push-apple.com.akadns.net,DIRECT
 - DOMAIN-SUFFIX,init-p01md.apple.com,DIRECT
@@ -210717,13 +210612,10 @@ rules:
 - DOMAIN-SUFFIX,init.ess.apple.com,DIRECT
 - DOMAIN-SUFFIX,init.gc-lb.apple.com.akadns.net,DIRECT
 - DOMAIN-SUFFIX,init.gc.apple.com,DIRECT
-- DOMAIN-SUFFIX,init.itunes.apple.com,DIRECT
-- DOMAIN-SUFFIX,iosapps.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,iosapps.itunes.g.aaplimg.com,DIRECT
 - DOMAIN-SUFFIX,ipcdn.apple.com,DIRECT
 - DOMAIN-SUFFIX,iphone-ld.apple.com,DIRECT
 - DOMAIN-SUFFIX,iphone-ld.origin-apple.com.akadns.net,DIRECT
-- DOMAIN-SUFFIX,is-ssl.mzstatic.com-cn-lb.itunes-apple.com.akadns.net,DIRECT
 - DOMAIN-SUFFIX,is1-ssl.mzstatic.com,DIRECT
 - DOMAIN-SUFFIX,is1.mzstatic.com,DIRECT
 - DOMAIN-SUFFIX,is2-ssl.mzstatic.com,DIRECT
@@ -210740,8 +210632,6 @@ rules:
 - DOMAIN-SUFFIX,itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,itunesconnect.apple.com,DIRECT
 - DOMAIN-SUFFIX,izattime.qcomgeo2.com,DIRECT
-- DOMAIN-SUFFIX,js-cdn.music.apple.com,DIRECT
-- DOMAIN-SUFFIX,km.support.apple.com,DIRECT
 - DOMAIN-SUFFIX,ksn-cinfo-geo.kaspersky-labs.com,DIRECT
 - DOMAIN-SUFFIX,ksn-cinfo.geoksn.kaspersky.com,DIRECT
 - DOMAIN-SUFFIX,ksn-crypto-info-geo.kaspersky-labs.com,DIRECT
@@ -210768,7 +210658,6 @@ rules:
 - DOMAIN-SUFFIX,ksn-verdict.geoksn.kaspersky.com,DIRECT
 - DOMAIN-SUFFIX,lex.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,lexuat.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,lv.queniujq.cn,DIRECT
 - DOMAIN-SUFFIX,maps.apple.com,DIRECT
 - DOMAIN-SUFFIX,mbs.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,mdr.ksn.kaspersky-labs.com,DIRECT
@@ -210776,9 +210665,7 @@ rules:
 - DOMAIN-SUFFIX,mesu-cdn.apple.com.akadns.net,DIRECT
 - DOMAIN-SUFFIX,mesu-china.apple.com.akadns.net,DIRECT
 - DOMAIN-SUFFIX,mesu.apple.com,DIRECT
-- DOMAIN-SUFFIX,misc-assets.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,ml.cdn-apple.com,DIRECT
-- DOMAIN-SUFFIX,moocs.unipus.cn,DIRECT
 - DOMAIN-SUFFIX,mpnbenefits.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,mpnbenefitsrtl.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,mpnbenefitsrtluat.download.prss.microsoft.com,DIRECT
@@ -210786,27 +210673,7 @@ rules:
 - DOMAIN-SUFFIX,msdprod-ad.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,msproduct.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,music.apple.com,DIRECT
-- DOMAIN-SUFFIX,musicstatus.itunes.apple.com,DIRECT
-- DOMAIN-SUFFIX,musicstatus.music.apple.com,DIRECT
-- DOMAIN-SUFFIX,mvod.itunes.apple.com,DIRECT
-- DOMAIN-SUFFIX,myapp.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,myvs.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,mzstorekit.itunes.apple.com,DIRECT
-- DOMAIN-SUFFIX,np-edge.itunes.apple.com,DIRECT
-- DOMAIN-SUFFIX,ntp.aliyun.com,DIRECT
-- DOMAIN-SUFFIX,ntp.tencent.com,DIRECT
-- DOMAIN-SUFFIX,ntp1.aliyun.com,DIRECT
-- DOMAIN-SUFFIX,ntp1.tencent.com,DIRECT
-- DOMAIN-SUFFIX,ntp2.aliyun.com,DIRECT
-- DOMAIN-SUFFIX,ntp2.tencent.com,DIRECT
-- DOMAIN-SUFFIX,ntp3.aliyun.com,DIRECT
-- DOMAIN-SUFFIX,ntp3.tencent.com,DIRECT
-- DOMAIN-SUFFIX,ntp4.aliyun.com,DIRECT
-- DOMAIN-SUFFIX,ntp4.tencent.com,DIRECT
-- DOMAIN-SUFFIX,ntp5.aliyun.com,DIRECT
-- DOMAIN-SUFFIX,ntp5.tencent.com,DIRECT
-- DOMAIN-SUFFIX,ntp6.aliyun.com,DIRECT
-- DOMAIN-SUFFIX,ntp7.aliyun.com,DIRECT
 - DOMAIN-SUFFIX,o.pki.goog,DIRECT
 - DOMAIN-SUFFIX,ocsp.apple.com,DIRECT
 - DOMAIN-SUFFIX,ocsp.pki.goog,DIRECT
@@ -210816,55 +210683,16 @@ rules:
 - DOMAIN-SUFFIX,officecdn.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,officemkt.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,officemktuat.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,opencourse.pku.edu.cn,DIRECT
 - DOMAIN-SUFFIX,oscdn.apple.com,DIRECT
 - DOMAIN-SUFFIX,oscdn.origin-apple.com.akadns.net,DIRECT
 - DOMAIN-SUFFIX,osrelease.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,osxapps.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,osxapps.itunes.g.aaplimg.com,DIRECT
-- DOMAIN-SUFFIX,p00.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p01.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p02.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p03.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p04.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p05.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p06.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p07.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p08.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p09.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p1-juejin.byteimg.com,DIRECT
-- DOMAIN-SUFFIX,p10.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p11.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p12.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p13.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p14.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p15.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p16.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p17.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p18.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p19.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,p2-juejin.byteimg.com,DIRECT
-- DOMAIN-SUFFIX,p3-juejin.byteimg.com,DIRECT
-- DOMAIN-SUFFIX,p3-novel.byteimg.com,DIRECT
-- DOMAIN-SUFFIX,p4-juejin.byteimg.com,DIRECT
-- DOMAIN-SUFFIX,p5-juejin.byteimg.com,DIRECT
-- DOMAIN-SUFFIX,p6-juejin.byteimg.com,DIRECT
-- DOMAIN-SUFFIX,p6-novel.byteimg.com,DIRECT
-- DOMAIN-SUFFIX,p7-juejin.byteimg.com,DIRECT
-- DOMAIN-SUFFIX,p8-juejin.byteimg.com,DIRECT
-- DOMAIN-SUFFIX,p9-juejin.byteimg.com,DIRECT
 - DOMAIN-SUFFIX,pagead-googlehosted.l.google.com,DIRECT
 - DOMAIN-SUFFIX,pancake.apple.com,DIRECT
 - DOMAIN-SUFFIX,pba0.apple.com,DIRECT
-- DOMAIN-SUFFIX,pd-nk.itunes.apple.com,DIRECT
-- DOMAIN-SUFFIX,pd.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,performanceparameters.googleapis.com,DIRECT
 - DOMAIN-SUFFIX,pki-goog.l.google.com,DIRECT
-- DOMAIN-SUFFIX,play-edge.itunes.apple.com,DIRECT
-- DOMAIN-SUFFIX,play.itunes.apple.com,DIRECT
-- DOMAIN-SUFFIX,play.music.apple.com,DIRECT
 - DOMAIN-SUFFIX,podcasts.apple.com,DIRECT
-- DOMAIN-SUFFIX,podcasts.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,probe.siri.apple.com,DIRECT
 - DOMAIN-SUFFIX,prod-controlbe.floonet.goog,DIRECT
 - DOMAIN-SUFFIX,prod-databe.floonet.goog,DIRECT
@@ -210873,7 +210701,6 @@ rules:
 - DOMAIN-SUFFIX,publicassets.cdn-apple.com,DIRECT
 - DOMAIN-SUFFIX,qiao-cn.com,DIRECT
 - DOMAIN-SUFFIX,qpx.googleflights.net,DIRECT
-- DOMAIN-SUFFIX,radio.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,recaptcha-cn.net,DIRECT
 - DOMAIN-SUFFIX,recaptcha.net,DIRECT
 - DOMAIN-SUFFIX,redirector.bdn.dev,DIRECT
@@ -210887,30 +210714,9 @@ rules:
 - DOMAIN-SUFFIX,redirector.offline-maps.gvt1.com,DIRECT
 - DOMAIN-SUFFIX,redirector.snap.gvt1.com,DIRECT
 - DOMAIN-SUFFIX,redirector.xn--ngstr-lra8j.com,DIRECT
-- DOMAIN-SUFFIX,refresh-bkg.activation-v2.kaspersky.com,DIRECT
 - DOMAIN-SUFFIX,rsm.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,s.mzstatic.com,DIRECT
-- DOMAIN-SUFFIX,s00.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s01.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s02.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s03.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s04.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s05.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s06.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s07.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s08.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s09.upd.kaspersky.com,DIRECT
 - DOMAIN-SUFFIX,s1.mzstatic.com,DIRECT
-- DOMAIN-SUFFIX,s10.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s11.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s12.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s13.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s14.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s15.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s16.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s17.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s18.upd.kaspersky.com,DIRECT
-- DOMAIN-SUFFIX,s19.upd.kaspersky.com,DIRECT
 - DOMAIN-SUFFIX,s2.mzstatic.com,DIRECT
 - DOMAIN-SUFFIX,s3.mzstatic.com,DIRECT
 - DOMAIN-SUFFIX,s4.mzstatic.com,DIRECT
@@ -210918,15 +210724,11 @@ rules:
 - DOMAIN-SUFFIX,safebrowsing-cache.google.com,DIRECT
 - DOMAIN-SUFFIX,safebrowsing.googleapis.com,DIRECT
 - DOMAIN-SUFFIX,sdx.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,se-edge.itunes.apple.com,DIRECT
-- DOMAIN-SUFFIX,se2.itunes.apple.com,DIRECT
-- DOMAIN-SUFFIX,search.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,seed-sequoia.siri.apple.com,DIRECT
 - DOMAIN-SUFFIX,seed-swallow.siri.apple.com,DIRECT
 - DOMAIN-SUFFIX,seed.siri.apple.com,DIRECT
 - DOMAIN-SUFFIX,sequoia.apple.com,DIRECT
 - DOMAIN-SUFFIX,service.urchin.com,DIRECT
-- DOMAIN-SUFFIX,sf-api-token-service.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,sh-pod1-smp-device.apple.com,DIRECT
 - DOMAIN-SUFFIX,sh-pod2-smp-device.apple.com,DIRECT
 - DOMAIN-SUFFIX,sh-pod3-smp-device.apple.com,DIRECT
@@ -210934,9 +210736,6 @@ rules:
 - DOMAIN-SUFFIX,shell.cdn.office.net,DIRECT
 - DOMAIN-SUFFIX,smp-device-content.apple.com,DIRECT
 - DOMAIN-SUFFIX,software.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,sp.itunes.apple.com,DIRECT
-- DOMAIN-SUFFIX,speedysub.music.apple.com,DIRECT
-- DOMAIN-SUFFIX,ss.bjmu.edu.cn,DIRECT
 - DOMAIN-SUFFIX,ssl-google-analytics.l.google.com,DIRECT
 - DOMAIN-SUFFIX,ssl.gstatic.com,DIRECT
 - DOMAIN-SUFFIX,staging-controlbe.floonet.goog,DIRECT
@@ -210944,10 +210743,8 @@ rules:
 - DOMAIN-SUFFIX,staging.databe.floonet.goog,DIRECT
 - DOMAIN-SUFFIX,static.gc.apple.com,DIRECT
 - DOMAIN-SUFFIX,statics.teams.cdn.office.net,DIRECT
-- DOMAIN-SUFFIX,status.alibabacloud.com,DIRECT
 - DOMAIN-SUFFIX,stocks-sparkline-lb.apple.com.akadns.net,DIRECT
 - DOMAIN-SUFFIX,stocks-sparkline.apple.com,DIRECT
-- DOMAIN-SUFFIX,storage.moegirl.org.cn,DIRECT
 - DOMAIN-SUFFIX,store.apple.com,DIRECT
 - DOMAIN-SUFFIX,store.apple.com.edgekey.net,DIRECT
 - DOMAIN-SUFFIX,store.apple.com.edgekey.net.globalredir.akadns.net,DIRECT
@@ -210956,9 +210753,6 @@ rules:
 - DOMAIN-SUFFIX,storecorefulfillment.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,storeedge.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,storeedgefd.dsx.mp.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,streamingaudio.itunes.apple.com,DIRECT
-- DOMAIN-SUFFIX,study.163.com,DIRECT
-- DOMAIN-SUFFIX,su.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,support-china.apple-support.akadns.net,DIRECT
 - DOMAIN-SUFFIX,support.apple.com,DIRECT
 - DOMAIN-SUFFIX,surface.download.prss.microsoft.com,DIRECT
@@ -210974,23 +210768,17 @@ rules:
 - DOMAIN-SUFFIX,swscan-cdn.apple.com.akadns.net,DIRECT
 - DOMAIN-SUFFIX,swscan.apple.com,DIRECT
 - DOMAIN-SUFFIX,sylvan.apple.com,DIRECT
-- DOMAIN-SUFFIX,sync.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,tac.googleapis.com,DIRECT
-- DOMAIN-SUFFIX,tf-feedback.itunes.apple.com,DIRECT
-- DOMAIN-SUFFIX,time.amazonaws.cn,DIRECT
-- DOMAIN-SUFFIX,time.izatcloud.net,DIRECT
 - DOMAIN-SUFFIX,time.xtracloud.net,DIRECT
 - DOMAIN-SUFFIX,tj-pod1-smp-device.apple.com,DIRECT
 - DOMAIN-SUFFIX,tj-pod2-smp-device.apple.com,DIRECT
 - DOMAIN-SUFFIX,tj-pod3-smp-device.apple.com,DIRECT
 - DOMAIN-SUFFIX,tools.google.com,DIRECT
-- DOMAIN-SUFFIX,universal-activity-service.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,update.crashlytics.com,DIRECT
 - DOMAIN-SUFFIX,update.googleapis.com,DIRECT
 - DOMAIN-SUFFIX,updates-http.cdn-apple.com,DIRECT
 - DOMAIN-SUFFIX,updates-http.cdn-apple.com.akadns.net,DIRECT
 - DOMAIN-SUFFIX,updates.cdn-apple.com,DIRECT
-- DOMAIN-SUFFIX,upp.itunes.apple.com,DIRECT
 - DOMAIN-SUFFIX,valid.apple.com,DIRECT
 - DOMAIN-SUFFIX,valid.origin-apple.com.akadns.net,DIRECT
 - DOMAIN-SUFFIX,vlportal.download.prss.microsoft.com,DIRECT
@@ -211009,15 +210797,10 @@ rules:
 - DOMAIN-SUFFIX,www.apple.com,DIRECT
 - DOMAIN-SUFFIX,www.apple.com.edgekey.net.globalredir.akadns.net,DIRECT
 - DOMAIN-SUFFIX,www.destinationurl.com,DIRECT
-- DOMAIN-SUFFIX,www.entrust.cn,DIRECT
 - DOMAIN-SUFFIX,www.gstatic.com,DIRECT
 - DOMAIN-SUFFIX,www.pxcc.com,DIRECT
-- DOMAIN-SUFFIX,www.recaptcha-cn.net,DIRECT
-- DOMAIN-SUFFIX,www.recaptcha.net,DIRECT
-- DOMAIN-SUFFIX,www.support.apple.com,DIRECT
 - DOMAIN-SUFFIX,xp.apple.com,DIRECT
 - DOMAIN-SUFFIX,xtratime.qcomgeo2.com,DIRECT
-- DOMAIN-SUFFIX,xz.pphimalayanrt.com,DIRECT
 - DOMAIN-SUFFIX,0.zone,DIRECT
 - DOMAIN-SUFFIX,00.net,DIRECT
 - DOMAIN-SUFFIX,000.link,DIRECT
@@ -223955,10 +223738,6 @@ rules:
 - DOMAIN-SUFFIX,azure.cc,DIRECT
 - DOMAIN-SUFFIX,azureflame.cloud,DIRECT
 - DOMAIN-SUFFIX,azureflying.com,DIRECT
-- DOMAIN-SUFFIX,azuremigrate.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,azuremigratetest.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,azurestackhub.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,azurestackhubuat.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,azuretouch.net,DIRECT
 - DOMAIN-SUFFIX,azureyun.com,DIRECT
 - DOMAIN-SUFFIX,azxdiy.com,DIRECT
@@ -223974,7 +223753,6 @@ rules:
 - DOMAIN-SUFFIX,b-k-automation.com,DIRECT
 - DOMAIN-SUFFIX,b-raymedia.com,DIRECT
 - DOMAIN-SUFFIX,b.biz,DIRECT
-- DOMAIN-SUFFIX,b.c2r.ts.cdn.office.net,DIRECT
 - DOMAIN-SUFFIX,b01.net,DIRECT
 - DOMAIN-SUFFIX,b07cceaf011012.beer,DIRECT
 - DOMAIN-SUFFIX,b08.com,DIRECT
@@ -226470,7 +226248,6 @@ rules:
 - DOMAIN-SUFFIX,bj-yt.com,DIRECT
 - DOMAIN-SUFFIX,bj003.com,DIRECT
 - DOMAIN-SUFFIX,bj0yx.com,DIRECT
-- DOMAIN-SUFFIX,bj1.api.bing.com,DIRECT
 - DOMAIN-SUFFIX,bj1000e.com,DIRECT
 - DOMAIN-SUFFIX,bj148.org,DIRECT
 - DOMAIN-SUFFIX,bj159zx.com,DIRECT
@@ -229179,7 +228956,6 @@ rules:
 - DOMAIN-SUFFIX,cbd263.com,DIRECT
 - DOMAIN-SUFFIX,cbdcn.com,DIRECT
 - DOMAIN-SUFFIX,cbdio.com,DIRECT
-- DOMAIN-SUFFIX,cbdstest.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,cbdz13.com,DIRECT
 - DOMAIN-SUFFIX,cbe21.com,DIRECT
 - DOMAIN-SUFFIX,cbea.com,DIRECT
@@ -234777,8 +234553,6 @@ rules:
 - DOMAIN-SUFFIX,colineapp.com,DIRECT
 - DOMAIN-SUFFIX,colinker.com,DIRECT
 - DOMAIN-SUFFIX,colipu.com,DIRECT
-- DOMAIN-SUFFIX,collaborate.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,collaborateppe.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,collect-med.com,DIRECT
 - DOMAIN-SUFFIX,college-ing.com,DIRECT
 - DOMAIN-SUFFIX,collt.org,DIRECT
@@ -235977,8 +235751,6 @@ rules:
 - DOMAIN-SUFFIX,crinductance.com,DIRECT
 - DOMAIN-SUFFIX,crisydney.com,DIRECT
 - DOMAIN-SUFFIX,crjfw.com,DIRECT
-- DOMAIN-SUFFIX,crl.globalsign.net,DIRECT
-- DOMAIN-SUFFIX,crl.kaspersky.com,DIRECT
 - DOMAIN-SUFFIX,crlf0710.com,DIRECT
 - DOMAIN-SUFFIX,crlg.com,DIRECT
 - DOMAIN-SUFFIX,crlintex.com,DIRECT
@@ -236447,7 +236219,6 @@ rules:
 - DOMAIN-SUFFIX,ctkq.com,DIRECT
 - DOMAIN-SUFFIX,ctlcdn.com,DIRECT
 - DOMAIN-SUFFIX,ctlcdn.net,DIRECT
-- DOMAIN-SUFFIX,ctldl.windowsupdate.com,DIRECT
 - DOMAIN-SUFFIX,ctlife.tv,DIRECT
 - DOMAIN-SUFFIX,ctma.net,DIRECT
 - DOMAIN-SUFFIX,ctmcq.com,DIRECT
@@ -240209,7 +239980,6 @@ rules:
 - DOMAIN-SUFFIX,downke.com,DIRECT
 - DOMAIN-SUFFIX,downkr.com,DIRECT
 - DOMAIN-SUFFIX,downkuai.com,DIRECT
-- DOMAIN-SUFFIX,download.visualstudio.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,download.windowsupdate.com,DIRECT
 - DOMAIN-SUFFIX,downloads.ltd,DIRECT
 - DOMAIN-SUFFIX,downok.com,DIRECT
@@ -240353,8 +240123,6 @@ rules:
 - DOMAIN-SUFFIX,dreampiggy.com,DIRECT
 - DOMAIN-SUFFIX,dreams-travel.com,DIRECT
 - DOMAIN-SUFFIX,dreamshell.cc,DIRECT
-- DOMAIN-SUFFIX,dreamspark.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,dreamsparkuat.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,drearry.com,DIRECT
 - DOMAIN-SUFFIX,dreawer.com,DIRECT
 - DOMAIN-SUFFIX,drebella.com,DIRECT
@@ -240368,7 +240136,6 @@ rules:
 - DOMAIN-SUFFIX,driverchina.com,DIRECT
 - DOMAIN-SUFFIX,driverdevelop.com,DIRECT
 - DOMAIN-SUFFIX,drivergenius.com,DIRECT
-- DOMAIN-SUFFIX,drivers.amd.com,DIRECT
 - DOMAIN-SUFFIX,driverzeng.com,DIRECT
 - DOMAIN-SUFFIX,driverzj.com,DIRECT
 - DOMAIN-SUFFIX,drivethelife.com,DIRECT
@@ -243353,7 +243120,6 @@ rules:
 - DOMAIN-SUFFIX,f-insight.com,DIRECT
 - DOMAIN-SUFFIX,f-stack.org,DIRECT
 - DOMAIN-SUFFIX,f.biz,DIRECT
-- DOMAIN-SUFFIX,f.c2r.ts.cdn.office.net,DIRECT
 - DOMAIN-SUFFIX,f.cx,DIRECT
 - DOMAIN-SUFFIX,f008.com,DIRECT
 - DOMAIN-SUFFIX,f015dfc4510292.beer,DIRECT
@@ -261523,8 +261289,6 @@ rules:
 - DOMAIN-SUFFIX,it985.com,DIRECT
 - DOMAIN-SUFFIX,it9g.com,DIRECT
 - DOMAIN-SUFFIX,itab.link,DIRECT
-- DOMAIN-SUFFIX,itacademy.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,itacademyuat.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,itaconicacid.com,DIRECT
 - DOMAIN-SUFFIX,itaic.org,DIRECT
 - DOMAIN-SUFFIX,itailai.com,DIRECT
@@ -270107,7 +269871,6 @@ rules:
 - DOMAIN-SUFFIX,lewenxsw.com,DIRECT
 - DOMAIN-SUFFIX,lewifi.com,DIRECT
 - DOMAIN-SUFFIX,lewl88.com,DIRECT
-- DOMAIN-SUFFIX,lex.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,lexar.com,DIRECT
 - DOMAIN-SUFFIX,lexed.org,DIRECT
 - DOMAIN-SUFFIX,lexiaigame.com,DIRECT
@@ -270122,7 +269885,6 @@ rules:
 - DOMAIN-SUFFIX,lexin001.com,DIRECT
 - DOMAIN-SUFFIX,lexinchina.com,DIRECT
 - DOMAIN-SUFFIX,lexoncloud.net,DIRECT
-- DOMAIN-SUFFIX,lexuat.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,lexue-cloud.com,DIRECT
 - DOMAIN-SUFFIX,lexue.com,DIRECT
 - DOMAIN-SUFFIX,lexueying.com,DIRECT
@@ -273941,7 +273703,6 @@ rules:
 - DOMAIN-SUFFIX,mblyun.com,DIRECT
 - DOMAIN-SUFFIX,mbo-china.com,DIRECT
 - DOMAIN-SUFFIX,mbokee.com,DIRECT
-- DOMAIN-SUFFIX,mbs.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,mbsifu.com,DIRECT
 - DOMAIN-SUFFIX,mbti16cc.com,DIRECT
 - DOMAIN-SUFFIX,mbtics.com,DIRECT
@@ -276191,9 +275952,6 @@ rules:
 - DOMAIN-SUFFIX,mphdx.com,DIRECT
 - DOMAIN-SUFFIX,mpiano.com,DIRECT
 - DOMAIN-SUFFIX,mpmc-china.com,DIRECT
-- DOMAIN-SUFFIX,mpnbenefits.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,mpnbenefitsrtl.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,mpnbenefitsrtluat.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,mpoa.vip,DIRECT
 - DOMAIN-SUFFIX,mpopkart.com,DIRECT
 - DOMAIN-SUFFIX,mps.live,DIRECT
@@ -276271,12 +276029,10 @@ rules:
 - DOMAIN-SUFFIX,msd-facing.com,DIRECT
 - DOMAIN-SUFFIX,msddp.com,DIRECT
 - DOMAIN-SUFFIX,msdkpass.com,DIRECT
-- DOMAIN-SUFFIX,msdn.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,msdnwogaosuni.com,DIRECT
 - DOMAIN-SUFFIX,msdnxitong.com,DIRECT
 - DOMAIN-SUFFIX,msdpmarathon.com,DIRECT
 - DOMAIN-SUFFIX,msdprc.com,DIRECT
-- DOMAIN-SUFFIX,msdprod-ad.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,msfpay.com,DIRECT
 - DOMAIN-SUFFIX,msftonlinelab.com,DIRECT
 - DOMAIN-SUFFIX,msg.work,DIRECT
@@ -276307,7 +276063,6 @@ rules:
 - DOMAIN-SUFFIX,msolok.com,DIRECT
 - DOMAIN-SUFFIX,mspace.cc,DIRECT
 - DOMAIN-SUFFIX,mspharm.com,DIRECT
-- DOMAIN-SUFFIX,msproduct.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,msstatic.com,DIRECT
 - DOMAIN-SUFFIX,mst-jc.com,DIRECT
 - DOMAIN-SUFFIX,mstatik.com,DIRECT
@@ -276978,7 +276733,6 @@ rules:
 - DOMAIN-SUFFIX,myunke.com,DIRECT
 - DOMAIN-SUFFIX,myusmile.online,DIRECT
 - DOMAIN-SUFFIX,myvipsalon.com,DIRECT
-- DOMAIN-SUFFIX,myvs.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,myvsoncloud.com,DIRECT
 - DOMAIN-SUFFIX,mywakao.com,DIRECT
 - DOMAIN-SUFFIX,mywaymeta.com,DIRECT
@@ -279936,8 +279690,6 @@ rules:
 - DOMAIN-SUFFIX,oemnew.com,DIRECT
 - DOMAIN-SUFFIX,oempromo.com,DIRECT
 - DOMAIN-SUFFIX,oemresource.com,DIRECT
-- DOMAIN-SUFFIX,oemsoc.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,oemsocuat.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,oemssl.cn.cdn.cloudflare.net,DIRECT
 - DOMAIN-SUFFIX,oemxitong.com,DIRECT
 - DOMAIN-SUFFIX,oend.net,DIRECT
@@ -279963,10 +279715,7 @@ rules:
 - DOMAIN-SUFFIX,officeaid02.com,DIRECT
 - DOMAIN-SUFFIX,officebai.com,DIRECT
 - DOMAIN-SUFFIX,officebay.net,DIRECT
-- DOMAIN-SUFFIX,officecdn.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,officectrl.com,DIRECT
-- DOMAIN-SUFFIX,officemkt.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,officemktuat.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,offices163.com,DIRECT
 - DOMAIN-SUFFIX,officese.com,DIRECT
 - DOMAIN-SUFFIX,officesoftcn.com,DIRECT
@@ -280651,7 +280400,6 @@ rules:
 - DOMAIN-SUFFIX,ospp.com,DIRECT
 - DOMAIN-SUFFIX,osr-tech.com,DIRECT
 - DOMAIN-SUFFIX,osredm.com,DIRECT
-- DOMAIN-SUFFIX,osrelease.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,oss-cn-beijing-aliyuncs.com,DIRECT
 - DOMAIN-SUFFIX,oss.link,DIRECT
 - DOMAIN-SUFFIX,osslan.com,DIRECT
@@ -283764,7 +283512,6 @@ rules:
 - DOMAIN-SUFFIX,qianzhou.shop,DIRECT
 - DOMAIN-SUFFIX,qianzhu8.com,DIRECT
 - DOMAIN-SUFFIX,qianzhuvisa.com,DIRECT
-- DOMAIN-SUFFIX,qiao-cn.com,DIRECT
 - DOMAIN-SUFFIX,qiaobo.net,DIRECT
 - DOMAIN-SUFFIX,qiaobocnc.com,DIRECT
 - DOMAIN-SUFFIX,qiaobuqiao.com,DIRECT
@@ -287002,7 +286749,6 @@ rules:
 - DOMAIN-SUFFIX,rskjx.com,DIRECT
 - DOMAIN-SUFFIX,rsl.cc,DIRECT
 - DOMAIN-SUFFIX,rslg-china.com,DIRECT
-- DOMAIN-SUFFIX,rsm.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,rsmods.cc,DIRECT
 - DOMAIN-SUFFIX,rsmods.me,DIRECT
 - DOMAIN-SUFFIX,rsmods.net,DIRECT
@@ -288826,7 +288572,6 @@ rules:
 - DOMAIN-SUFFIX,sdwtd.com,DIRECT
 - DOMAIN-SUFFIX,sdwtqx.com,DIRECT
 - DOMAIN-SUFFIX,sdwtyy.com,DIRECT
-- DOMAIN-SUFFIX,sdx.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,sdxawy.com,DIRECT
 - DOMAIN-SUFFIX,sdxgty.com,DIRECT
 - DOMAIN-SUFFIX,sdxhce.com,DIRECT
@@ -292912,7 +292657,6 @@ rules:
 - DOMAIN-SUFFIX,softscdn.com,DIRECT
 - DOMAIN-SUFFIX,softsz.com,DIRECT
 - DOMAIN-SUFFIX,softtest.com,DIRECT
-- DOMAIN-SUFFIX,software.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,softwarechn.com,DIRECT
 - DOMAIN-SUFFIX,softwarecn.com,DIRECT
 - DOMAIN-SUFFIX,softweek.net,DIRECT
@@ -293939,8 +293683,6 @@ rules:
 - DOMAIN-SUFFIX,storcezon.com,DIRECT
 - DOMAIN-SUFFIX,store12.com,DIRECT
 - DOMAIN-SUFFIX,storeapi.net,DIRECT
-- DOMAIN-SUFFIX,storecorefulfillment.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,storeedge.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,storkapp.me,DIRECT
 - DOMAIN-SUFFIX,stormorai.com,DIRECT
 - DOMAIN-SUFFIX,story520.com,DIRECT
@@ -294528,8 +294270,6 @@ rules:
 - DOMAIN-SUFFIX,surely.cool,DIRECT
 - DOMAIN-SUFFIX,surerp.com,DIRECT
 - DOMAIN-SUFFIX,surface-microsoftstore.com,DIRECT
-- DOMAIN-SUFFIX,surface.download.prss.microsoft.com,DIRECT
-- DOMAIN-SUFFIX,surface.downloads.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,surfacetreatmentgroup.com,DIRECT
 - DOMAIN-SUFFIX,surfcg.com,DIRECT
 - DOMAIN-SUFFIX,surge.run,DIRECT
@@ -302140,7 +301880,6 @@ rules:
 - DOMAIN-SUFFIX,vlion.mobi,DIRECT
 - DOMAIN-SUFFIX,vlong.tv,DIRECT
 - DOMAIN-SUFFIX,vlongbiz.com,DIRECT
-- DOMAIN-SUFFIX,vlportal.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,vlrzgf.sbs,DIRECT
 - DOMAIN-SUFFIX,vlss.com,DIRECT
 - DOMAIN-SUFFIX,vlssu.com,DIRECT
@@ -302366,7 +302105,6 @@ rules:
 - DOMAIN-SUFFIX,volcwaf001.com,DIRECT
 - DOMAIN-SUFFIX,voldp.com,DIRECT
 - DOMAIN-SUFFIX,voleai.com,DIRECT
-- DOMAIN-SUFFIX,volic.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,volit.com,DIRECT
 - DOMAIN-SUFFIX,volkswagen-anhui.com,DIRECT
 - DOMAIN-SUFFIX,volleyballchina.com,DIRECT
@@ -302488,7 +302226,6 @@ rules:
 - DOMAIN-SUFFIX,vsaol.com,DIRECT
 - DOMAIN-SUFFIX,vsbclub.com,DIRECT
 - DOMAIN-SUFFIX,vsbuys.com,DIRECT
-- DOMAIN-SUFFIX,vscode.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,vscops.com,DIRECT
 - DOMAIN-SUFFIX,vsean.net,DIRECT
 - DOMAIN-SUFFIX,vsearch.club,DIRECT
@@ -302618,7 +302355,6 @@ rules:
 - DOMAIN-SUFFIX,vynior.com,DIRECT
 - DOMAIN-SUFFIX,vyuan8.com,DIRECT
 - DOMAIN-SUFFIX,vyymnahi.com,DIRECT
-- DOMAIN-SUFFIX,vz.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,vzan.cc,DIRECT
 - DOMAIN-SUFFIX,vzan.com,DIRECT
 - DOMAIN-SUFFIX,vzhang.net,DIRECT
@@ -304904,7 +304640,6 @@ rules:
 - DOMAIN-SUFFIX,wind.ink,DIRECT
 - DOMAIN-SUFFIX,wind.moe,DIRECT
 - DOMAIN-SUFFIX,windaka.com,DIRECT
-- DOMAIN-SUFFIX,windbg.download.prss.microsoft.com,DIRECT
 - DOMAIN-SUFFIX,windcoder.com,DIRECT
 - DOMAIN-SUFFIX,windesign.cc,DIRECT
 - DOMAIN-SUFFIX,windeyenergy.com,DIRECT
@@ -326151,14 +325886,7 @@ rules:
 - DOMAIN-SUFFIX,setmeup.arubanetworks.com,DIRECT
 - DOMAIN-SUFFIX,asusrouter.com,DIRECT
 - DOMAIN-SUFFIX,router.asus.com,DIRECT
-- DOMAIN-SUFFIX,www.asusrouter.com,DIRECT
-- DOMAIN-SUFFIX,oasisauth.h3c.com,DIRECT
 - DOMAIN-SUFFIX,routerlogin.com,DIRECT
-- DOMAIN-SUFFIX,www.routerlogin.com,DIRECT
-- DOMAIN-SUFFIX,localhost.weixin.qq.com,DIRECT
-- DOMAIN-SUFFIX,localhost.work.weixin.qq.com,DIRECT
-- DOMAIN-SUFFIX,tplogin.cn,DIRECT
-- DOMAIN-SUFFIX,www.miwifi.com,DIRECT
 - DOMAIN-SUFFIX,local.adguard.org,DIRECT
 - DOMAIN-SUFFIX,internal,DIRECT
 - DOMAIN-SUFFIX,localdomain,DIRECT
@@ -326189,8 +325917,6 @@ rules:
 - DOMAIN-SUFFIX,168.192.in-addr.arpa,DIRECT
 - DOMAIN-SUFFIX,254.169.in-addr.arpa,DIRECT
 - DOMAIN-SUFFIX,18.172.in-addr.arpa,DIRECT
-- DOMAIN-SUFFIX,localhost.ptlogin2.qq.com,DIRECT
-- DOMAIN-SUFFIX,localhost.sec.qq.com,DIRECT
 - DOMAIN-SUFFIX,19.172.in-addr.arpa,DIRECT
 - DOMAIN-SUFFIX,20.172.in-addr.arpa,DIRECT
 - DOMAIN-SUFFIX,21.172.in-addr.arpa,DIRECT
@@ -326472,7 +326198,6 @@ rules:
 - DOMAIN-SUFFIX,azure-sphere.com,Microsoft
 - DOMAIN-SUFFIX,azure-test.net,Microsoft
 - DOMAIN-SUFFIX,azure.com,Microsoft
-- DOMAIN-SUFFIX,azure.microsoft.com,Microsoft
 - DOMAIN-SUFFIX,azure.net,Microsoft
 - DOMAIN-SUFFIX,azurecomcdn.net,Microsoft
 - DOMAIN-SUFFIX,azurecomm.net,Microsoft
@@ -326496,7 +326221,6 @@ rules:
 - DOMAIN-SUFFIX,azureiotcentral.com,Microsoft
 - DOMAIN-SUFFIX,azureiotsolutions.com,Microsoft
 - DOMAIN-SUFFIX,azureiotsuite.com,Microsoft
-- DOMAIN-SUFFIX,azuremarketplace.microsoft.com,Microsoft
 - DOMAIN-SUFFIX,azureplanetscale.info,Microsoft
 - DOMAIN-SUFFIX,azureplanetscale.net,Microsoft
 - DOMAIN-SUFFIX,azureserviceprofiler.com,Microsoft
@@ -326504,28 +326228,18 @@ rules:
 - DOMAIN-SUFFIX,azurestackvalidation.com,Microsoft
 - DOMAIN-SUFFIX,azurestaticapps.net,Microsoft
 - DOMAIN-SUFFIX,azurewebsites.net,Microsoft
-- DOMAIN-SUFFIX,bingsettingssearch.trafficmanager.net,Microsoft
-- DOMAIN-SUFFIX,client-teamviewer-com.trafficmanager.net,Microsoft
 - DOMAIN-SUFFIX,cloudapp.net,Microsoft
 - DOMAIN-SUFFIX,cosmosdb.info,Microsoft
 - DOMAIN-SUFFIX,cosmosdb.net,Microsoft
-- DOMAIN-SUFFIX,dc.applicationinsights.azure.com,Microsoft
 - DOMAIN-SUFFIX,devopsms.com,Microsoft
-- DOMAIN-SUFFIX,dotnetcli.trafficmanager.net,Microsoft
-- DOMAIN-SUFFIX,epc-de-agent-proxy.germanywestcentral.cloudapp.azure.com,Microsoft
-- DOMAIN-SUFFIX,gigabyte2.azureedge.net,Microsoft
 - DOMAIN-SUFFIX,gotcosmos.com,Microsoft
-- DOMAIN-SUFFIX,live.applicationinsights.azure.com,Microsoft
 - DOMAIN-SUFFIX,management-azure-devices-int.net,Microsoft
 - DOMAIN-SUFFIX,management-azure-devices.net,Microsoft
 - DOMAIN-SUFFIX,microsoftazuread-sso.com,Microsoft
 - DOMAIN-SUFFIX,microsoftazuresponsorships.com,Microsoft
 - DOMAIN-SUFFIX,serverlesslibrary.net,Microsoft
-- DOMAIN-SUFFIX,sundry-star-net-geo.trafficmanager.net,Microsoft
 - DOMAIN-SUFFIX,trafficmanager.net,Microsoft
 - DOMAIN-SUFFIX,tryfunctions.com,Microsoft
-- DOMAIN-SUFFIX,vscode-sync-insiders.trafficmanager.net,Microsoft
-- DOMAIN-SUFFIX,vscode-sync.trafficmanager.net,Microsoft
 - DOMAIN-SUFFIX,windowsazure.com,Microsoft
 - DOMAIN-SUFFIX,a-msedge.net,Microsoft
 - DOMAIN-SUFFIX,adaptivecards.io,Microsoft
@@ -326537,7 +326251,6 @@ rules:
 - DOMAIN-SUFFIX,asp.net,Microsoft
 - DOMAIN-SUFFIX,aspnetcdn.com,Microsoft
 - DOMAIN-SUFFIX,aurora-customization-usw2.lithium.com,Microsoft
-- DOMAIN-SUFFIX,az764295.vo.msecnd.net,Microsoft
 - DOMAIN-SUFFIX,bing,Microsoft
 - DOMAIN-SUFFIX,bing.com,Microsoft
 - DOMAIN-SUFFIX,bing.net,Microsoft
@@ -326556,7 +326269,6 @@ rules:
 - DOMAIN-SUFFIX,boswp.com,Microsoft
 - DOMAIN-SUFFIX,brazilpartneruniversity.com,Microsoft
 - DOMAIN-SUFFIX,breakdown.me,Microsoft
-- DOMAIN-SUFFIX,builds.dotnet.microsoft.com,Microsoft
 - DOMAIN-SUFFIX,c-msedge.net,Microsoft
 - DOMAIN-SUFFIX,centralvalidation.com,Microsoft
 - DOMAIN-SUFFIX,ch9.ms,Microsoft
@@ -326564,17 +326276,13 @@ rules:
 - DOMAIN-SUFFIX,cloudappsecurity.com,Microsoft
 - DOMAIN-SUFFIX,codethemicrobit.com,Microsoft
 - DOMAIN-SUFFIX,cortanaskills.com,Microsoft
-- DOMAIN-SUFFIX,crl.microsoft.com,Microsoft
 - DOMAIN-SUFFIX,crmdynint-gcc.com,Microsoft
 - DOMAIN-SUFFIX,crmdynint.com,Microsoft
 - DOMAIN-SUFFIX,crossborderexpansion.com,Microsoft
-- DOMAIN-SUFFIX,default.exp-tas.com,Microsoft
-- DOMAIN-SUFFIX,developer.microsoft.com,Microsoft
 - DOMAIN-SUFFIX,devopsassessment.net,Microsoft
 - DOMAIN-SUFFIX,dictate.ms,Microsoft
 - DOMAIN-SUFFIX,docs.com,Microsoft
 - DOMAIN-SUFFIX,dot.net,Microsoft
-- DOMAIN-SUFFIX,dtlgalleryint.cloudapp.net,Microsoft
 - DOMAIN-SUFFIX,dynamics.com,Microsoft
 - DOMAIN-SUFFIX,efproject.net,Microsoft
 - DOMAIN-SUFFIX,exp-tas.com,Microsoft
@@ -326613,7 +326321,6 @@ rules:
 - DOMAIN-SUFFIX,live.eu,Microsoft
 - DOMAIN-SUFFIX,live.net,Microsoft
 - DOMAIN-SUFFIX,livingyourambition.com,Microsoft
-- DOMAIN-SUFFIX,location.microsoft.com,Microsoft
 - DOMAIN-SUFFIX,m12.vc,Microsoft
 - DOMAIN-SUFFIX,makecode.org,Microsoft
 - DOMAIN-SUFFIX,managedmeetingrooms.com,Microsoft
@@ -326727,7 +326434,6 @@ rules:
 - DOMAIN-SUFFIX,ms365surfaceoffer.com,Microsoft
 - DOMAIN-SUFFIX,msauth.net,Microsoft
 - DOMAIN-SUFFIX,mschallenge2018.com,Microsoft
-- DOMAIN-SUFFIX,mscrl.microsoft.com,Microsoft
 - DOMAIN-SUFFIX,msdn.com,Microsoft
 - DOMAIN-SUFFIX,msecnd.net,Microsoft
 - DOMAIN-SUFFIX,msedge.net,Microsoft
@@ -326765,20 +326471,16 @@ rules:
 - DOMAIN-SUFFIX,o365weve-dev.com,Microsoft
 - DOMAIN-SUFFIX,o365weve-ppe.com,Microsoft
 - DOMAIN-SUFFIX,o365weve.com,Microsoft
-- DOMAIN-SUFFIX,ocsp.microsoft.com,Microsoft
 - DOMAIN-SUFFIX,office365tw.com,Microsoft
 - DOMAIN-SUFFIX,officecdn-microsoft-com.akamaized.net,Microsoft
 - DOMAIN-SUFFIX,onenote.com,Microsoft
 - DOMAIN-SUFFIX,onenote.net,Microsoft
-- DOMAIN-SUFFIX,oneocsp.microsoft.com,Microsoft
 - DOMAIN-SUFFIX,onestore.ms,Microsoft
 - DOMAIN-SUFFIX,opentranslatorstothings.org,Microsoft
 - DOMAIN-SUFFIX,opticsforthecloud.net,Microsoft
 - DOMAIN-SUFFIX,outingsapp.com,Microsoft
-- DOMAIN-SUFFIX,packages.microsoft.com,Microsoft
 - DOMAIN-SUFFIX,passport.net,Microsoft
 - DOMAIN-SUFFIX,pixapp.net,Microsoft
-- DOMAIN-SUFFIX,poshtestgallery.cloudapp.net,Microsoft
 - DOMAIN-SUFFIX,poshtestgallery.com,Microsoft
 - DOMAIN-SUFFIX,powerappscdn.net,Microsoft
 - DOMAIN-SUFFIX,powerautomate.com,Microsoft
@@ -326786,8 +326488,6 @@ rules:
 - DOMAIN-SUFFIX,powershellgallery.com,Microsoft
 - DOMAIN-SUFFIX,projectmurphy.net,Microsoft
 - DOMAIN-SUFFIX,projectsangam.com,Microsoft
-- DOMAIN-SUFFIX,psg-int-centralus.cloudapp.net,Microsoft
-- DOMAIN-SUFFIX,psg-int-eastus.cloudapp.net,Microsoft
 - DOMAIN-SUFFIX,pwabuilder.com,Microsoft
 - DOMAIN-SUFFIX,pxt.io,Microsoft
 - DOMAIN-SUFFIX,rink.hockeyapp.net,Microsoft
@@ -326814,8 +326514,6 @@ rules:
 - DOMAIN-SUFFIX,statics-marketingsites-eas-ms-com.akamaized.net,Microsoft
 - DOMAIN-SUFFIX,statics-marketingsites-eus-ms-com.akamaized.net,Microsoft
 - DOMAIN-SUFFIX,statics-marketingsites-wcus-ms-com.akamaized.net,Microsoft
-- DOMAIN-SUFFIX,steamcloudsweden.blob.core.windows.net,Microsoft
-- DOMAIN-SUFFIX,steamugcquincy.blob.core.windows.net,Microsoft
 - DOMAIN-SUFFIX,successwithteams.com,Microsoft
 - DOMAIN-SUFFIX,surface.com,Microsoft
 - DOMAIN-SUFFIX,svc.ms,Microsoft
@@ -326826,7 +326524,6 @@ rules:
 - DOMAIN-SUFFIX,tailwindtraders.com,Microsoft
 - DOMAIN-SUFFIX,techhub.ms,Microsoft
 - DOMAIN-SUFFIX,tfsallin.net,Microsoft
-- DOMAIN-SUFFIX,time.windows.com,Microsoft
 - DOMAIN-SUFFIX,timelinestoryteller.com,Microsoft
 - DOMAIN-SUFFIX,translatetheweb.com,Microsoft
 - DOMAIN-SUFFIX,unlocklimitlesslearning.com,Microsoft
@@ -326841,8 +326538,6 @@ rules:
 - DOMAIN-SUFFIX,vscode-cdn.net,Microsoft
 - DOMAIN-SUFFIX,vscode-unpkg.net,Microsoft
 - DOMAIN-SUFFIX,vscode-webview.net,Microsoft
-- DOMAIN-SUFFIX,vscode.blob.core.windows.net,Microsoft
-- DOMAIN-SUFFIX,vscode.search.windows.net,Microsoft
 - DOMAIN-SUFFIX,vscodeedu.app,Microsoft
 - DOMAIN-SUFFIX,vscodeedu.com,Microsoft
 - DOMAIN-SUFFIX,vsmarketplacebadge.apphb.com,Microsoft
@@ -326861,7 +326556,6 @@ rules:
 - DOMAIN-SUFFIX,windowssearch.com,Microsoft
 - DOMAIN-SUFFIX,winhec.com,Microsoft
 - DOMAIN-SUFFIX,winhec.net,Microsoft
-- DOMAIN-SUFFIX,www.microsoft.com,Microsoft
 - DOMAIN-SUFFIX,xamarin.com,Microsoft
 - DOMAIN-SUFFIX,yammer.com,Microsoft
 - DOMAIN-SUFFIX,aadrm.com,Microsoft
@@ -327053,9 +326747,6 @@ rules:
 - DOMAIN-SUFFIX,itunes.com,Apple
 - DOMAIN-SUFFIX,mzstatic.com,Apple
 - DOMAIN-SUFFIX,shazam.com,Apple
-- DOMAIN-SUFFIX,time.apple.com,Apple
-- DOMAIN-SUFFIX,time.asia.apple.com,Apple
-- DOMAIN-SUFFIX,time.euro.apple.com,Apple
 - DOMAIN-SUFFIX,1-apple.com.tw,Apple
 - DOMAIN-SUFFIX,apple-darwin.com,Apple
 - DOMAIN-SUFFIX,apple-darwin.net,Apple
@@ -327289,9 +326980,6 @@ rules:
 - DOMAIN-SUFFIX,macruby.com,开发与下载
 - DOMAIN-SUFFIX,macruby.net,开发与下载
 - DOMAIN-SUFFIX,macruby.org,开发与下载
-- DOMAIN-SUFFIX,notary-submissions-prod.s3-accelerate.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,notary-submissions-prod.s3.us-west-2.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,p-events-delivery.akamaized.net,开发与下载
 - DOMAIN-SUFFIX,researchandcare.org,开发与下载
 - DOMAIN-SUFFIX,researchkit.net,开发与下载
 - DOMAIN-SUFFIX,researchkit.org,开发与下载
@@ -327329,11 +327017,9 @@ rules:
 - DOMAIN-SUFFIX,hls.itunes.apple.com,媒体娱乐
 - DOMAIN-SUFFIX,np-edge.itunes.apple.com,媒体娱乐
 - DOMAIN-SUFFIX,play-edge.itunes.apple.com,媒体娱乐
-- DOMAIN-SUFFIX,tv.applemusic.com,媒体娱乐
 - DOMAIN-SUFFIX,uts-api.itunes.apple.com,媒体娱乐
 - DOMAIN-SUFFIX,android,Google
 - DOMAIN-SUFFIX,android.com,Google
-- DOMAIN-SUFFIX,android.googlesource.com,Google
 - DOMAIN-SUFFIX,androidify.com,Google
 - DOMAIN-SUFFIX,blogblog.com,Google
 - DOMAIN-SUFFIX,blogger.com,Google
@@ -327419,20 +327105,9 @@ rules:
 - DOMAIN-SUFFIX,crashlytics.com,Google
 - DOMAIN-SUFFIX,firebase.com,Google
 - DOMAIN-SUFFIX,firebase.dev,Google
-- DOMAIN-SUFFIX,firebase.googleapis.com,Google
 - DOMAIN-SUFFIX,firebase.io,Google
 - DOMAIN-SUFFIX,firebaseapp.com,Google
-- DOMAIN-SUFFIX,firebaseappcheck.googleapis.com,Google
-- DOMAIN-SUFFIX,firebaseappdistribution.googleapis.com,Google
-- DOMAIN-SUFFIX,firebaseapptesters.googleapis.com,Google
-- DOMAIN-SUFFIX,firebasedynamiclinks-ipv4.googleapis.com,Google
-- DOMAIN-SUFFIX,firebasedynamiclinks-ipv6.googleapis.com,Google
-- DOMAIN-SUFFIX,firebasedynamiclinks.googleapis.com,Google
-- DOMAIN-SUFFIX,firebaseinappmessaging.googleapis.com,Google
-- DOMAIN-SUFFIX,firebaseinstallations.googleapis.com,Google
 - DOMAIN-SUFFIX,firebaseio.com,Google
-- DOMAIN-SUFFIX,firebaseperusertopics-pa.googleapis.com,Google
-- DOMAIN-SUFFIX,firebaseremoteconfig.googleapis.com,Google
 - DOMAIN-SUFFIX,gmail,办公生产力
 - DOMAIN-SUFFIX,gmail.com,办公生产力
 - DOMAIN-SUFFIX,googlemail.com,办公生产力
@@ -327442,14 +327117,6 @@ rules:
 - DOMAIN-SUFFIX,265.com,Google
 - DOMAIN-SUFFIX,466453.com,Google
 - DOMAIN-SUFFIX,actifio.com,Google
-- DOMAIN-SUFFIX,alt1-mtalk.google.com,Google
-- DOMAIN-SUFFIX,alt2-mtalk.google.com,Google
-- DOMAIN-SUFFIX,alt3-mtalk.google.com,Google
-- DOMAIN-SUFFIX,alt4-mtalk.google.com,Google
-- DOMAIN-SUFFIX,alt5-mtalk.google.com,Google
-- DOMAIN-SUFFIX,alt6-mtalk.google.com,Google
-- DOMAIN-SUFFIX,alt7-mtalk.google.com,Google
-- DOMAIN-SUFFIX,alt8-mtalk.google.com,Google
 - DOMAIN-SUFFIX,angulardart.org,Google
 - DOMAIN-SUFFIX,api.ai,Google
 - DOMAIN-SUFFIX,apigee.com,Google
@@ -327491,7 +327158,6 @@ rules:
 - DOMAIN-SUFFIX,chroniclesec.com,Google
 - DOMAIN-SUFFIX,clickserve.cc-dt.com,Google
 - DOMAIN-SUFFIX,clickserver.googleads.com,Google
-- DOMAIN-SUFFIX,clients1.google.com,Google
 - DOMAIN-SUFFIX,cloudburstresearch.com,Google
 - DOMAIN-SUFFIX,cloudproxy.app,Google
 - DOMAIN-SUFFIX,cloudrobotics.com,Google
@@ -327652,10 +327318,6 @@ rules:
 - DOMAIN-SUFFIX,mfg-inspector.com,Google
 - DOMAIN-SUFFIX,mobileview.page,Google
 - DOMAIN-SUFFIX,moodstocks.com,Google
-- DOMAIN-SUFFIX,mtalk-dev.google.com,Google
-- DOMAIN-SUFFIX,mtalk-staging.google.com,Google
-- DOMAIN-SUFFIX,mtalk.google.com,Google
-- DOMAIN-SUFFIX,mtalk4.google.com,Google
 - DOMAIN-SUFFIX,near.by,Google
 - DOMAIN-SUFFIX,nest.com,Google
 - DOMAIN-SUFFIX,new.day,Google
@@ -327686,16 +327348,13 @@ rules:
 - DOMAIN-SUFFIX,picnik.com,Google
 - DOMAIN-SUFFIX,pittpatt.com,Google
 - DOMAIN-SUFFIX,pixate.com,Google
-- DOMAIN-SUFFIX,pki.google.com,Google
 - DOMAIN-SUFFIX,polymer-project.org,Google
 - DOMAIN-SUFFIX,polymerproject.org,Google
 - DOMAIN-SUFFIX,postini.com,Google
-- DOMAIN-SUFFIX,preprod-publicca.googleapis.com,Google
 - DOMAIN-SUFFIX,privacysandbox.com,Google
 - DOMAIN-SUFFIX,projectara.com,Google
 - DOMAIN-SUFFIX,projectbaseline.com,Google
 - DOMAIN-SUFFIX,pub.dev,Google
-- DOMAIN-SUFFIX,publicca.googleapis.com,Google
 - DOMAIN-SUFFIX,publishproxy.com,Google
 - DOMAIN-SUFFIX,qiao-cn.com,Google
 - DOMAIN-SUFFIX,qpx.googleflights.net,Google
@@ -327711,7 +327370,6 @@ rules:
 - DOMAIN-SUFFIX,schemer.com,Google
 - DOMAIN-SUFFIX,screenwisetrends.com,Google
 - DOMAIN-SUFFIX,screenwisetrendspanel.com,Google
-- DOMAIN-SUFFIX,services.googleapis.cn,Google
 - DOMAIN-SUFFIX,sheets.new,Google
 - DOMAIN-SUFFIX,slides.new,Google
 - DOMAIN-SUFFIX,snapseed.com,Google
@@ -327786,8 +327444,6 @@ rules:
 - DOMAIN-SUFFIX,adgoogle.net,Google
 - DOMAIN-SUFFIX,agoogleaday.com,Google
 - DOMAIN-SUFFIX,asiangooglenetwork.com,Google
-- DOMAIN-SUFFIX,firebaselogging-pa.googleapis.com,Google
-- DOMAIN-SUFFIX,firebaselogging.googleapis.com,Google
 - DOMAIN-SUFFIX,google-analytics-cn.com,Google
 - DOMAIN-SUFFIX,google-analytics.com,Google
 - DOMAIN-SUFFIX,google-syndication.com,Google
@@ -328017,87 +327673,6 @@ rules:
 - DOMAIN-SUFFIX,google.vn,Google
 - DOMAIN-SUFFIX,google.vu,Google
 - DOMAIN-SUFFIX,google.ws,Google
-- DOMAIN-SUFFIX,scholar.google.ae,Google
-- DOMAIN-SUFFIX,scholar.google.at,Google
-- DOMAIN-SUFFIX,scholar.google.be,Google
-- DOMAIN-SUFFIX,scholar.google.bg,Google
-- DOMAIN-SUFFIX,scholar.google.ca,Google
-- DOMAIN-SUFFIX,scholar.google.cat,Google
-- DOMAIN-SUFFIX,scholar.google.ch,Google
-- DOMAIN-SUFFIX,scholar.google.cl,Google
-- DOMAIN-SUFFIX,scholar.google.cn,Google
-- DOMAIN-SUFFIX,scholar.google.co.cr,Google
-- DOMAIN-SUFFIX,scholar.google.co.id,Google
-- DOMAIN-SUFFIX,scholar.google.co.il,Google
-- DOMAIN-SUFFIX,scholar.google.co.in,Google
-- DOMAIN-SUFFIX,scholar.google.co.jp,Google
-- DOMAIN-SUFFIX,scholar.google.co.kr,Google
-- DOMAIN-SUFFIX,scholar.google.co.nz,Google
-- DOMAIN-SUFFIX,scholar.google.co.th,Google
-- DOMAIN-SUFFIX,scholar.google.co.uk,Google
-- DOMAIN-SUFFIX,scholar.google.co.ve,Google
-- DOMAIN-SUFFIX,scholar.google.co.za,Google
-- DOMAIN-SUFFIX,scholar.google.com,Google
-- DOMAIN-SUFFIX,scholar.google.com.ar,Google
-- DOMAIN-SUFFIX,scholar.google.com.au,Google
-- DOMAIN-SUFFIX,scholar.google.com.bo,Google
-- DOMAIN-SUFFIX,scholar.google.com.br,Google
-- DOMAIN-SUFFIX,scholar.google.com.co,Google
-- DOMAIN-SUFFIX,scholar.google.com.cu,Google
-- DOMAIN-SUFFIX,scholar.google.com.do,Google
-- DOMAIN-SUFFIX,scholar.google.com.ec,Google
-- DOMAIN-SUFFIX,scholar.google.com.eg,Google
-- DOMAIN-SUFFIX,scholar.google.com.gt,Google
-- DOMAIN-SUFFIX,scholar.google.com.hk,Google
-- DOMAIN-SUFFIX,scholar.google.com.ly,Google
-- DOMAIN-SUFFIX,scholar.google.com.mx,Google
-- DOMAIN-SUFFIX,scholar.google.com.my,Google
-- DOMAIN-SUFFIX,scholar.google.com.ni,Google
-- DOMAIN-SUFFIX,scholar.google.com.pa,Google
-- DOMAIN-SUFFIX,scholar.google.com.pe,Google
-- DOMAIN-SUFFIX,scholar.google.com.ph,Google
-- DOMAIN-SUFFIX,scholar.google.com.pk,Google
-- DOMAIN-SUFFIX,scholar.google.com.pr,Google
-- DOMAIN-SUFFIX,scholar.google.com.py,Google
-- DOMAIN-SUFFIX,scholar.google.com.sg,Google
-- DOMAIN-SUFFIX,scholar.google.com.sv,Google
-- DOMAIN-SUFFIX,scholar.google.com.tr,Google
-- DOMAIN-SUFFIX,scholar.google.com.tw,Google
-- DOMAIN-SUFFIX,scholar.google.com.ua,Google
-- DOMAIN-SUFFIX,scholar.google.com.uy,Google
-- DOMAIN-SUFFIX,scholar.google.com.vn,Google
-- DOMAIN-SUFFIX,scholar.google.cz,Google
-- DOMAIN-SUFFIX,scholar.google.de,Google
-- DOMAIN-SUFFIX,scholar.google.dk,Google
-- DOMAIN-SUFFIX,scholar.google.es,Google
-- DOMAIN-SUFFIX,scholar.google.fi,Google
-- DOMAIN-SUFFIX,scholar.google.fr,Google
-- DOMAIN-SUFFIX,scholar.google.gr,Google
-- DOMAIN-SUFFIX,scholar.google.hn,Google
-- DOMAIN-SUFFIX,scholar.google.hr,Google
-- DOMAIN-SUFFIX,scholar.google.hu,Google
-- DOMAIN-SUFFIX,scholar.google.is,Google
-- DOMAIN-SUFFIX,scholar.google.it,Google
-- DOMAIN-SUFFIX,scholar.google.li,Google
-- DOMAIN-SUFFIX,scholar.google.lt,Google
-- DOMAIN-SUFFIX,scholar.google.lu,Google
-- DOMAIN-SUFFIX,scholar.google.lv,Google
-- DOMAIN-SUFFIX,scholar.google.nl,Google
-- DOMAIN-SUFFIX,scholar.google.no,Google
-- DOMAIN-SUFFIX,scholar.google.pl,Google
-- DOMAIN-SUFFIX,scholar.google.pt,Google
-- DOMAIN-SUFFIX,scholar.google.ro,Google
-- DOMAIN-SUFFIX,scholar.google.ru,Google
-- DOMAIN-SUFFIX,scholar.google.se,Google
-- DOMAIN-SUFFIX,scholar.google.si,Google
-- DOMAIN-SUFFIX,scholar.google.sk,Google
-- DOMAIN-SUFFIX,scholar.googleusercontent.com,Google
-- DOMAIN-SUFFIX,scholar.l.google.com,Google
-- DOMAIN-SUFFIX,time.google.com,Google
-- DOMAIN-SUFFIX,time1.google.com,Google
-- DOMAIN-SUFFIX,time2.google.com,Google
-- DOMAIN-SUFFIX,time3.google.com,Google
-- DOMAIN-SUFFIX,time4.google.com,Google
 - DOMAIN-SUFFIX,googlegroups.com,办公生产力
 - DOMAIN-SUFFIX,applemusic.berlin,媒体娱乐
 - DOMAIN-SUFFIX,applemusic.co,媒体娱乐
@@ -328121,7 +327696,6 @@ rules:
 - DOMAIN-SUFFIX,disneyplus.com,媒体娱乐
 - DOMAIN-SUFFIX,disneystreaming.com,媒体娱乐
 - DOMAIN-SUFFIX,dssott.com,媒体娱乐
-- DOMAIN-SUFFIX,espn.api.edge.bamgrid.com,媒体娱乐
 - DOMAIN-SUFFIX,hotstar-cdn.net,媒体娱乐
 - DOMAIN-SUFFIX,hotstar.com,媒体娱乐
 - DOMAIN-SUFFIX,starplus.com,媒体娱乐
@@ -328189,7 +327763,6 @@ rules:
 - DOMAIN-SUFFIX,redbyhbo.com,媒体娱乐
 - DOMAIN-SUFFIX,hulu.com,媒体娱乐
 - DOMAIN-SUFFIX,hulu.jp,媒体娱乐
-- DOMAIN-SUFFIX,hulu.playback.edge.bamgrid.com,媒体娱乐
 - DOMAIN-SUFFIX,hulu.tv,媒体娱乐
 - DOMAIN-SUFFIX,hulu.us,媒体娱乐
 - DOMAIN-SUFFIX,huluapp.com,媒体娱乐
@@ -328557,10 +328130,7 @@ rules:
 - DOMAIN-SUFFIX,herokucdn.com,开发与下载
 - DOMAIN-SUFFIX,herokucharge.com,开发与下载
 - DOMAIN-SUFFIX,herokussl.com,开发与下载
-- DOMAIN-SUFFIX,acd89244c803f7181.awsglobalaccelerator.com,开发与下载
-- DOMAIN-SUFFIX,afa7f374f51cc8991.awsglobalaccelerator.com,开发与下载
 - DOMAIN-SUFFIX,bitballoon.com,开发与下载
-- DOMAIN-SUFFIX,d33wubrfki0l68.cloudfront.net,开发与下载
 - DOMAIN-SUFFIX,netlify.app,开发与下载
 - DOMAIN-SUFFIX,netlify.com,开发与下载
 - DOMAIN-SUFFIX,netlifydns.com,开发与下载
@@ -328569,7 +328139,6 @@ rules:
 - DOMAIN-SUFFIX,ntl.fyi,开发与下载
 - DOMAIN-SUFFIX,postman.com,开发与下载
 - DOMAIN-SUFFIX,getsentry.com,开发与下载
-- DOMAIN-SUFFIX,o1158394.ingest.us.sentry.io,开发与下载
 - DOMAIN-SUFFIX,sentry-cdn.com,开发与下载
 - DOMAIN-SUFFIX,sentry.dev,开发与下载
 - DOMAIN-SUFFIX,sentry.io,开发与下载
@@ -328600,7 +328169,6 @@ rules:
 - DOMAIN-SUFFIX,zeit.co,开发与下载
 - DOMAIN-SUFFIX,zeit.sh,开发与下载
 - DOMAIN-SUFFIX,zeitworld.com,开发与下载
-- DOMAIN-SUFFIX,abematv.akamaized.net,开发与下载
 - DOMAIN-SUFFIX,akadns.com,开发与下载
 - DOMAIN-SUFFIX,akadns.net,开发与下载
 - DOMAIN-SUFFIX,akamai.net,开发与下载
@@ -328610,92 +328178,8 @@ rules:
 - DOMAIN-SUFFIX,akamaitech.net,开发与下载
 - DOMAIN-SUFFIX,akamaitechnologies.com,开发与下载
 - DOMAIN-SUFFIX,akamaized.net,开发与下载
-- DOMAIN-SUFFIX,amp.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,aod-pod-uk-live.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,as-dash-uk-live.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,as-hls-uk-live.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,avatargarenanow-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,bcovlive-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,bcsecure01-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,blizzcon-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,blzddist1-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,blzddistkr1-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,blzmedia-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,blznav.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,bnetcmsus-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,bnetproduct-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,bnetshopus.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,cdngarenanow-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ciscolivehls-i.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,dlgarenanow-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,dlmobilegarena-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ds-linear-abematv.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,ds-vod-abematv.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,e122475.dscg.akamaiedge.net,开发与下载
-- DOMAIN-SUFFIX,eaassets-a.akamaihd.net,开发与下载
 - DOMAIN-SUFFIX,edgekey.net,开发与下载
 - DOMAIN-SUFFIX,edgesuite.net,开发与下载
-- DOMAIN-SUFFIX,fbcdn-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,foxnewsplayer-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,gamedownloads-rockstargames-com.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,gog-cdn.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,kp-config-smart-tv.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,linear-abematv.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,lolstatic-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,media-rockstargames-com.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,opgg-static.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,origin-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,prd-priconne-redive.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,steambroadcast.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,steamcdn-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,steamcommunity-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,steamcommunity-a.akamaihd.net.edgesuite.net,开发与下载
-- DOMAIN-SUFFIX,steammobile.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,steampipe-kr.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,steampipe-partner.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,steampipe.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,steamstore-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,steamusercontent-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,steamuserimages-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,steamvideo-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic1-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic10-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic11-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic12-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic13-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic14-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic15-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic16-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic17-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic18-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic19-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic2-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic20-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic21-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic22-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic23-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic24-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic3-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic4-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic5-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic6-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic7-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic8-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ubistatic9-a.akamaihd.net,开发与下载
-- DOMAIN-SUFFIX,ve-dash-uk-live.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,ve-uhd-push-uk-live.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,videos-rockstargames-com.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,vod-abematv.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,vod-dash-uk-live.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,vod-dash-ww-live.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,vod-hls-uk-live.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,vod-sub-uk-live.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,vod-thumb-uk-live.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,vod-thumb-ww-live.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,vs-cmaf-push-uk-live.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,vs-cmaf-pushb-ww-live.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,vs-hls-push-uk-live.akamaized.net,开发与下载
-- DOMAIN-SUFFIX,vs-hls-pushb-uk-live.akamaized.net,开发与下载
 - DOMAIN-SUFFIX,alibabacloud.co.in,开发与下载
 - DOMAIN-SUFFIX,alibabacloud.com,开发与下载
 - DOMAIN-SUFFIX,alibabacloud.com.au,开发与下载
@@ -328749,56 +328233,9 @@ rules:
 - DOMAIN-SUFFIX,cdkworkshop.com,开发与下载
 - DOMAIN-SUFFIX,cloudfront.com,开发与下载
 - DOMAIN-SUFFIX,cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,cloudsync-prod.s3.amazonaws.com,开发与下载
 - DOMAIN-SUFFIX,containersonaws.com,开发与下载
-- DOMAIN-SUFFIX,csis-prod.s3.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,d1d0w7op819ely.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d1fijc56o1fzod.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d1k2us671qcoau.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d1nu566dreq9vj.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d1ugi9qonif2a2.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d1unuk07s6td74.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d20g4xwarzxagx.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d26rnz3bwp7rlk.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d28odxiw1asdj8.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d29vzk4ow07wi7.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d2anahhhmp1ffz.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d2be40xdoc0in8.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d2fg91fzjsrcv1.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d2j7e8uopcv07.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d2v9yioq9zuuq2.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d31dormfno8pk4.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d348twzf7a8p5.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d3lh5kkip965lj.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d3nwj80emtnjeo.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d3r7nsslvs6aaf.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d3ucl0eqgl80l5.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,d96jfp62lg3kj.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,dcb0z5ovq92mz.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,ddpjwstwtpszg.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,devforum-uploads.s3.dualstack.us-east-2.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,dfp6rglgjqszk.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,doy2mn9upadnk.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,dqd0jw5gvbchn.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,dstnzhnatv9pz.cloudfront.net,开发与下载
-- DOMAIN-SUFFIX,ebay-25-assets.s3-us-west-1.amazonaws.com,开发与下载
 - DOMAIN-SUFFIX,elasticbeanstalk.com,开发与下载
-- DOMAIN-SUFFIX,eset-prod-ca48648d0ce7cadf.elb.eu-central-1.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,fontshop-prod-responsive-images.s3.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,hpefonts.s3.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,impala-media-production.s3.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,kp-configs-smart-tv.s3.eu-central-1.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,misa-prod.s3.ap-northeast-1.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,nurofensk-prod-env.eu-west-1.elasticbeanstalk.com,开发与下载
-- DOMAIN-SUFFIX,paper-attachments.s3.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,roblox-load-generator-configuration.s3.us-east-2.amazonaws.com,开发与下载
 - DOMAIN-SUFFIX,thinkboxsoftware.com,开发与下载
-- DOMAIN-SUFFIX,time.aws.com,开发与下载
-- DOMAIN-SUFFIX,ubisoft-orbit-savegames.s3.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,ubisoft-uplay-savegames.s3.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,venmo.s3.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,wb-agora-hydra-file-storage-k1.s3.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,zeenews-fonts.s3.amazonaws.com,开发与下载
 - DOMAIN-SUFFIX,bunny.net,开发与下载
 - DOMAIN-SUFFIX,bunnycdn.com,开发与下载
 - DOMAIN-SUFFIX,argotunnel.com,开发与下载
@@ -328853,13 +328290,10 @@ rules:
 - DOMAIN-SUFFIX,pacloudflare.com,开发与下载
 - DOMAIN-SUFFIX,pages.dev,开发与下载
 - DOMAIN-SUFFIX,r2.dev,开发与下载
-- DOMAIN-SUFFIX,teamviewer.com.cdn.cloudflare.net,开发与下载
-- DOMAIN-SUFFIX,time.cloudflare.com,开发与下载
 - DOMAIN-SUFFIX,trycloudflare.com,开发与下载
 - DOMAIN-SUFFIX,videodelivery.net,开发与下载
 - DOMAIN-SUFFIX,warp.plus,开发与下载
 - DOMAIN-SUFFIX,workers.dev,开发与下载
-- DOMAIN-SUFFIX,www.quora.com.cdn.cloudflare.net,开发与下载
 - DOMAIN-SUFFIX,cloudflareinsights.com,开发与下载
 - DOMAIN-SUFFIX,digitalocean-ui.com,开发与下载
 - DOMAIN-SUFFIX,digitalocean.com,开发与下载
@@ -328876,11 +328310,6 @@ rules:
 - DOMAIN-SUFFIX,fastlydns.net,开发与下载
 - DOMAIN-SUFFIX,fastlylabs.com,开发与下载
 - DOMAIN-SUFFIX,fastlylb.net,开发与下载
-- DOMAIN-SUFFIX,lastfm-img.freetls.fastly.net,开发与下载
-- DOMAIN-SUFFIX,lastfm.freetls.fastly.net,开发与下载
-- DOMAIN-SUFFIX,mozilla-ohttp.fastly-edge.com,开发与下载
-- DOMAIN-SUFFIX,mozilla.map.fastly.net,开发与下载
-- DOMAIN-SUFFIX,roblox-poc.global.ssl.fastly.net,开发与下载
 - DOMAIN-SUFFIX,first-ns.de,开发与下载
 - DOMAIN-SUFFIX,hetzner-cloud.de,开发与下载
 - DOMAIN-SUFFIX,hetzner.cloud,开发与下载
@@ -328912,27 +328341,16 @@ rules:
 - DOMAIN-SUFFIX,bitbucket.org,开发与下载
 - DOMAIN-SUFFIX,crates.io,开发与下载
 - DOMAIN-SUFFIX,compose-spec.io,开发与下载
-- DOMAIN-SUFFIX,docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com,开发与下载
-- DOMAIN-SUFFIX,docker-pinata-support.s3.amazonaws.com,开发与下载
 - DOMAIN-SUFFIX,docker.com,开发与下载
 - DOMAIN-SUFFIX,docker.io,开发与下载
 - DOMAIN-SUFFIX,dockerstatic.com,开发与下载
 - DOMAIN-SUFFIX,ghcr.io,开发与下载
 - DOMAIN-SUFFIX,atom.io,开发与下载
-- DOMAIN-SUFFIX,bybit-exchange.github.io,开发与下载
-- DOMAIN-SUFFIX,copilot-telemetry-service.githubusercontent.com,开发与下载
-- DOMAIN-SUFFIX,copilot-telemetry.githubusercontent.com,开发与下载
 - DOMAIN-SUFFIX,dependabot.com,开发与下载
 - DOMAIN-SUFFIX,gh.io,开发与下载
 - DOMAIN-SUFFIX,ghe.com,开发与下载
 - DOMAIN-SUFFIX,git.io,开发与下载
 - DOMAIN-SUFFIX,github-api.arkoselabs.com,开发与下载
-- DOMAIN-SUFFIX,github-cloud.s3.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,github-production-release-asset-2e65be.s3.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,github-production-repository-file-5c1aeb.s3.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,github-production-repository-image-32fea6.s3.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,github-production-upload-manifest-file-7fdce7.s3.amazonaws.com,开发与下载
-- DOMAIN-SUFFIX,github-production-user-asset-6210df.s3.amazonaws.com,开发与下载
 - DOMAIN-SUFFIX,github.ai,开发与下载
 - DOMAIN-SUFFIX,github.blog,开发与下载
 - DOMAIN-SUFFIX,github.career,开发与下载
@@ -328947,10 +328365,7 @@ rules:
 - DOMAIN-SUFFIX,githubsupport.com,开发与下载
 - DOMAIN-SUFFIX,githubuniverse.com,开发与下载
 - DOMAIN-SUFFIX,githubusercontent.com,开发与下载
-- DOMAIN-SUFFIX,matsuridayo.github.io,开发与下载
-- DOMAIN-SUFFIX,metacubex.github.io,开发与下载
 - DOMAIN-SUFFIX,myoctocat.com,开发与下载
-- DOMAIN-SUFFIX,nix-community.github.io,开发与下载
 - DOMAIN-SUFFIX,octocaptcha.com,开发与下载
 - DOMAIN-SUFFIX,opensource.guide,开发与下载
 - DOMAIN-SUFFIX,productionresultssa0.blob.core.windows.net,开发与下载
@@ -328975,9 +328390,6 @@ rules:
 - DOMAIN-SUFFIX,productionresultssa9.blob.core.windows.net,开发与下载
 - DOMAIN-SUFFIX,repo.new,开发与下载
 - DOMAIN-SUFFIX,thegithubshop.com,开发与下载
-- DOMAIN-SUFFIX,throneproj.github.io,开发与下载
-- DOMAIN-SUFFIX,trojan-gfw.github.io,开发与下载
-- DOMAIN-SUFFIX,xtls.github.io,开发与下载
 - DOMAIN-SUFFIX,gitlab-assets.oss-cn-hongkong.aliyuncs.com,开发与下载
 - DOMAIN-SUFFIX,gitlab-static.net,开发与下载
 - DOMAIN-SUFFIX,gitlab.com,开发与下载
@@ -329019,8 +328431,6 @@ rules:
 - DOMAIN-SUFFIX,npm.community,开发与下载
 - DOMAIN-SUFFIX,npmjs.com,开发与下载
 - DOMAIN-SUFFIX,npmjs.org,开发与下载
-- DOMAIN-SUFFIX,nuget.org,开发与下载
-- DOMAIN-SUFFIX,nugettest.org,开发与下载
 - DOMAIN-SUFFIX,packagist.org,开发与下载
 - DOMAIN-SUFFIX,pypi.io,开发与下载
 - DOMAIN-SUFFIX,pypi.org,开发与下载
