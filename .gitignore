@@ -1,6 +1,74 @@
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
 .venv/
-.ruleset-backup
-build/ 
+venv/
+env/
+.python-version.local
+
+# Test, type-checker, formatter and coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Build products and downloaded rule-provider caches
+build/
+dist/
+target/
+*.egg-info/
+pip-wheel-metadata/
+rule-providers/
+.cache/
+.ruleset-cache/
+.generated-cache/
+
+# Reports, logs and local backups
 analysis/
 reports/
-docs/
+logs/
+*.log
+.ruleset-backup/
+*.bak
+*.backup
+
+# Local environment, credentials and private configuration
+.env
+.env.*
+!.env.example
+*.secret
+*.credentials
+credentials.json
+secrets.*
+*.token
+*.password
+*.cookie
+*.session
+*.private
+*.private.*
+*.local
+*.local.*
+secrets/
+private/
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+
+# Temporary and editor files
+*.tmp
+*.temp
+*.ruleset-tmp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

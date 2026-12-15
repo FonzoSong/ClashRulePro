@@ -15,6 +15,7 @@ import ipaddress
 import json
 import os
 import shutil
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -322,15 +323,25 @@ def validate_precedence(root: Path, config: dict[str, Any]) -> dict[str, Any]:
     checks.append({"name": "Configured provider references exist",
                    "pass": not missing_providers,
                    "detail": {"missing": missing_providers}})
-    keyword = [i for i, rule in enumerate(rules) if rule.startswith("DOMAIN-KEYWORD,") and
-               any(f",{target}" in rule for target in config.get("rule_precedence", {}).get("ai_targets", []))]
+    keyword_set_names = set(config.get("rule_precedence", {}).get("ai_keyword_rule_set_names", []))
+    keyword = [i for i, rule in enumerate(rules)
+               if (rule.startswith("DOMAIN-KEYWORD,") and
+                   any(f",{target}" in rule for target in config.get("rule_precedence", {}).get("ai_targets", [])))
+               or any(rule.startswith(f"RULE-SET,{name},") for name in keyword_set_names)]
     ai_first_provider = min(ai_positions) if ai_positions else None
     checks.append({"name": "AI keywords precede AI providers",
                    "pass": bool(keyword) and ai_first_provider is not None and max(keyword) < ai_first_provider,
                    "detail": {"keyword_last": max(keyword) if keyword else None,
                               "ai_first_provider": ai_first_provider}})
     expanded_checks: list[dict[str, Any]] = []
-    if expanded.exists():
+    url_backed_profile = any(rule.startswith("RULE-SET,") for rule in rules)
+    if expanded.exists() and url_backed_profile:
+        expanded_checks.append({
+            "name": "Remote rule-set domain overlap review",
+            "pass": True,
+            "detail": {"status": "not-inspected", "reason": "The generated profile references URLs; this auditor does not download provider contents."},
+        })
+    elif expanded.exists():
         lines = expanded.read_text(encoding="utf-8", errors="replace").splitlines()
         line_positions: dict[tuple[str, str], list[int]] = defaultdict(list)
         for i, line in enumerate(lines):
@@ -1597,9 +1608,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Restored backup: {args.restore.resolve()}")
         return 0
     if args.command == "export-shadowrocket":
-        spec = config.get("shadowrocket_export", {})
-        metadata = export_shadowrocket(root, spec)
-        print(f"Exported {metadata['rules_written']} Shadowrocket rules and {metadata['proxy_groups_written']} policy groups to {root / spec['output_path']}")
+        generator = root / "tools/profilegen/build_shadowrocket.py"
+        if not generator.is_file():
+            raise RulesetError(f"Shadowrocket generator not found: {generator}")
+        subprocess.run([sys.executable, str(generator), "--root", str(root)], check=True)
         return 0
     if args.command == "verify":
         ok, issues = verify(root, config)

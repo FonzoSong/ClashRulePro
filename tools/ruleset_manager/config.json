@@ -5312,13 +5312,22 @@
         "reason": "No generic international provider is matched; unmatched traffic follows the configured MATCH rule."
       }
     ],
-    "fallback_rule": "MATCH,国际通用"
+    "fallback_rule": "MATCH,国际通用",
+    "ai_keyword_rule_set_names": [
+      "keyword_openai",
+      "keyword_gemini",
+      "keyword_anthropic",
+      "keyword_groq",
+      "keyword_mistral",
+      "keyword_perplexity",
+      "keyword_other_ai"
+    ]
   },
   "generated_rules": {
     "path": "build/generated-rules.txt"
   },
   "shadowrocket_export": {
-    "enabled": true,
+    "enabled": false,
     "format": "standalone",
     "source_profile": "profiles/ProRules-rules.yaml",
     "source_section_marker": "rules:",
@@ -5507,7 +5516,7 @@
     "strategy": "Remove duplicates, same-target descendants covered by a parent suffix, and later ordered rules already made unreachable by an earlier exact, suffix, parent, or keyword rule."
   },
   "profile_updates": {
-    "enabled": true,
+    "enabled": false,
     "provider_profile": "profiles/ProRules.yaml",
     "expanded_profile": "profiles/ProRules-rules.yaml",
     "remove_provider_keys": [
@@ -5688,7 +5697,7 @@
         "source": "AI/copilot",
         "behavior": "domain",
         "format": "text",
-        "url_template": "https://raw.githubusercontent.com/FonzoSong/domain-sets-by-vendor/main/{source}",
+        "url_template": "https://raw.githubusercontent.com/FonzoSong/ClashRulePro/main/{source}",
         "local_path_template": "./rule-providers/{key}.yaml",
         "interval": 86400,
         "insert_after": "ai_cohere"
