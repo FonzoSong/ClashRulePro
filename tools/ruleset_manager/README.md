@@ -11,6 +11,7 @@ python3 tools/ruleset_manager/ruleset_manager.py plan
 python3 tools/ruleset_manager/ruleset_manager.py apply --apply
 python3 tools/ruleset_manager/ruleset_manager.py verify
 python3 tools/ruleset_manager/ruleset_manager.py rollback --restore .ruleset-backup/<timestamp>
+python3 tools/ruleset_manager/ruleset_manager.py export-shadowrocket
 ```
 
 `audit`, `analyze`, and `plan` are read-only with respect to rule sources. `apply` without `--apply` exits with an error. Before applying, each changed, created, or deleted path is recorded in a manifest and copied to the backup tree. `rollback` restores those paths.
@@ -24,7 +25,9 @@ python3 tools/ruleset_manager/ruleset_manager.py rollback --restore .ruleset-bac
 - `keyword_rules`, `suffix_rules`, `cidr_rules`: output records with type, target, order, and priority.
 - `ai_priority`, `parent_child_conflicts`, `rule_precedence`, `profile_updates`: AI service priority and exact generated-profile edits.
 - `backup`, `reports`, `verification`: output locations and checks.
-- `shadowrocket_export`: a configured `[Rule]` fragment, explicit policy-name mapping, `MATCH` to `FINAL` conversion, and per-type omission report.
+- `shadowrocket_export`: standalone Shadowrocket sections, explicit policy-name mapping, `MATCH` to `FINAL` conversion, custom policy groups, and per-type omission report.
+
+`export-shadowrocket` writes only the configured `.conf` profile and count report. The profile includes `[General]`, `[Proxy]`, `[Proxy Group]`, `[Rule]`, and `[MITM]`; it does not include server credentials, so nodes must come from Shadowrocket subscriptions or be added in the app. Custom routing policies are selectable `PROXY`/`DIRECT` groups, with `Apple` and `Microsoft` defaulting to `DIRECT` to match the source profile.
 
 JSON is used to avoid a YAML runtime dependency. Every entry is reviewable and editable by hand.
 
